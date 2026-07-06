@@ -1,3 +1,5 @@
+from datetime import date
+
 import pandas as pd
 import pytest
 
@@ -10,7 +12,8 @@ def test_construir_keywords_gera_3_por_ativo_mais_macro():
     assert kws[:3] == [
         {"termo": "Petrobras", "categoria": "empresa", "ticker_ativo": "PETR4"},
         {"termo": "PETR4", "categoria": "ticker", "ticker_ativo": "PETR4"},
-        {"termo": "petróleo", "categoria": "setor", "ticker_ativo": "PETR4"},
+        # setor é compartilhado entre ativos -> ticker_ativo None (dedup)
+        {"termo": "petróleo", "categoria": "setor", "ticker_ativo": None},
     ]
     assert kws[3] == {"termo": "Selic", "categoria": "macro", "ticker_ativo": None}
 
@@ -41,13 +44,23 @@ def test_para_formato_longo():
     assert petr["ticker_ativo"].iloc[0] == "PETR4"
 
 
-def test_construir_keywords_somente_empresa():
+def test_construir_keywords_filtra_categorias():
     universo = [config.Ativo("PETR4", "Petrobras", "petróleo")]
-    kws = trends.construir_keywords(universo, ["Selic"], somente_empresa=True)
+    kws = trends.construir_keywords(universo, ["Selic"], categorias=("empresa", "macro"))
     assert kws == [
         {"termo": "Petrobras", "categoria": "empresa", "ticker_ativo": "PETR4"},
         {"termo": "Selic", "categoria": "macro", "ticker_ativo": None},
     ]
+
+
+def test_construir_keywords_deduplica_setor():
+    universo = [
+        config.Ativo("ITUB4", "Itaú", "banco"),
+        config.Ativo("BBDC4", "Bradesco", "banco"),
+    ]
+    kws = trends.construir_keywords(universo, [], categorias=("setor",))
+    # "banco" aparece uma vez só, apesar de dois bancos
+    assert kws == [{"termo": "banco", "categoria": "setor", "ticker_ativo": None}]
 
 
 def _fixture_serpapi():
@@ -109,3 +122,26 @@ def test_serpapi_provider_429_rate_limit(monkeypatch):
     monkeypatch.setattr(trends.requests, "get", lambda *a, **k: _FakeResp(429))
     with pytest.raises(utils.ErroRateLimit):
         prov.coletar_lote(["Petrobras"])
+
+
+class _ProviderQueSempreFalha:
+    """Provider fake que estoura rate limit em todo lote (simula quota esgotada)."""
+
+    tamanho_lote = 1
+
+    def __init__(self):
+        self.chamadas = 0
+
+    def coletar_lote(self, termos):
+        self.chamadas += 1
+        raise utils.ErroRateLimit("quota esgotada")
+
+
+def test_extrair_para_apos_falhas_consecutivas(monkeypatch):
+    # não dorme entre lotes; para após 2 falhas seguidas em vez de moer tudo
+    monkeypatch.setattr(trends.time, "sleep", lambda *_: None)
+    monkeypatch.setattr(config, "TRENDS_MAX_FALHAS_CONSECUTIVAS", 2)
+    fake = _ProviderQueSempreFalha()
+    # data antiga p/ não colidir com nenhuma saída/cache real existente
+    trends.extrair(date(1990, 1, 1), provider=fake)
+    assert fake.chamadas == 2  # circuit breaker parou, não tentou os demais termos

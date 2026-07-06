@@ -29,21 +29,38 @@ logger = utils.setup_logging(__name__)
 
 
 def construir_keywords(
-    universo: list[config.Ativo], termos_macro: list[str], somente_empresa: bool = False
+    universo: list[config.Ativo],
+    termos_macro: list[str],
+    categorias: tuple[str, ...] = config.TRENDS_CATEGORIAS,
 ) -> list[dict]:
-    """Monta a lista de termos: empresa/ticker/setor por ativo + termos macro.
+    """Monta a lista de termos por categoria, deduplicando termos repetidos.
 
-    Com ``somente_empresa=True``, emite apenas o nome da empresa por ativo (dropa
-    ticker e setor, que costumam vir zerados/ruidosos); os termos macro seguem.
+    Categorias possíveis: "empresa"/"ticker" (1 por ativo), "setor" (compartilhado
+    entre ativos -> deduplicado, ``ticker_ativo`` None) e "macro". Termos idênticos
+    entram uma vez só (economiza quota; o setor "banco" não repete por banco). O
+    vínculo definitivo termo↔ativo mora no CSV do universo — ``ticker_ativo`` aqui
+    é apenas uma dica para os termos 1:1.
     """
     kws: list[dict] = []
+    vistos: set[tuple[str, str]] = set()
+
+    def _add(termo: str, categoria: str, ticker_ativo: str | None) -> None:
+        chave = (termo, categoria)
+        if chave in vistos:
+            return
+        vistos.add(chave)
+        kws.append({"termo": termo, "categoria": categoria, "ticker_ativo": ticker_ativo})
+
     for ativo in universo:
-        kws.append({"termo": ativo.empresa, "categoria": "empresa", "ticker_ativo": ativo.ticker})
-        if not somente_empresa:
-            kws.append({"termo": ativo.ticker, "categoria": "ticker", "ticker_ativo": ativo.ticker})
-            kws.append({"termo": ativo.termo_setorial, "categoria": "setor", "ticker_ativo": ativo.ticker})
-    for termo in termos_macro:
-        kws.append({"termo": termo, "categoria": "macro", "ticker_ativo": None})
+        if "empresa" in categorias:
+            _add(ativo.empresa, "empresa", ativo.ticker)
+        if "ticker" in categorias:
+            _add(ativo.ticker, "ticker", ativo.ticker)
+        if "setor" in categorias:
+            _add(ativo.termo_setorial, "setor", None)
+    if "macro" in categorias:
+        for termo in termos_macro:
+            _add(termo, "macro", None)
     return kws
 
 
@@ -127,9 +144,14 @@ class SerpApiProvider:
         self._api_key = api_key
         self._url = url
 
-    @utils.retry_com_backoff((utils.ErroRateLimit,), logger=logger)
+    @utils.retry_com_backoff(
+        (utils.ErroRateLimit,),
+        tentativas=config.SERPAPI_RETRY_TENTATIVAS,
+        delay_inicial=config.SERPAPI_RETRY_DELAY,
+        logger=logger,
+    )
     def coletar_lote(self, termos: list[str]) -> pd.DataFrame:
-        """Coleta a série de UM termo; 401/403 -> ErroAutenticacao, 429 -> retry."""
+        """Coleta a série de UM termo; 401/403 -> ErroAutenticacao, 429/quota -> retry."""
         termo = termos[0]
         params = {
             "engine": "google_trends",
@@ -147,9 +169,15 @@ class SerpApiProvider:
                 "(conta grátis em serpapi.com)." % resp.status_code
             )
         if resp.status_code == 429:
-            raise utils.ErroRateLimit("429 rate limit no SerpApi.")
+            raise utils.ErroRateLimit("429 no SerpApi (rate limit ou quota esgotada).")
         resp.raise_for_status()
-        return _serpapi_para_wide(resp.json(), termo)
+        dados = resp.json()
+        erro = dados.get("error")
+        if erro:  # SerpApi devolve erros no corpo (chave inválida, quota, etc.)
+            if any(t in erro.lower() for t in ("api_key", "invalid", "unauthorized")):
+                raise utils.ErroAutenticacao(f"SerpApi: {erro} (verifique SERPAPI_KEY).")
+            raise utils.ErroRateLimit(f"SerpApi retornou erro: {erro}")
+        return _serpapi_para_wide(dados, termo)
 
 
 def criar_provider():
@@ -175,14 +203,16 @@ def _caminho_cache(termo: str, data_exec: date, timeframe: str = config.TIMEFRAM
     return config.DATA_RAW / "trends" / "_cache" / f"{seguro}__{tf}_{data_exec:%Y-%m-%d}.parquet"
 
 
-def extrair(data_exec: date | None = None) -> Path:
+def extrair(data_exec: date | None = None, provider=None) -> Path:
     """Executa a extração completa do Google Trends para o universo + macro.
 
     Usa o provider de config.TRENDS_PROVIDER (lotes de ≤5 no pytrends, 1 termo por
-    request no serpapi), espaça requisições reais, retry em 429 e cache por
-    termo/timeframe/dia. Lotes que estouram o rate limit após os retries são
-    logados e PULADOS (não derrubam o run); nesse caso o arquivo consolidado NÃO
-    é gravado e uma nova execução retoma pelos caches já salvos. Só grava o
+    request no serpapi; ``provider`` pode ser injetado em testes), espaça
+    requisições reais, retry em 429 e cache por termo/timeframe/dia. Lotes que
+    estouram o rate limit após os retries são logados e PULADOS (não derrubam o
+    run). Após ``config.TRENDS_MAX_FALHAS_CONSECUTIVAS`` falhas seguidas (provável
+    quota esgotada/bloqueio) o run PARA. Em qualquer caso parcial, o consolidado
+    NÃO é gravado e uma nova execução retoma pelos caches já salvos. Só grava o
     resultado longo em data/raw/trends/ quando todos os lotes forem coletados.
     """
     data_exec = data_exec or date.today()
@@ -193,13 +223,12 @@ def extrair(data_exec: date | None = None) -> Path:
         return existente
 
     universo = config.carregar_universo()
-    keywords = construir_keywords(
-        universo, config.TERMOS_MACRO, somente_empresa=config.TRENDS_SOMENTE_EMPRESA
-    )
-    provider = criar_provider()
+    keywords = construir_keywords(universo, config.TERMOS_MACRO, config.TRENDS_CATEGORIAS)
+    provider = provider or criar_provider()
 
     partes: list[pd.DataFrame] = []
     lotes_falhos: list[list[str]] = []
+    falhas_consecutivas = 0
     primeiro_fetch = True
     for lote in agrupar_em_lotes(keywords, provider.tamanho_lote):
         termos = [k["termo"] for k in lote]
@@ -222,12 +251,22 @@ def extrair(data_exec: date | None = None) -> Path:
         try:
             df_wide = provider.coletar_lote(termos)
         except utils.ErroRateLimit as exc:
-            logger.error(
-                "Lote falhou por rate limit após retries (%s): %s. Seguindo; "
-                "rode novamente mais tarde para retomar pelo cache.", exc, termos,
-            )
             lotes_falhos.append(termos)
+            falhas_consecutivas += 1
+            logger.error(
+                "Lote falhou por rate limit (%s): %s [%d falha(s) consecutiva(s)]. "
+                "Seguindo; rode novamente mais tarde para retomar pelo cache.",
+                exc, termos, falhas_consecutivas,
+            )
+            if falhas_consecutivas >= config.TRENDS_MAX_FALHAS_CONSECUTIVAS:
+                logger.error(
+                    "%d falhas consecutivas — provável quota esgotada ou bloqueio. "
+                    "Parando o run. Troque a SERPAPI_KEY (mais quota) ou volte "
+                    "mais tarde; o cache retoma de onde parou.", falhas_consecutivas,
+                )
+                break
             continue
+        falhas_consecutivas = 0  # sucesso zera a contagem de falhas seguidas
         if df_wide.empty:
             logger.warning("Lote vazio (sem volume suficiente?): %s", termos)
             continue

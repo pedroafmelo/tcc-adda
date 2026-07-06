@@ -84,10 +84,18 @@ TRENDS_USER_AGENT = (
 # Provider de coleta: "pytrends" (grátis, sujeito a 429) ou "serpapi"
 # (engine google_trends do SerpApi; confiável, tier grátis 100 buscas/mês).
 TRENDS_PROVIDER = os.getenv("TRENDS_PROVIDER", "pytrends")
-# Só o nome da empresa por ativo (dropa ticker/setor); os termos macro seguem.
-TRENDS_SOMENTE_EMPRESA = True
+# Categorias de termo a coletar. Termos idênticos são deduplicados (ex.: o setor
+# "banco" é buscado uma vez só, não uma por banco). Remova "ticker"/"setor" p/
+# economizar quota.
+TRENDS_CATEGORIAS: tuple[str, ...] = ("empresa", "ticker", "setor", "macro")
+# Após N lotes falhando em sequência (quota esgotada/bloqueio), o run para com
+# aviso; o cache retoma numa próxima execução (troque a SERPAPI_KEY p/ +quota).
+TRENDS_MAX_FALHAS_CONSECUTIVAS = 3
 SERPAPI_KEY = os.getenv("SERPAPI_KEY")
 SERPAPI_URL = "https://serpapi.com/search.json"
+# 429 do SerpApi costuma ser quota (não recupera esperando) -> retry curto.
+SERPAPI_RETRY_TENTATIVAS = 2
+SERPAPI_RETRY_DELAY = 5.0
 
 # --- Retry (compartilhado) -------------------------------------------------
 # 429 do Google costuma soft-blockar por minutos; backoff inicial generoso.
