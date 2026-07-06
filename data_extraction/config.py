@@ -58,22 +58,36 @@ def carregar_universo(csv_path: Path | None = None) -> list[Ativo]:
 # --- Termos macro ----------------------------------------------------------
 TERMOS_MACRO: list[str] = ["Selic", "inflação", "dólar", "crise", "recessão", "juros"]
 
-# --- Google Trends ---------------------------------------------------------
-GEO = "BR"
-HL = "pt-BR"
-TIMEFRAME = "today 5-y"          # janela de 5 anos, frequência semanal
-MAX_KEYWORDS = 5                 # limite do pytrends por requisição
-DELAY_NORMAL = (10.0, 15.0)      # segundos entre requisições normais (min, max)
-
-# --- Retry (compartilhado) -------------------------------------------------
-RETRY_TENTATIVAS = 3
-RETRY_DELAY_INICIAL = 12.0
-RETRY_FATOR = 2.0
-RETRY_JITTER = 3.0
-
 # --- Datas -----------------------------------------------------------------
 DATA_INICIO = "2010-01-01"
 DATA_FIM = date.today().isoformat()
+
+# --- Google Trends ---------------------------------------------------------
+GEO = "BR"
+HL = "pt-BR"
+# Opção A: range absoluto DATA_INICIO..hoje. Como a janela é > 5 anos, o Google
+# Trends devolve frequência MENSAL (janelas de até ~5 anos vêm semanais; acima
+# disso, mensais). Para semanal em histórico longo seria preciso "costurar"
+# janelas de 5 anos com reescalonamento (não implementado).
+TIMEFRAME = f"{DATA_INICIO} {DATA_FIM}"
+MAX_KEYWORDS = 5                 # limite do pytrends por requisição
+DELAY_NORMAL = (20.0, 40.0)      # segundos entre requisições reais (min, max)
+# Ajustes do cliente pytrends p/ reduzir 429 (lib arquivada; o Google limita
+# agressivamente). NÃO usamos os retries internos do pytrends: com urllib3 2.x
+# eles quebram (o kwarg `method_whitelist` do urllib3 foi removido). O retry
+# fica por conta do nosso retry_com_backoff. timeout=(connect, read).
+TRENDS_TIMEOUT = (10, 30)
+TRENDS_USER_AGENT = (
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/125.0 Safari/537.36"
+)
+
+# --- Retry (compartilhado) -------------------------------------------------
+# 429 do Google costuma soft-blockar por minutos; backoff inicial generoso.
+RETRY_TENTATIVAS = 4
+RETRY_DELAY_INICIAL = 60.0
+RETRY_FATOR = 2.0
+RETRY_JITTER = 5.0
 
 # --- Macro (BCB SGS + SIDRA) ----------------------------------------------
 SGS_CODES: dict[str, int] = {

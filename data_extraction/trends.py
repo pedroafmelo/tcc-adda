@@ -62,17 +62,25 @@ def coletar_lote(pytrends: TrendReq, termos: list[str]) -> pd.DataFrame:
         raise
 
 
-def _caminho_cache(termo: str, data_exec: date) -> Path:
-    """Caminho de cache por termo + data de extração."""
+def _caminho_cache(termo: str, data_exec: date, timeframe: str = config.TIMEFRAME) -> Path:
+    """Caminho de cache por termo + timeframe + data de extração.
+
+    O ``timeframe`` entra na chave para não misturar granularidades diferentes
+    entre execuções (ex.: um cache semanal antigo com um mensal novo).
+    """
     seguro = "".join(c if c.isalnum() else "_" for c in termo)
-    return config.DATA_RAW / "trends" / "_cache" / f"{seguro}_{data_exec:%Y-%m-%d}.parquet"
+    tf = "".join(c if c.isalnum() else "_" for c in timeframe)
+    return config.DATA_RAW / "trends" / "_cache" / f"{seguro}__{tf}_{data_exec:%Y-%m-%d}.parquet"
 
 
 def extrair(data_exec: date | None = None) -> Path:
     """Executa a extração completa do Google Trends para o universo + macro.
 
-    Faz batching (≤5 termos), delay de 10–15s entre requisições, retry em 429 e
-    cache por termo/dia. Salva o resultado longo em data/raw/trends/.
+    Faz batching (≤5 termos), espaça requisições reais, retry em 429 e cache por
+    termo/timeframe/dia. Lotes que estouram o rate limit após os retries são
+    logados e PULADOS (não derrubam o run); nesse caso o arquivo consolidado NÃO
+    é gravado e uma nova execução retoma pelos caches já salvos. Só grava o
+    resultado longo em data/raw/trends/ quando todos os lotes forem coletados.
     """
     data_exec = data_exec or date.today()
     destino = utils.caminho_saida("trends", "trends", data_exec)
@@ -83,9 +91,16 @@ def extrair(data_exec: date | None = None) -> Path:
 
     universo = config.carregar_universo()
     keywords = construir_keywords(universo, config.TERMOS_MACRO)
-    pytrends = TrendReq(hl=config.HL, tz=180)
+    pytrends = TrendReq(
+        hl=config.HL,
+        tz=180,
+        timeout=config.TRENDS_TIMEOUT,
+        requests_args={"headers": {"User-Agent": config.TRENDS_USER_AGENT}},
+    )
 
     partes: list[pd.DataFrame] = []
+    lotes_falhos: list[list[str]] = []
+    primeiro_fetch = True
     for lote in agrupar_em_lotes(keywords):
         termos = [k["termo"] for k in lote]
         cache = _caminho_cache("__".join(termos), data_exec)
@@ -94,17 +109,40 @@ def extrair(data_exec: date | None = None) -> Path:
             logger.info("Lote em cache (%s); pulando.", termos)
             partes.append(utils.ler_dataframe(cache_existente))
             continue
+
+        # Espaça apenas requisições reais (não dorme antes do 1º fetch nem em
+        # cache hits, e não deixa um sleep sobrando após o último lote).
+        if not primeiro_fetch:
+            espera = random.uniform(*config.DELAY_NORMAL)
+            logger.info("Aguardando %.1fs antes do próximo lote (rate limit).", espera)
+            time.sleep(espera)
+        primeiro_fetch = False
+
         logger.info("Coletando lote: %s", termos)
-        df_wide = coletar_lote(pytrends, termos)
+        try:
+            df_wide = coletar_lote(pytrends, termos)
+        except utils.ErroRateLimit as exc:
+            logger.error(
+                "Lote falhou por rate limit após retries (%s): %s. Seguindo; "
+                "rode novamente mais tarde para retomar pelo cache.", exc, termos,
+            )
+            lotes_falhos.append(termos)
+            continue
         if df_wide.empty:
             logger.warning("Lote vazio (sem volume suficiente?): %s", termos)
             continue
         longo = para_formato_longo(df_wide, lote)
         utils.salvar_dataframe(longo, cache)
         partes.append(longo)
-        espera = random.uniform(*config.DELAY_NORMAL)
-        logger.info("Aguardando %.1fs antes do próximo lote (rate limit).", espera)
-        time.sleep(espera)
+
+    if lotes_falhos:
+        logger.warning(
+            "%d lote(s) falharam por rate limit: %s. Resultado PARCIAL — o "
+            "arquivo consolidado NÃO será gravado; rode novamente mais tarde "
+            "(os lotes já coletados estão em cache e serão reaproveitados).",
+            len(lotes_falhos), lotes_falhos,
+        )
+        return destino  # ainda não gravado; a re-execução retoma pelos caches
 
     if not partes:
         logger.warning("Nenhum dado de trends coletado.")
