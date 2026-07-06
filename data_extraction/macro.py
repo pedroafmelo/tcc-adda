@@ -36,8 +36,16 @@ def coletar_sgs(codigos: dict[str, int], inicio: str, fim: str) -> dict[str, pd.
 
 
 def coletar_ptax(inicio: str, fim: str) -> pd.DataFrame:
-    """Coleta o câmbio USD/BRL (PTAX) via bcb.currency; retorna formato longo."""
+    """Coleta o câmbio USD/BRL (PTAX) via bcb.currency; retorna formato longo.
+
+    currency.get pode retornar mais de uma coluna (ex.: cotação de compra e
+    venda). Normaliza para uma única série de valor (usa a de venda quando
+    disponível) antes de reformatar para longo.
+    """
     df = currency.get("USD", start=inicio, end=fim)
+    if df.shape[1] > 1:
+        col = "cotacaoVenda" if "cotacaoVenda" in df.columns else df.columns[-1]
+        df = df[[col]]
     return sgs_para_longo("usd_brl_ptax", df)
 
 

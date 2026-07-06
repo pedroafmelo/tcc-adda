@@ -26,3 +26,16 @@ def test_coletar_sgs_usa_sgs_get(monkeypatch):
     out = macro.coletar_sgs({"cdi": 12}, "2010-01-01", "2010-02-01")
     assert chamado["codigos"] == {"cdi": 12}
     assert "cdi" in out
+
+
+def test_coletar_ptax_normaliza_multicoluna(monkeypatch):
+    idx = pd.to_datetime(["2010-01-04", "2010-01-05"])
+    frame = pd.DataFrame(
+        {"cotacaoCompra": [1.70, 1.71], "cotacaoVenda": [1.72, 1.73]}, index=idx
+    )
+    frame.index.name = "Date"
+    monkeypatch.setattr(macro.currency, "get", lambda *a, **k: frame)
+    longo = macro.coletar_ptax("2010-01-01", "2010-02-01")
+    assert list(longo.columns) == ["serie", "data", "valor"]
+    assert longo["serie"].unique().tolist() == ["usd_brl_ptax"]
+    assert longo["valor"].tolist() == [1.72, 1.73]  # usa a coluna de venda
