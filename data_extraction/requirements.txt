@@ -1,0 +1,10 @@
+pandas>=3.0.3
+numpy>=2.5.1
+python-bcb>=0.4.0
+requests>=2.34.2
+pytrends>=4.9.2
+yfinance>=0.2.40
+sidrapy>=0.1.4
+ipeadatapy>=0.1.9
+python-dotenv>=1.0.1
+pyarrow>=17.0.0
