@@ -89,9 +89,10 @@ def extrair(data_exec: date | None = None) -> Path:
     for lote in agrupar_em_lotes(keywords):
         termos = [k["termo"] for k in lote]
         cache = _caminho_cache("__".join(termos), data_exec)
-        if utils.saida_existe(cache) is not None:
+        cache_existente = utils.saida_existe(cache)
+        if cache_existente is not None:
             logger.info("Lote em cache (%s); pulando.", termos)
-            partes.append(pd.read_parquet(utils.saida_existe(cache)))
+            partes.append(utils.ler_dataframe(cache_existente))
             continue
         logger.info("Coletando lote: %s", termos)
         df_wide = coletar_lote(pytrends, termos)

@@ -54,3 +54,13 @@ def test_retry_propaga_apos_esgotar(monkeypatch):
 
     with pytest.raises(ValueError, match="boom"):
         sempre_falha()
+
+
+def test_ler_dataframe_le_parquet_e_csv(tmp_path: Path):
+    df = pd.DataFrame({"a": [1, 2], "b": ["x", "y"]})
+    parquet = utils.salvar_dataframe(df, tmp_path / "p" / "x.parquet")
+    pd.testing.assert_frame_equal(utils.ler_dataframe(parquet), df)
+    csv = tmp_path / "c" / "y.csv"
+    csv.parent.mkdir(parents=True)
+    df.to_csv(csv, index=False)
+    pd.testing.assert_frame_equal(utils.ler_dataframe(csv), df)

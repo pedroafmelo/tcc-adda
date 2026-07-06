@@ -57,13 +57,25 @@ def salvar_dataframe(df: pd.DataFrame, caminho: Path) -> Path:
     try:
         df.to_parquet(caminho, index=False)
         return caminho
-    except (ImportError, ValueError) as exc:  # pyarrow/fastparquet ausente
+    except ImportError as exc:  # pyarrow/fastparquet ausente
         csv_path = caminho.with_suffix(".csv")
         logging.getLogger(__name__).warning(
             "Parquet indisponível (%s); salvando CSV em %s", exc, csv_path
         )
         df.to_csv(csv_path, index=False)
         return csv_path
+
+
+def ler_dataframe(caminho: Path) -> pd.DataFrame:
+    """Lê um DataFrame de parquet ou csv, escolhendo o leitor pela extensão.
+
+    Complementa ``salvar_dataframe`` (que pode gravar csv como fallback): passe o
+    caminho REAL retornado por ``salvar_dataframe`` / ``saida_existe`` para reler
+    corretamente, seja qual for o formato em que foi salvo.
+    """
+    if caminho.suffix == ".csv":
+        return pd.read_csv(caminho)
+    return pd.read_parquet(caminho)
 
 
 def retry_com_backoff(
