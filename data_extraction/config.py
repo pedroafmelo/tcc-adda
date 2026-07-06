@@ -81,6 +81,13 @@ TRENDS_USER_AGENT = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/125.0 Safari/537.36"
 )
+# Provider de coleta: "pytrends" (grátis, sujeito a 429) ou "serpapi"
+# (engine google_trends do SerpApi; confiável, tier grátis 100 buscas/mês).
+TRENDS_PROVIDER = os.getenv("TRENDS_PROVIDER", "pytrends")
+# Só o nome da empresa por ativo (dropa ticker/setor); os termos macro seguem.
+TRENDS_SOMENTE_EMPRESA = True
+SERPAPI_KEY = os.getenv("SERPAPI_KEY")
+SERPAPI_URL = "https://serpapi.com/search.json"
 
 # --- Retry (compartilhado) -------------------------------------------------
 # 429 do Google costuma soft-blockar por minutos; backoff inicial generoso.

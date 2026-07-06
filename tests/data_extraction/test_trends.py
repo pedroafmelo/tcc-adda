@@ -1,6 +1,7 @@
 import pandas as pd
+import pytest
 
-from data_extraction import config, trends
+from data_extraction import config, trends, utils
 
 
 def test_construir_keywords_gera_3_por_ativo_mais_macro():
@@ -38,3 +39,73 @@ def test_para_formato_longo():
     assert petr["valor"].iloc[0] == 60
     assert petr["categoria"].iloc[0] == "empresa"
     assert petr["ticker_ativo"].iloc[0] == "PETR4"
+
+
+def test_construir_keywords_somente_empresa():
+    universo = [config.Ativo("PETR4", "Petrobras", "petróleo")]
+    kws = trends.construir_keywords(universo, ["Selic"], somente_empresa=True)
+    assert kws == [
+        {"termo": "Petrobras", "categoria": "empresa", "ticker_ativo": "PETR4"},
+        {"termo": "Selic", "categoria": "macro", "ticker_ativo": None},
+    ]
+
+
+def _fixture_serpapi():
+    """Resposta mínima do engine google_trends (TIMESERIES) do SerpApi."""
+    return {
+        "interest_over_time": {
+            "timeline_data": [
+                {"date": "Jan 2015", "timestamp": "1420070400",
+                 "values": [{"query": "Petrobras", "value": "50", "extracted_value": 50}]},
+                {"date": "Feb 2015", "timestamp": "1422748800",
+                 "values": [{"query": "Petrobras", "value": "75", "extracted_value": 75}]},
+            ]
+        }
+    }
+
+
+class _FakeResp:
+    def __init__(self, status_code, payload=None):
+        self.status_code = status_code
+        self._payload = payload or {}
+
+    def json(self):
+        return self._payload
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise RuntimeError(f"HTTP {self.status_code}")
+
+
+def test_serpapi_para_wide():
+    df = trends._serpapi_para_wide(_fixture_serpapi(), "Petrobras")
+    assert list(df.columns) == ["Petrobras"]
+    assert df["Petrobras"].tolist() == [50, 75]
+    assert df.index[0] == pd.Timestamp("2015-01-01")
+
+
+def test_serpapi_para_wide_vazio():
+    df = trends._serpapi_para_wide({"interest_over_time": {"timeline_data": []}}, "Nada")
+    assert df.empty
+
+
+def test_serpapi_provider_sucesso(monkeypatch):
+    prov = trends.SerpApiProvider("chave")
+    monkeypatch.setattr(trends.requests, "get", lambda *a, **k: _FakeResp(200, _fixture_serpapi()))
+    df = prov.coletar_lote(["Petrobras"])
+    assert df["Petrobras"].tolist() == [50, 75]
+
+
+def test_serpapi_provider_401_erro_auth(monkeypatch):
+    prov = trends.SerpApiProvider("chave_ruim")
+    monkeypatch.setattr(trends.requests, "get", lambda *a, **k: _FakeResp(401))
+    with pytest.raises(utils.ErroAutenticacao, match="SERPAPI_KEY"):
+        prov.coletar_lote(["Petrobras"])
+
+
+def test_serpapi_provider_429_rate_limit(monkeypatch):
+    monkeypatch.setattr(utils.time, "sleep", lambda *_: None)
+    prov = trends.SerpApiProvider("chave")
+    monkeypatch.setattr(trends.requests, "get", lambda *a, **k: _FakeResp(429))
+    with pytest.raises(utils.ErroRateLimit):
+        prov.coletar_lote(["Petrobras"])
