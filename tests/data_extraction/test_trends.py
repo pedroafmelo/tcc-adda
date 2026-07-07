@@ -2,6 +2,7 @@ from datetime import date
 
 import pandas as pd
 import pytest
+import requests
 
 from data_extraction import config, trends, utils
 
@@ -136,6 +137,23 @@ def test_serpapi_provider_429_rate_limit(monkeypatch):
     monkeypatch.setattr(trends.requests, "get", lambda *a, **k: _FakeResp(429))
     with pytest.raises(utils.ErroRateLimit):
         prov.coletar_lote(["Petrobras"])
+
+
+def test_serpapi_provider_erro_conexao_reexecuta(monkeypatch):
+    # queda de rede é transitória: retenta e, se persistir, propaga (não crasha
+    # o import; no run, o extrair a captura e conta pro circuit breaker)
+    monkeypatch.setattr(utils.time, "sleep", lambda *_: None)
+    chamadas = {"n": 0}
+
+    def fake_get(*a, **k):
+        chamadas["n"] += 1
+        raise requests.exceptions.ConnectionError("No route to host")
+
+    monkeypatch.setattr(trends.requests, "get", fake_get)
+    prov = trends.SerpApiProvider("chave")
+    with pytest.raises(requests.exceptions.ConnectionError):
+        prov.coletar_lote(["Petrobras"])
+    assert chamadas["n"] == config.SERPAPI_RETRY_TENTATIVAS  # foi retentado
 
 
 class _ProviderQueSempreFalha:

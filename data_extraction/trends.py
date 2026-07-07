@@ -27,6 +27,14 @@ from data_extraction import config, utils
 
 logger = utils.setup_logging(__name__)
 
+# Erros transitórios: valem retry e contam pro circuit breaker (não derrubam o
+# run). Além do rate limit, quedas de rede (ConnectionError/Timeout).
+_ERROS_TRANSIENTES = (
+    utils.ErroRateLimit,
+    requests.exceptions.ConnectionError,
+    requests.exceptions.Timeout,
+)
+
 
 def construir_keywords(
     universo: list[config.Ativo],
@@ -96,7 +104,7 @@ class PytrendsProvider:
             requests_args={"headers": {"User-Agent": config.TRENDS_USER_AGENT}},
         )
 
-    @utils.retry_com_backoff((utils.ErroRateLimit,), logger=logger)
+    @utils.retry_com_backoff(_ERROS_TRANSIENTES, logger=logger)
     def coletar_lote(self, termos: list[str]) -> pd.DataFrame:
         """Coleta um lote de até 5 termos; converte 429 em ErroRateLimit (retry)."""
         try:
@@ -152,7 +160,7 @@ class SerpApiProvider:
         self._url = url
 
     @utils.retry_com_backoff(
-        (utils.ErroRateLimit,),
+        _ERROS_TRANSIENTES,
         tentativas=config.SERPAPI_RETRY_TENTATIVAS,
         delay_inicial=config.SERPAPI_RETRY_DELAY,
         logger=logger,
@@ -260,19 +268,19 @@ def extrair(data_exec: date | None = None, provider=None) -> Path:
         logger.info("Coletando lote: %s", termos)
         try:
             df_wide = provider.coletar_lote(termos)
-        except utils.ErroRateLimit as exc:
+        except _ERROS_TRANSIENTES as exc:
             lotes_falhos.append(termos)
             falhas_consecutivas += 1
             logger.error(
-                "Lote falhou por rate limit (%s): %s [%d falha(s) consecutiva(s)]. "
-                "Seguindo; rode novamente mais tarde para retomar pelo cache.",
-                exc, termos, falhas_consecutivas,
+                "Lote falhou (%s): %s [%d falha(s) consecutiva(s)]. Seguindo; "
+                "rode novamente para retomar pelo cache.", exc, termos, falhas_consecutivas,
             )
             if falhas_consecutivas >= config.TRENDS_MAX_FALHAS_CONSECUTIVAS:
                 logger.error(
-                    "%d falhas consecutivas — provável quota esgotada ou bloqueio. "
-                    "Parando o run. Troque a SERPAPI_KEY (mais quota) ou volte "
-                    "mais tarde; o cache retoma de onde parou.", falhas_consecutivas,
+                    "%d falhas consecutivas — provável quota esgotada, bloqueio ou "
+                    "rede fora. Parando. Troque a SERPAPI_KEY (se for quota) ou "
+                    "verifique a conexão e rode de novo; o cache retoma.",
+                    falhas_consecutivas,
                 )
                 break
             continue
