@@ -41,6 +41,9 @@ OVERRIDES_NOME: dict[str, str] = {
     "Getnet BR": "Getnet",
     "Log Com Prop": "LOG Commercial Properties",
     "Rumo Log": "Rumo",
+    # nomes ambíguos: "ação" desambigua para a empresa/ação (não "oi"/"gol" comuns)
+    "Oi": "Oi ação",
+    "Gol": "Gol ação",
 }
 
 

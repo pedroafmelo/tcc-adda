@@ -58,7 +58,7 @@ GFSA3,Gafisa,construção civil
 GGBR4,Gerdau,siderurgia e metalurgia
 GOAU4,Gerdau Met,siderurgia e metalurgia
 GETT11,Getnet,serviços financeiros diversos
-GOLL54,Gol,transporte
+GOLL54,Gol ação,transporte
 SOMA3,Grupo Soma,comércio
 HAPV3,Hapvida,serviços médico-hospitalares análises e diagnósticos
 HYPE3,Hypera,comércio e distribuição
@@ -88,8 +88,8 @@ MOTV3,Motiva,transporte
 MRVE3,MRV,construção civil
 MULT3,Multiplan,exploração de imóveis
 NATU3,Natura,produtos de uso pessoal e de limpeza
-OIBR3,Oi,telecomunicações
-OIBR4,Oi,telecomunicações
+OIBR3,Oi ação,telecomunicações
+OIBR4,Oi ação,telecomunicações
 PCAR3,Pão de Açúcar,comércio e distribuição
 PCAR4,Pão de Açúcar,comércio e distribuição
 PDGR3,PDG Realt,construção civil
