@@ -22,12 +22,33 @@ def sgs_para_longo(nome: str, df: pd.DataFrame) -> pd.DataFrame:
     return out[["serie", "data", "valor"]]
 
 
+def _janelas(inicio: str, fim: str, anos: int = 9) -> list[tuple[str, str]]:
+    """Fatia [inicio, fim] em janelas de no máximo ``anos`` anos.
+
+    A API SGS do BCB aceita no máximo 10 anos por consulta em séries diárias
+    (desde mar/2025); usamos 9 por margem. Séries mensais também funcionam assim.
+    """
+    ini = pd.Timestamp(inicio)
+    fim_ts = pd.Timestamp(fim)
+    janelas: list[tuple[str, str]] = []
+    while ini <= fim_ts:
+        prox = min(ini + pd.DateOffset(years=anos), fim_ts)
+        janelas.append((ini.strftime("%Y-%m-%d"), prox.strftime("%Y-%m-%d")))
+        ini = prox + pd.Timedelta(days=1)
+    return janelas
+
+
 def coletar_sgs(codigos: dict[str, int], inicio: str, fim: str) -> dict[str, pd.DataFrame]:
-    """Coleta cada série SGS individualmente (isola falhas por série)."""
+    """Coleta cada série SGS em janelas de ≤10 anos (isola falhas por série)."""
     resultados: dict[str, pd.DataFrame] = {}
     for nome, codigo in codigos.items():
         try:
-            df = sgs.get({nome: codigo}, start=inicio, end=fim)
+            partes = [
+                sgs.get({nome: codigo}, start=jini, end=jfim)
+                for jini, jfim in _janelas(inicio, fim)
+            ]
+            df = pd.concat(partes) if partes else pd.DataFrame()
+            df = df[~df.index.duplicated(keep="first")].sort_index()
             resultados[nome] = sgs_para_longo(nome, df)
             logger.info("SGS %s (código %d): %d pontos.", nome, codigo, len(df))
         except Exception as exc:  # série indisponível não deve derrubar as demais

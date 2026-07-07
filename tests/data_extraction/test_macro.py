@@ -19,13 +19,33 @@ def test_coletar_sgs_usa_sgs_get(monkeypatch):
 
     def fake_get(codigos, start=None, end=None):
         chamado["codigos"] = codigos
-        idx = pd.to_datetime(["2010-01-01"])
+        idx = pd.to_datetime([start])
         return pd.DataFrame({list(codigos)[0]: [1.0]}, index=idx)
 
     monkeypatch.setattr(macro.sgs, "get", fake_get)
     out = macro.coletar_sgs({"cdi": 12}, "2010-01-01", "2010-02-01")
     assert chamado["codigos"] == {"cdi": 12}
     assert "cdi" in out
+
+
+def test_janelas_respeita_limite_10_anos():
+    js = macro._janelas("2010-01-01", "2026-07-07", anos=9)
+    assert len(js) == 2  # 16 anos -> 2 janelas de <=9 anos
+    assert js[0][0] == "2010-01-01"
+    assert js[-1][1] == "2026-07-07"
+
+
+def test_coletar_sgs_fatia_janela_longa(monkeypatch):
+    chamadas = []
+
+    def fake_get(codigos, start=None, end=None):
+        chamadas.append((start, end))
+        idx = pd.to_datetime([start])
+        return pd.DataFrame({list(codigos)[0]: [1.0]}, index=idx)
+
+    monkeypatch.setattr(macro.sgs, "get", fake_get)
+    macro.coletar_sgs({"cdi": 12}, "2010-01-01", "2026-07-07")
+    assert len(chamadas) >= 2  # janela > 10 anos foi fatiada
 
 
 def test_coletar_ptax_normaliza_multicoluna(monkeypatch):
