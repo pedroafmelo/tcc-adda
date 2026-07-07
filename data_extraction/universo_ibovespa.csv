@@ -1,0 +1,135 @@
+ticker,empresa,termo_setorial
+ALOS3,Allos,exploração de imóveis
+ALPA4,Alpargatas,tecidos vestuário e calçados
+ABEV3,Ambev,bebidas
+AMER3,Americanas,comércio
+ASAI3,Assai,comércio e distribuição
+AURE3,Auren,energia elétrica
+AMOB3,Automob,automóveis e motocicletas
+AXIA3,Axia Energia,energia elétrica
+AXIA6,Axia Energia,energia elétrica
+AXIA7,Axia Energia,energia elétrica
+AZUL54,Azul,transporte
+AZZA3,Azzas 2154,comércio
+B3SA3,B3,serviços financeiros diversos
+BBSE3,BBSeguridade,previdência e seguros
+BRML3,BR Malls,exploração de imóveis
+BRPR3,BR Properties,exploração de imóveis
+BRAP4,Bradespar,mineração
+BRKM5,Braskem,químicos
+BRAV3,Brava,petróleo gás e biocombustíveis
+BRFS3,BRF,alimentos processados
+CXSE3,Caixa Seguri,previdência e seguros
+CRFB3,Carrefour,comércio e distribuição
+BHIA3,Casas Bahia,comércio
+VVAR11,Casas Bahia,comércio
+CEAB3,Cea Modas,comércio
+CMIG4,Cemig,energia elétrica
+CESP6,Cesp,energia elétrica
+CTIP3,Cetip,serviços financeiros diversos
+HGTX3,Hering,tecidos vestuário e calçados
+CIEL3,Cielo,serviços financeiros diversos
+COGN3,Cogna,diversos
+CSMG3,Copasa,água e saneamento
+CPLE3,Copel,energia elétrica
+CPLE5,Copel,energia elétrica
+CPLE6,Copel,energia elétrica
+CSAN3,Cosan,petróleo gás e biocombustíveis
+CPFE3,CPFL Energia,energia elétrica
+CMIN3,Csn Mineracao,mineração
+CURY3,Cury,construção civil
+CVCB3,Cvc Brasil,viagens e lazer
+CYRE3,Cyrela,construção civil
+CYRE4,Cyrela,construção civil
+DXCO3,Dexco,madeira e papel
+DIRR3,Direcional,construção civil
+ECOR3,Ecorodovias,transporte
+EMBJ3,Embraer,material de transporte
+ENBR3,Energias do Brasil,energia elétrica
+ENGI11,Energisa,energia elétrica
+ENEV3,Eneva,energia elétrica
+EGIE3,Engie Brasil,energia elétrica
+EQTL3,Equatorial,energia elétrica
+EVEN3,Even,construção civil
+EZTC3,Eztec,construção civil
+FIBR3,Fibria,madeira e papel
+FLRY3,Fleury,serviços médico-hospitalares análises e diagnósticos
+GFSA3,Gafisa,construção civil
+GGBR4,Gerdau,siderurgia e metalurgia
+GOAU4,Gerdau Met,siderurgia e metalurgia
+GETT11,Getnet,serviços financeiros diversos
+GOLL54,Gol,transporte
+SOMA3,Grupo Soma,comércio
+HAPV3,Hapvida,serviços médico-hospitalares análises e diagnósticos
+HYPE3,Hypera,comércio e distribuição
+IGTA3,Iguatemi,exploração de imóveis
+IGTI11,Iguatemi,exploração de imóveis
+GNDI3,Intermedica,serviços médico-hospitalares análises e diagnósticos
+IRBR3,Irbbrasil Re,previdência e seguros
+ISAE4,Isa Energia,energia elétrica
+ITSA4,Itausa,holdings diversificadas
+JBSS3,JBS,alimentos processados
+JHSF3,JHSF,construção civil
+KLBN11,Klabin,madeira e papel
+LIGT3,Light,energia elétrica
+RENT3,Localiza,diversos
+RENT4,Localiza,diversos
+LCAM3,Locamerica,diversos
+LOGG3,LOG Commercial Properties,exploração de imóveis
+LAME4,Lojas Americ,comércio
+LREN3,Lojas Renner,comércio
+LWSA3,Lwsa,programas e serviços
+MGLU3,Magaz Luiza,comércio
+POMO4,Marcopolo,material de transporte
+MBRF3,Marfrig,alimentos processados
+CASH3,Meliuz,programas e serviços
+BEEF3,Minerva,alimentos processados
+MOTV3,Motiva,transporte
+MRVE3,MRV,construção civil
+MULT3,Multiplan,exploração de imóveis
+NATU3,Natura,produtos de uso pessoal e de limpeza
+OIBR3,Oi,telecomunicações
+OIBR4,Oi,telecomunicações
+PCAR3,Pão de Açúcar,comércio e distribuição
+PCAR4,Pão de Açúcar,comércio e distribuição
+PDGR3,PDG Realt,construção civil
+PETR3,Petrobras,petróleo gás e biocombustíveis
+PETR4,Petrobras,petróleo gás e biocombustíveis
+RECV3,Petrorecsa,petróleo gás e biocombustíveis
+PRIO3,Petrorio,petróleo gás e biocombustíveis
+AUAU3,Petzcobasi,comércio
+PSSA3,Porto Seguro,previdência e seguros
+POSI3,Positivo Tec,computadores e equipamentos
+QUAL3,Qualicorp,serviços médico-hospitalares análises e diagnósticos
+RADL3,RaiaDrogasil,comércio e distribuição
+RAIZ4,Raizen,agropecuária
+RDOR3,Rede D Or,serviços médico-hospitalares análises e diagnósticos
+RUMO3,Rumo,transporte
+RAIL3,Rumo,transporte
+ALLL3,Rumo,transporte
+SBSP3,Sabesp,água e saneamento
+SAPR11,Sanepar,água e saneamento
+STBP3,Santos Brp,transporte
+SMTO3,Sao Martinho,alimentos processados
+CSNA3,Siderúrgica Nacional,siderurgia e metalurgia
+SLCE3,SLC Agricola,agropecuária
+SMFT3,Smart Fit,viagens e lazer
+SMLS3,Smiles,diversos
+CRUZ3,Souza Cruz,-
+SULA11,Sul America,previdência e seguros
+SUZB3,Suzano,madeira e papel
+SUZB5,Suzano,madeira e papel
+TAEE11,Taesa,energia elétrica
+VIVT3,Telef Brasil,telecomunicações
+VIVT4,Telef Brasil,telecomunicações
+TIMS3,Tim,telecomunicações
+TOTS3,Totvs,programas e serviços
+UGPA3,Ultrapar,petróleo gás e biocombustíveis
+USIM5,Usiminas,siderurgia e metalurgia
+VALE3,Vale,mineração
+VALE5,Vale,mineração
+VAMO3,Vamos,diversos
+VBBR3,Vibra,petróleo gás e biocombustíveis
+VIVA3,Vivara,tecidos vestuário e calçados
+WEGE3,Weg,máquinas e equipamentos
+YDUQ3,Yduqs,diversos

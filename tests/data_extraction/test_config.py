@@ -3,8 +3,9 @@ from pathlib import Path
 from data_extraction import config
 
 
-def test_universo_default_tem_cinco_ativos():
-    universo = config.carregar_universo()
+def test_universo_default_tem_cinco_ativos(tmp_path: Path):
+    # sem CSV (caminho inexistente) -> cai no UNIVERSO_DEFAULT
+    universo = config.carregar_universo(tmp_path / "nao_existe.csv")
     tickers = [a.ticker for a in universo]
     assert tickers == ["PETR4", "VALE3", "ITUB4", "BBDC4", "ABEV3"]
     petr = universo[0]

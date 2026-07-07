@@ -45,6 +45,9 @@ def construir_keywords(
     vistos: set[tuple[str, str]] = set()
 
     def _add(termo: str, categoria: str, ticker_ativo: str | None) -> None:
+        termo = (termo or "").strip()
+        if not termo:  # ignora termos vazios (ex.: setor ausente no universo)
+            return
         chave = (termo, categoria)
         if chave in vistos:
             return
