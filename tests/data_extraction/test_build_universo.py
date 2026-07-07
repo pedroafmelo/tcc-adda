@@ -21,6 +21,7 @@ def test_limpar_nome_override():
 def test_termo_setor_fallback():
     assert bu.termo_setor("Bebidas", "Consumo não cíclico") == "bebidas"
     assert bu.termo_setor("-", "Financeiro") == "financeiro"
+    assert bu.termo_setor("-", "-") == ""  # ambos ausentes -> vazio (será ignorado)
 
 
 def test_gerar_universo_dedup_e_formato(tmp_path):

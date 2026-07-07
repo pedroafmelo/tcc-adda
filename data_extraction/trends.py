@@ -185,6 +185,12 @@ class SerpApiProvider:
             )
         if resp.status_code == 429:
             raise utils.ErroRateLimit("429 no SerpApi (rate limit ou quota esgotada).")
+        if resp.status_code == 400:
+            # termo inválido/malformado (ex.: '-'): pula sem derrubar o run
+            logger.warning("SerpApi rejeitou o termo %r (400 Bad Request) — pulando.", termo)
+            return pd.DataFrame()
+        if resp.status_code >= 500:
+            raise utils.ErroRateLimit(f"SerpApi {resp.status_code} (erro de servidor).")
         resp.raise_for_status()
         dados = resp.json()
         erro = dados.get("error")

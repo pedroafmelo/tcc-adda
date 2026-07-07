@@ -139,6 +139,21 @@ def test_serpapi_provider_429_rate_limit(monkeypatch):
         prov.coletar_lote(["Petrobras"])
 
 
+def test_serpapi_provider_400_pula_termo(monkeypatch):
+    prov = trends.SerpApiProvider("chave")
+    monkeypatch.setattr(trends.requests, "get", lambda *a, **k: _FakeResp(400))
+    df = prov.coletar_lote(["-"])
+    assert df.empty  # termo inválido -> pula (não crasha)
+
+
+def test_serpapi_provider_5xx_transitorio(monkeypatch):
+    monkeypatch.setattr(utils.time, "sleep", lambda *_: None)
+    prov = trends.SerpApiProvider("chave")
+    monkeypatch.setattr(trends.requests, "get", lambda *a, **k: _FakeResp(503))
+    with pytest.raises(utils.ErroRateLimit):
+        prov.coletar_lote(["Petrobras"])
+
+
 def test_serpapi_provider_erro_conexao_reexecuta(monkeypatch):
     # queda de rede é transitória: retenta e, se persistir, propaga (não crasha
     # o import; no run, o extrair a captura e conta pro circuit breaker)

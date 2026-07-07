@@ -65,11 +65,16 @@ def limpar_nome(nome: str) -> str:
 
 
 def termo_setor(subsetor: str, setor_economico: str) -> str:
-    """Subsetor Bovespa em minúsculas; se ausente ('-'), usa o setor econômico."""
+    """Subsetor Bovespa em minúsculas; se ausente ('-'), usa o setor econômico.
+
+    Retorna "" quando ambos estão ausentes ('-'/vazio) — o construir_keywords
+    ignora termos vazios, evitando queries inválidas (ex.: '-' dá 400 no SerpApi).
+    """
     sub = (subsetor or "").strip()
     if sub and sub != "-":
         return sub.lower()
-    return (setor_economico or "").strip().lower()
+    eco = (setor_economico or "").strip()
+    return eco.lower() if eco and eco != "-" else ""
 
 
 def gerar_universo(origem: Path, destino: Path) -> pd.DataFrame:
