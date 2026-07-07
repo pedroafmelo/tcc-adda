@@ -142,6 +142,7 @@ class _ProviderQueSempreFalha:
     """Provider fake que estoura rate limit em todo lote (simula quota esgotada)."""
 
     tamanho_lote = 1
+    delay_normal = (0.0, 0.0)
 
     def __init__(self):
         self.chamadas = 0

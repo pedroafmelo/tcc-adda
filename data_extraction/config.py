@@ -98,6 +98,8 @@ SERPAPI_URL = "https://serpapi.com/search.json"
 # 429 do SerpApi costuma ser quota (não recupera esperando) -> retry curto.
 SERPAPI_RETRY_TENTATIVAS = 2
 SERPAPI_RETRY_DELAY = 5.0
+# SerpApi tolera requisições bem mais rápidas que o Google direto.
+SERPAPI_DELAY = (2.0, 4.0)  # segundos entre requisições reais
 
 # --- Retry (compartilhado) -------------------------------------------------
 # 429 do Google costuma soft-blockar por minutos; backoff inicial generoso.

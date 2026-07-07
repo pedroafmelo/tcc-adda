@@ -86,6 +86,7 @@ class PytrendsProvider:
     """Coleta via pytrends (grátis; sujeito a 429). Lotes de até 5 termos."""
 
     tamanho_lote = config.MAX_KEYWORDS
+    delay_normal = config.DELAY_NORMAL  # Google precisa de paciência entre chamadas
 
     def __init__(self) -> None:
         self._client = TrendReq(
@@ -144,6 +145,7 @@ class SerpApiProvider:
     """
 
     tamanho_lote = 1
+    delay_normal = config.SERPAPI_DELAY
 
     def __init__(self, api_key: str, url: str = config.SERPAPI_URL) -> None:
         self._api_key = api_key
@@ -250,7 +252,7 @@ def extrair(data_exec: date | None = None, provider=None) -> Path:
         # Espaça apenas requisições reais (não dorme antes do 1º fetch nem em
         # cache hits, e não deixa um sleep sobrando após o último lote).
         if not primeiro_fetch:
-            espera = random.uniform(*config.DELAY_NORMAL)
+            espera = random.uniform(*provider.delay_normal)
             logger.info("Aguardando %.1fs antes do próximo lote (rate limit).", espera)
             time.sleep(espera)
         primeiro_fetch = False
