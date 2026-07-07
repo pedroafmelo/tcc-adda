@@ -118,6 +118,8 @@ def _serpapi_para_wide(resposta: dict, termo: str) -> pd.DataFrame:
     datas: list = []
     valores: list = []
     for ponto in linha_tempo:
+        if ponto.get("partial_data"):  # mês incompleto -> descarta o ponto parcial
+            continue
         vals = ponto.get("values") or []
         if not vals:
             continue

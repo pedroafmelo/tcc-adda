@@ -65,11 +65,13 @@ DATA_FIM = date.today().isoformat()
 # --- Google Trends ---------------------------------------------------------
 GEO = "BR"
 HL = "pt-BR"
-# Opção A: range absoluto DATA_INICIO..hoje. Como a janela é > 5 anos, o Google
-# Trends devolve frequência MENSAL (janelas de até ~5 anos vêm semanais; acima
-# disso, mensais). Para semanal em histórico longo seria preciso "costurar"
-# janelas de 5 anos com reescalonamento (não implementado).
-TIMEFRAME = f"{DATA_INICIO} {DATA_FIM}"
+# Opção A: range absoluto de DATA_INICIO até o 1º dia do mês corrente. A janela
+# > 5 anos faz o Google Trends devolver frequência MENSAL. Terminar no início do
+# mês (e não em "hoje") deixa o TIMEFRAME ESTÁVEL dentro do mês: a chave de cache
+# não muda a cada dia, então o pull retoma entre dias sem rebaixar; e exclui o
+# mês corrente incompleto. (Semanal em histórico longo exigiria "costurar"
+# janelas de 5 anos com reescalonamento — não implementado.)
+TIMEFRAME = f"{DATA_INICIO} {date.today().replace(day=1).isoformat()}"
 MAX_KEYWORDS = 5                 # limite do pytrends por requisição
 DELAY_NORMAL = (20.0, 40.0)      # segundos entre requisições reais (min, max)
 # Ajustes do cliente pytrends p/ reduzir 429 (lib arquivada; o Google limita

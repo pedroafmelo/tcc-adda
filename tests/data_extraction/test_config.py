@@ -33,6 +33,12 @@ def test_termos_macro_e_sgs():
     }
 
 
+def test_timeframe_estavel_no_mes():
+    inicio, fim = config.TIMEFRAME.split(" ")
+    assert inicio == config.DATA_INICIO
+    assert fim.endswith("-01")  # termina no 1º dia do mês -> estável dentro do mês
+
+
 def test_dadosdemercado_defaults():
     assert config.DADOSDEMERCADO_BASE_URL == "https://api.dadosdemercado.com.br/v1"
     assert config.DADOSDEMERCADO_INVESTORS_PATH == "/investors"

@@ -102,6 +102,20 @@ def test_serpapi_para_wide_vazio():
     assert df.empty
 
 
+def test_serpapi_para_wide_ignora_partial():
+    resp = {
+        "interest_over_time": {
+            "timeline_data": [
+                {"timestamp": "1420070400", "values": [{"extracted_value": 50}]},
+                {"timestamp": "1422748800", "partial_data": True,
+                 "values": [{"extracted_value": 99}]},
+            ]
+        }
+    }
+    df = trends._serpapi_para_wide(resp, "X")
+    assert df["X"].tolist() == [50]  # ponto parcial (mês incompleto) descartado
+
+
 def test_serpapi_provider_sucesso(monkeypatch):
     prov = trends.SerpApiProvider("chave")
     monkeypatch.setattr(trends.requests, "get", lambda *a, **k: _FakeResp(200, _fixture_serpapi()))
