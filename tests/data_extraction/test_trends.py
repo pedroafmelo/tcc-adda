@@ -137,11 +137,11 @@ class _ProviderQueSempreFalha:
         raise utils.ErroRateLimit("quota esgotada")
 
 
-def test_extrair_para_apos_falhas_consecutivas(monkeypatch):
+def test_extrair_para_apos_falhas_consecutivas(monkeypatch, tmp_path):
     # não dorme entre lotes; para após 2 falhas seguidas em vez de moer tudo
     monkeypatch.setattr(trends.time, "sleep", lambda *_: None)
     monkeypatch.setattr(config, "TRENDS_MAX_FALHAS_CONSECUTIVAS", 2)
+    monkeypatch.setattr(config, "DATA_RAW", tmp_path)  # cache vazio, sem colidir com dados reais
     fake = _ProviderQueSempreFalha()
-    # data antiga p/ não colidir com nenhuma saída/cache real existente
     trends.extrair(date(1990, 1, 1), provider=fake)
     assert fake.chamadas == 2  # circuit breaker parou, não tentou os demais termos

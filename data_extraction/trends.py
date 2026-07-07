@@ -192,15 +192,18 @@ def criar_provider():
     return PytrendsProvider()
 
 
-def _caminho_cache(termo: str, data_exec: date, timeframe: str = config.TIMEFRAME) -> Path:
-    """Caminho de cache por termo + timeframe + data de extração.
+def _caminho_cache(termo: str, timeframe: str = config.TIMEFRAME) -> Path:
+    """Caminho de cache por termo + timeframe (SEM a data de execução).
 
-    O ``timeframe`` entra na chave para não misturar granularidades diferentes
-    entre execuções (ex.: um cache semanal antigo com um mensal novo).
+    Sem a data no nome, a coleta ACUMULA entre execuções e dias — essencial para
+    o pull histórico único, que pode levar vários dias / trocas de SERPAPI_KEY sem
+    rebaixar o que já veio. O ``timeframe`` entra na chave para não misturar
+    granularidades diferentes (ex.: um cache semanal antigo com um mensal novo).
+    Para forçar recoleta, apague data/raw/trends/_cache.
     """
     seguro = "".join(c if c.isalnum() else "_" for c in termo)
     tf = "".join(c if c.isalnum() else "_" for c in timeframe)
-    return config.DATA_RAW / "trends" / "_cache" / f"{seguro}__{tf}_{data_exec:%Y-%m-%d}.parquet"
+    return config.DATA_RAW / "trends" / "_cache" / f"{seguro}__{tf}.parquet"
 
 
 def extrair(data_exec: date | None = None, provider=None) -> Path:
@@ -232,7 +235,7 @@ def extrair(data_exec: date | None = None, provider=None) -> Path:
     primeiro_fetch = True
     for lote in agrupar_em_lotes(keywords, provider.tamanho_lote):
         termos = [k["termo"] for k in lote]
-        cache = _caminho_cache("__".join(termos), data_exec)
+        cache = _caminho_cache("__".join(termos))
         cache_existente = utils.saida_existe(cache)
         if cache_existente is not None:
             logger.info("Lote em cache (%s); pulando.", termos)
