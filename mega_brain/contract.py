@@ -6,7 +6,7 @@ e validação de formato de saída."""
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Literal
+from typing import Any, Literal
 import pandas as pd
 
 @dataclass(frozen=True)
@@ -41,3 +41,25 @@ def normalizar_cross_sectional(raw: pd.Series) -> pd.Series:
         return (grupo - grupo.mean()) / desvio
     
     return raw.groupby(level="data").transform(_z_score)
+
+
+def validar_formato_saida(resultado: pd.Series, panel: pd.DataFrame) -> bool:
+    """
+    Valida que o retorno de compute_feature respeita o contrato de saída
+
+    Deve rodar antes de normalizar_cross_sectional - nunca normalizar um
+    retorno que ainda não passou por esta validação.
+    """
+    if not isinstance(resultado, pd.Series):
+        raise ValueError(
+            "compute_feature deve retornar pd.Series, retornou "
+            f"{type(resultado).__name__}"
+        )
+    
+    if not resultado.index.equals(panel.index):
+        faltando = panel.index.difference(resultado.index)
+        sobrando = resultado.index.difference(panel.index)
+        raise ValueError(
+            "índice do retorno de compute_feature não bate com panel.index "
+            f"(faltando={len(faltando)}), linha(s), sobrando={len(sobrando)} linha(s)"
+        )

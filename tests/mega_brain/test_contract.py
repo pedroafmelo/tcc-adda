@@ -62,3 +62,26 @@ def test_normalizar_cross_sectional_com_desvio_zero_gera_nan_sem_inf():
 
     assert resultado.isna().all()
     assert not np.isinf(resultado.dropna()).any()
+
+
+def test_validar_formato_saida_aceita_indice_correto():
+    panel = _painel_sintetico()
+    resultado = panel["preco"].copy()
+
+    contract.validar_formato_saida(resultado, panel)  # não deve lançar
+
+
+def test_validar_formato_saida_rejeita_indice_incompleto():
+    panel = _painel_sintetico()
+    resultado = panel["preco"].iloc[:-1]  # falta a última linha
+
+    with pytest.raises(ValueError, match="índice"):
+        contract.validar_formato_saida(resultado, panel)
+
+
+def test_validar_formato_saida_rejeita_dataframe_em_vez_de_series():
+    panel = _painel_sintetico()
+    resultado = panel[["preco"]]  # DataFrame, não Series
+
+    with pytest.raises(ValueError, match="Series"):
+        contract.validar_formato_saida(resultado, panel)
