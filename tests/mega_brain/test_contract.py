@@ -4,9 +4,24 @@ from __future__ import annotations
 
 import dataclasses
 
+import numpy as np
+import pandas as pd
 import pytest
 
 from mega_brain import contract
+
+
+def _painel_sintetico() -> pd.DataFrame:
+    ativos = ["PETR4", "VALE3", "ITUB4"]
+    datas = pd.date_range("2020-01-31", periods=4, freq="ME")
+    index = pd.MultiIndex.from_product([ativos, datas], names=["ativo", "data"])
+    return pd.DataFrame(
+        {
+            "preco": np.arange(len(index), dtype=float),
+            "trends_empresa": np.arange(len(index), dtype=float) * 2,
+        },
+        index=index,
+    )
 
 
 def test_candidate_metadata_guarda_campos_e_e_imutavel():
@@ -21,3 +36,29 @@ def test_candidate_metadata_guarda_campos_e_e_imutavel():
 
     with pytest.raises(dataclasses.FrozenInstanceError):
         meta.rota = "dspy"
+
+
+def test_normalizar_cross_sectional_bate_com_zscore_manual():
+    panel = _painel_sintetico()
+    raw = panel["preco"]
+    resultado = contract.normalizar_cross_sectional(raw)
+
+    primeira_data = panel.index.get_level_values("data")[0]
+    fatia_raw = raw.xs(primeira_data, level="data")
+    esperado = (fatia_raw - fatia_raw.mean()) / fatia_raw.std()
+
+    pd.testing.assert_series_equal(
+        resultado.xs(primeira_data, level="data"), esperado, check_names=False
+    )
+
+
+def test_normalizar_cross_sectional_com_desvio_zero_gera_nan_sem_inf():
+    ativos = ["PETR4", "VALE3", "ITUB4"]
+    datas = pd.date_range("2020-01-31", periods=2, freq="ME")
+    index = pd.MultiIndex.from_product([ativos, datas], names=["ativo", "data"])
+    raw = pd.Series(5.0, index=index)  # mesmo valor bruto pra todo mundo, toda data
+
+    resultado = contract.normalizar_cross_sectional(raw)
+
+    assert resultado.isna().all()
+    assert not np.isinf(resultado.dropna()).any()
