@@ -68,6 +68,12 @@ notícia pra intenção de negociar", não só "usa a coluna trends_ticker").
 
 ## Bibliotecas permitidas
 
-Só `pandas` e `numpy` dentro de `compute_feature` — sem I/O (arquivo, rede),
-sem `import` de bibliotecas fora dessas duas. (Enforcement exato — checagem de
-AST ou sandboxing de exec — é decisão do pipeline de validação, passo 3.)
+`pandas`, `numpy`, `math`, `scipy` e `statsmodels` dentro de `compute_feature` —
+sem I/O (arquivo, rede), sem `import` de nenhuma biblioteca (nem essas cinco: elas
+já chegam prontas no namespace de execução, `import` dentro do código da
+candidata é sempre proibido, use ou não use as libs liberadas).
+
+Enforcement em `mega_brain/validation.py`: `checar_sem_lookahead_estatico` rejeita
+qualquer `import`; `executar_candidata` só injeta essas cinco libs + um conjunto
+restrito de builtins seguros no namespace do `exec()` — nada além disso está
+acessível de dentro do código da candidata.
