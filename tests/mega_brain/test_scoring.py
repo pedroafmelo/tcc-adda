@@ -1,0 +1,106 @@
+"""Testes do scoring de candidatas (mega_brain/scoring.py): IC de Spearman + Sharpe."""
+
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from mega_brain import scoring
+
+
+def _serie_sintetica(n_ativos: int, n_meses: int, seed: int) -> pd.Series:
+    rng = np.random.RandomState(seed)
+    ativos = [f"A{i}" for i in range(n_ativos)]
+    datas = pd.date_range("2020-01-31", periods=n_meses, freq="ME")
+    index = pd.MultiIndex.from_product([ativos, datas], names=["ativo", "data"])
+    return pd.Series(rng.standard_normal(len(index)), index=index)
+
+
+def test_ic_spearman_com_relacao_perfeita_da_ic_maximo():
+    feature = _serie_sintetica(n_ativos=6, n_meses=8, seed=0)
+    retorno = feature**3  # transformação monotônica, preserva os ranks dentro de cada mês
+
+    ic = scoring.calcular_ic_spearman(feature, retorno, minimo_ativos=5)
+
+    assert ic == pytest.approx(1.0)
+
+
+def test_ic_spearman_sem_relacao_da_ic_proximo_de_zero():
+    feature = _serie_sintetica(n_ativos=6, n_meses=200, seed=1)
+    retorno = _serie_sintetica(n_ativos=6, n_meses=200, seed=2)
+
+    ic = scoring.calcular_ic_spearman(feature, retorno, minimo_ativos=5)
+
+    assert abs(ic) < 0.3
+
+
+def test_ic_spearman_ignora_mes_com_poucos_ativos_validos():
+    ativos = [f"A{i}" for i in range(6)]
+    datas = pd.date_range("2020-01-31", periods=2, freq="ME")
+    index = pd.MultiIndex.from_product([ativos, datas], names=["ativo", "data"])
+
+    feature = pd.Series(np.nan, index=index)
+    retorno = pd.Series(np.nan, index=index)
+    data_boa, data_ruim = datas[0], datas[1]
+
+    # mês bom: 6 ativos válidos, relação perfeita positiva.
+    for i, ativo in enumerate(ativos):
+        feature.loc[(ativo, data_boa)] = float(i)
+        retorno.loc[(ativo, data_boa)] = float(i)
+
+    # mês ruim: só 2 ativos válidos (< minimo_ativos=5), relação perfeita
+    # NEGATIVA — se entrasse na média, puxaria o IC de 1.0 pra 0.0.
+    feature.loc[(ativos[0], data_ruim)] = 1.0
+    feature.loc[(ativos[1], data_ruim)] = 2.0
+    retorno.loc[(ativos[0], data_ruim)] = 2.0
+    retorno.loc[(ativos[1], data_ruim)] = 1.0
+
+    ic = scoring.calcular_ic_spearman(feature, retorno, minimo_ativos=5)
+
+    assert ic == pytest.approx(1.0)
+
+
+def test_sharpe_carteira_bate_com_calculo_manual():
+    ativos = ["A", "B"]
+    datas = pd.date_range("2020-01-31", periods=3, freq="ME")
+    index = pd.MultiIndex.from_product([ativos, datas], names=["ativo", "data"])
+
+    feature = pd.Series([1.0, 1.0, 1.0, -1.0, -1.0, -1.0], index=index)
+    retorno = pd.Series([0.10, 0.05, 0.15, -0.10, -0.05, -0.15], index=index)
+
+    sharpe = scoring.calcular_sharpe_carteira(feature, retorno)
+
+    retornos_portfolio_esperado = pd.Series([0.10, 0.05, 0.15])
+    esperado = (
+        retornos_portfolio_esperado.mean()
+        / retornos_portfolio_esperado.std()
+        * np.sqrt(12)
+    )
+    assert sharpe == pytest.approx(esperado)
+
+
+def test_sharpe_carteira_ignora_data_com_feature_toda_zero():
+    ativos = ["A", "B"]
+    datas = pd.date_range("2020-01-31", periods=2, freq="ME")
+    index = pd.MultiIndex.from_product([ativos, datas], names=["ativo", "data"])
+
+    feature = pd.Series([1.0, 0.0, -1.0, 0.0], index=index)  # d1: [1,-1], d2: [0,0]
+    retorno = pd.Series([0.10, 0.05, -0.10, -0.05], index=index)
+
+    sharpe = scoring.calcular_sharpe_carteira(feature, retorno)
+
+    # só a data 1 sobra válida; desvio-padrão de 1 ponto é indefinido (NaN),
+    # então o Sharpe tem que ser NaN, não um erro de divisão por zero.
+    assert np.isnan(sharpe)
+
+
+def test_pontuar_candidata_devolve_as_duas_metricas():
+    feature = _serie_sintetica(n_ativos=6, n_meses=8, seed=0)
+    retorno = feature**3
+
+    resultado = scoring.pontuar_candidata(feature, retorno, minimo_ativos=5)
+
+    assert isinstance(resultado, scoring.ScoreCandidata)
+    assert resultado.ic_medio == pytest.approx(1.0)
+    assert resultado.sharpe > 0
