@@ -101,11 +101,15 @@ planilha — erro de digitação na fonte), cai no fallback `Data do Bal + 90 di
 Colunas do painel: `valor_mercado`, `p_l`, `p_vpa`, `roe`, `margem_liquida`,
 `divida_liquida_patrimonio`, `receita_liquida`.
 
-**⚠️ Cuidado com unidade em `divida_liquida_patrimonio`**: os valores observados
-pra PETR4 (~73-80) são incompatíveis com "vezes o patrimônio" — provavelmente já
-vem em **%** do Economática, não como razão pura. Não confirmado com certeza
-ainda; qualquer feature que use essa coluna deve conferir a escala antes de
-assumir.
+**Unidade de `divida_liquida_patrimonio`**: confirmado na plataforma do
+Economática — vem em **%**, não como razão pura (72,6 significa 72,6% do
+patrimônio, não "72,6 vezes"). Valores além de **±500%** viram `NaN` na
+construção do painel (`mega_brain/painel.py`) — acontece quando o patrimônio
+líquido da empresa está perto de zero (ex.: empresa em recuperação judicial),
+o que faz a razão explodir matematicamente (base tinha de -24436% a +17910%).
+Sem esse corte, um único valor desses contaminaria o z-score cross-sectional
+do mês inteiro em `normalizar_cross_sectional` — não é só a linha da empresa
+que fica ruim, é todo mundo naquele mês.
 
 **Bancos**: `divida_liquida_patrimonio` não é comparável entre banco e
 não-banco (depósito não é "dívida" no mesmo sentido de alavancagem de risco).

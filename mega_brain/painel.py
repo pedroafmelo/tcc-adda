@@ -267,6 +267,16 @@ def carregar_fundamentos(universo: list) -> pd.DataFrame:
     for col in _COLUNAS_FUNDAMENTOS.values():
         bruto[col] = pd.to_numeric(bruto[col].replace("-", np.nan), errors="coerce")
 
+    # DL/PL vem em % do Economática (confirmado na plataforma). Quando o
+    # patrimônio líquido da empresa está perto de zero (ex.: empresa em
+    # recuperação judicial), a razão explode matematicamente (visto na base:
+    # de -24436% a +17910%) -- isso contaminaria o z-score cross-sectional
+    # do mês inteiro em normalizar_cross_sectional, não só a linha da
+    # empresa. Vira NaN além de ±500% (~2% das linhas, ainda permite
+    # alavancagem bem alta antes de cortar).
+    limite = bruto["divida_liquida_patrimonio"].abs() > 500
+    bruto.loc[limite, "divida_liquida_patrimonio"] = np.nan
+
     lag_dias = (bruto["data_divulgacao"] - bruto["data_bal"]).dt.days
     lag_suspeito = lag_dias.isna() | (lag_dias > LAG_SUSPEITO_DIAS)
     fallback = bruto["data_bal"] + pd.Timedelta(days=LAG_FALLBACK_DIAS)
