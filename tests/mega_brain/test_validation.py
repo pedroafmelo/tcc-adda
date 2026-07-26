@@ -110,6 +110,24 @@ def test_estatico_rejeita_codigo_com_cerca_markdown_como_valueerror():
         validation.checar_sem_lookahead_estatico(code_cercado)
 
 
+CODE_COM_ISINSTANCE = """
+def compute_feature(panel):
+    preco = panel['preco']
+    if not isinstance(preco, pd.Series):
+        raise TypeError('esperado Series')
+    return preco.groupby(level='ativo').transform(lambda s: s.rolling(3).mean())
+"""
+
+
+def test_executar_candidata_permite_isinstance():
+    # descoberto numa rodada real da rota DSPy: isinstance() é rejeitado por
+    # NameError (não estava em BUILTINS_SEGUROS) mesmo sendo só introspecção,
+    # sem I/O nem efeito colateral -- adicionado à allowlist.
+    panel = _painel_com_n_meses(12)
+    resultado = validation.executar_candidata(CODE_COM_ISINSTANCE, panel)
+    assert isinstance(resultado, pd.Series)
+
+
 def test_empirico_aceita_feature_sem_lookahead():
     panel = _painel_com_n_meses(12)
     resultado_completo = validation.executar_candidata(CODE_VALIDO, panel)

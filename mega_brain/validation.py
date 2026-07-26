@@ -15,7 +15,7 @@ from mega_brain import contract
 BUILTINS_SEGUROS = {
     "len": len, "range": range, "min": min, "max": max,
     "abs": abs, "float": float, "int": int, "str": str,
-    "bool": bool, "sum": sum, "round": round,
+    "bool": bool, "sum": sum, "round": round, "isinstance": isinstance,
 }
 
 CHAMADAS_PERIGOSAS = {"open", "eval", "exec", "__import__", "compile", "input"}
