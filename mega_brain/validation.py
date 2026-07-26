@@ -41,7 +41,10 @@ def checar_sem_lookahead_estatico(code: str) -> None:
     """Analisa o código (sem executar) e rejeita padrões óbvios de look-ahead
     ou acesso perigoso: import, shift negativo, rolling(center=True), builtins
     perigosos."""
-    arvore = ast.parse(code)
+    try:
+        arvore = ast.parse(code)
+    except SyntaxError as e:
+        raise ValueError(f"código da candidata não é Python válido: {e}") from e
 
     for no in ast.walk(arvore):
         if isinstance(no, (ast.Import, ast.ImportFrom)):

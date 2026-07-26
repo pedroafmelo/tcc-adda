@@ -100,6 +100,16 @@ def test_estatico_rejeita_chamada_perigosa():
         validation.checar_sem_lookahead_estatico(CODE_COM_CHAMADA_PERIGOSA)
 
 
+def test_estatico_rejeita_codigo_com_cerca_markdown_como_valueerror():
+    # descoberto numa rodada real da rota DSPy: sem json_schema forçado, o
+    # LLM às vezes devolve o code cercado em ```python ... ``` -- isso é
+    # SyntaxError puro do ast.parse, precisa virar ValueError (rejeição
+    # normal), não derrubar o lote inteiro.
+    code_cercado = "```python\n" + CODE_VALIDO.strip() + "\n```"
+    with pytest.raises(ValueError, match="não é Python válido"):
+        validation.checar_sem_lookahead_estatico(code_cercado)
+
+
 def test_empirico_aceita_feature_sem_lookahead():
     panel = _painel_com_n_meses(12)
     resultado_completo = validation.executar_candidata(CODE_VALIDO, panel)

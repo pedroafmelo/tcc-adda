@@ -80,6 +80,20 @@ def construir_contexto_rodada(justificativas_aceitas: list[str]) -> str:
     return "Candidatas já aceitas, evite repetir uma ideia parecida:\n" + lista
 
 
+def _remover_cerca_markdown(code: str) -> str:
+    """DSPy não força json_schema como o Structured Prompting -- às vezes o
+    campo `code` vem cercado em ```python ... ``` (formatação de markdown,
+    não parte do código). Remove só isso; qualquer outro problema de sintaxe
+    continua sendo pego (e rejeitado) por checar_sem_lookahead_estatico."""
+    texto = code.strip()
+    if not texto.startswith("```"):
+        return texto
+    linhas = texto.splitlines()[1:]
+    if linhas and linhas[-1].strip() == "```":
+        linhas = linhas[:-1]
+    return "\n".join(linhas)
+
+
 def gerar_candidata_dspy(
     programa: dspy.Module, justificativas_aceitas: list[str]
 ) -> tuple[str, str]:
@@ -90,7 +104,7 @@ def gerar_candidata_dspy(
         base_conhecimento=carregar_base_conhecimento(),
         contexto_rodada=construir_contexto_rodada(justificativas_aceitas),
     )
-    return resultado.code, resultado.justificativa
+    return _remover_cerca_markdown(resultado.code), resultado.justificativa
 
 
 def construir_metrica(panel: pd.DataFrame, retorno_futuro: pd.Series):

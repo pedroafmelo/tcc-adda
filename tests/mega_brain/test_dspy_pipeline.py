@@ -67,6 +67,20 @@ def test_gerar_candidata_dspy_parseia_resposta_estruturada():
     assert justificativa == "Momentum de preço."
 
 
+def test_gerar_candidata_dspy_remove_cerca_markdown_do_code():
+    code_cercado = "```python\n" + CODE_VALIDO.strip() + "\n```"
+    lm = DummyLM(
+        [{"reasoning": "pensando...", "code": code_cercado, "justificativa": "Momentum de preço."}]
+    )
+    dspy.configure(lm=lm)
+    programa = dspy.ChainOfThought(dspy_pipeline.GerarFeatureSignature)
+
+    code, _ = dspy_pipeline.gerar_candidata_dspy(programa, [])
+
+    assert code.startswith("def compute_feature")
+    assert "```" not in code
+
+
 def test_montar_trainset_varia_contexto_rodada_e_marca_inputs():
     justificativas = ["Ideia 1.", "Ideia 2.", "Ideia 3."]
     trainset = dspy_pipeline.montar_trainset(justificativas)
