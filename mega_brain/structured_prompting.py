@@ -30,8 +30,8 @@ que segue exatamente o contrato abaixo:
   automaticamente).
 - O índice do retorno deve ser exatamente igual a `panel.index` — onde não \
   for possível calcular, use NaN, nunca omita a linha.
-- Só pode usar `pandas` (`pd`), `numpy` (`np`), `math`, `scipy` e \
-  `statsmodels` — sem import dentro do código, sem I/O.
+- Só pode usar `pandas` (`pd`), `numpy` (`np`), `math`, `scipy` (`sp`) e \
+  `statsmodels` (`sm`) — sem import dentro do código, sem I/O.
 - Sem look-ahead: toda janela de rolling/ewm deve ser não-negativa e usar \
   groupby('ativo') antes de qualquer operação temporal.
 
@@ -41,13 +41,20 @@ atenção de notícia pra intenção de negociar"), não só descrevendo o cálc
 """
 
 
+def carregar_base_conhecimento() -> str:
+    """Concatena schema+glossário+restrições — sem a instrução da tarefa.
+    Reaproveitado pela rota DSPy (mega_brain/dspy_pipeline.py): lá a
+    instrução de tarefa vira o docstring otimizável do Signature, então só a
+    base de conhecimento (regra técnica, imutável) entra como input field."""
+    docs = ["schema.md", "glossario_economico.md", "restricoes_tecnicas.md"]
+    partes = [(_KNOWLEDGE_BASE / doc).read_text(encoding="utf-8") for doc in docs]
+    return "\n\n---\n\n".join(partes)
+
+
 def construir_prompt_sistema() -> str:
     """Concatena a base de conhecimento (schema, glossário, restrições) com
     a instrução da tarefa. Fixo entre chamadas — cacheável."""
-    docs = ["schema.md", "glossario_economico.md", "restricoes_tecnicas.md"]
-    partes = [(_KNOWLEDGE_BASE / doc).read_text(encoding="utf-8") for doc in docs]
-    partes.append(_INSTRUCAO_TAREFA)
-    return "\n\n---\n\n".join(partes)
+    return carregar_base_conhecimento() + "\n\n---\n\n" + _INSTRUCAO_TAREFA
 
 
 _SCHEMA_SAIDA = {

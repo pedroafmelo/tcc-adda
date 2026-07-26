@@ -6,11 +6,13 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import Callable
 
 import anthropic
+import dspy
 import pandas as pd
 
-from mega_brain import contract, scoring, structured_prompting, validation
+from mega_brain import contract, dspy_pipeline, scoring, structured_prompting, validation
 from mega_brain.painel import JANELA_DESCOBERTA, filtrar_janela
 
 CANDIDATES_DIR = Path(__file__).resolve().parent / "candidates"
@@ -42,15 +44,19 @@ def _proximo_id() -> int:
         return sum(1 for _ in arquivo)
 
 
-def rodar_lote(
+def _rodar_lote_generico(
     n_candidatas: int,
-    client: anthropic.Anthropic,
+    gerar_fn: Callable[[list[str]], tuple[str, str]],
+    rota: str,
     panel: pd.DataFrame,
     retorno_futuro: pd.Series,
 ) -> list[dict]:
-    """Gera `n_candidatas` via Structured Prompting. Candidatas que falham na
-    validação são só logadas (não salvas); as que passam são pontuadas e
-    gravadas em `candidates/manifest.jsonl`, uma linha por candidata."""
+    """Laço comum às duas rotas: gera, valida, pontua só na janela de
+    descoberta, salva em `candidates/manifest.jsonl`. `gerar_fn` isola a
+    única diferença real entre Structured Prompting e DSPy -- como uma
+    candidata é gerada. Candidatas que falham na validação são só logadas
+    (não salvas); as que passam são pontuadas e gravadas, uma linha por
+    candidata."""
     CANDIDATES_DIR.mkdir(parents=True, exist_ok=True)
 
     proximo_id = _proximo_id()
@@ -59,7 +65,7 @@ def rodar_lote(
     salvas: list[dict] = []
 
     for i in range(n_candidatas):
-        code, justificativa = structured_prompting.gerar_candidata(client, justificativas_aceitas)
+        code, justificativa = gerar_fn(justificativas_aceitas)
 
         try:
             normalizado = validation.validar_candidata(code, panel, aceitas_normalizadas)
@@ -75,7 +81,7 @@ def rodar_lote(
         normalizado_descoberta = filtrar_janela(normalizado, *JANELA_DESCOBERTA)
         retorno_descoberta = filtrar_janela(retorno_futuro, *JANELA_DESCOBERTA)
         score = scoring.pontuar_candidata(normalizado_descoberta, retorno_descoberta)
-        metadata = contract.CandidateMetadata(code=code, justificativa=justificativa, rota="structured")
+        metadata = contract.CandidateMetadata(code=code, justificativa=justificativa, rota=rota)
 
         registro = {
             "id": proximo_id + len(salvas),
@@ -96,3 +102,33 @@ def rodar_lote(
         )
 
     return salvas
+
+
+def rodar_lote(
+    n_candidatas: int,
+    client: anthropic.Anthropic,
+    panel: pd.DataFrame,
+    retorno_futuro: pd.Series,
+) -> list[dict]:
+    """Gera `n_candidatas` via Structured Prompting."""
+
+    def gerar_fn(justificativas_aceitas: list[str]) -> tuple[str, str]:
+        return structured_prompting.gerar_candidata(client, justificativas_aceitas)
+
+    return _rodar_lote_generico(n_candidatas, gerar_fn, "structured", panel, retorno_futuro)
+
+
+def rodar_lote_dspy(
+    n_candidatas: int,
+    programa: dspy.Module,
+    panel: pd.DataFrame,
+    retorno_futuro: pd.Series,
+) -> list[dict]:
+    """Gera `n_candidatas` via DSPy/MIPRO. `programa` já deve estar
+    compilado (dspy_pipeline.otimizar_programa) e o LM global do DSPy já
+    configurado (dspy_pipeline.configurar_lm)."""
+
+    def gerar_fn(justificativas_aceitas: list[str]) -> tuple[str, str]:
+        return dspy_pipeline.gerar_candidata_dspy(programa, justificativas_aceitas)
+
+    return _rodar_lote_generico(n_candidatas, gerar_fn, "dspy", panel, retorno_futuro)
