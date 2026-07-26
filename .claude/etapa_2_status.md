@@ -4,7 +4,19 @@
 > reinício, nova sessão), cole este arquivo inteiro como contexto — junto com
 > `.claude/etapa_2.md` (o doc original da etapa) — pra continuar do mesmo ponto.
 
-## Onde estamos: passos 1-6 completos e testados; passo 7 rodando (as duas rotas já populam candidates/); falta passo 8 (consolidação)
+## ETAPA 2 COMPLETA (2026-07-26) — todos os 8 passos feitos, testados e commitados
+
+Passo 8 (consolidação) fechado: `mega_brain/baseline.py` (5 features
+manuais: Momentum, Value/earnings yield, Size, Qualidade/ROE, Atenção bruta
+do Trends), `mega_brain/consolidacao.py` (Top-10 por rota + Baseline
+inteiro + Combined = união dos Top-10) e
+`mega_brain/candidates/consolidacao.md` (tabela com média/mediana +
+discussão qualitativa dos temas econômicos por rota). 67 testes passando.
+Manifest final: 33 structured + 22 dspy + 5 baseline = 60 candidatas.
+
+**Próxima etapa do projeto**: Etapa 3 (Previsão de retornos cross-sectionais
+— RF/XGBoost/LSTM/GRU), prompt já escrito em `.claude/etapa_3.md`. Ainda não
+iniciada.
 
 **Atualização 2026-07-26 (madrugada)**: o usuário pediu explicitamente pra eu
 concluir o passo 6 sozinho (ia dormir, prazo apertado) -- decisão registrada
