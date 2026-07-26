@@ -235,7 +235,10 @@ reais, nenhum teste mockado pegaria):
    conhecido, considerar isso ao consolidar no passo 8.
 
 **Resultado real no manifest** (`mega_brain/candidates/manifest.jsonl`,
-40 linhas): 33 `structured` + 7 `dspy` (ids 33-39). Instrução final que o
+55 linhas, atualizado 2026-07-26): 33 `structured` + 22 `dspy` (pool
+balanceado a pedido do usuário — rodou-se mais 15 lotes reaproveitando o
+programa já compilado, 13 aceitas + depois 2 de backfill após liberar
+`isinstance` na allowlist). Instrução final que o
 MIPRO convergiu (de 3 propostas, venceu a de "comitê de risco" — framing de
 consequência real de erro de look-ahead): salva em
 `candidates/dspy_programa_compilado/` e reproduzida no histórico de commit
