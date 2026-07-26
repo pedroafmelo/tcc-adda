@@ -105,6 +105,38 @@ def test_rodar_lote_nao_reinicia_id_em_chamadas_seguintes(tmp_path, monkeypatch)
     assert ids == [0, 1]
 
 
+def test_codigo_como_compute_feature_renomeia_a_funcao():
+    from mega_brain import baseline
+
+    codigo = runner._codigo_como_compute_feature(baseline.qualidade_roe)
+
+    assert codigo.startswith("def compute_feature(")
+    assert "qualidade_roe" not in codigo.split("\n", 1)[0]
+
+
+def test_rodar_lote_baseline_salva_as_5_features_no_manifest(tmp_path, monkeypatch):
+    monkeypatch.setattr(runner, "CANDIDATES_DIR", tmp_path)
+    monkeypatch.setattr(runner, "MANIFEST", tmp_path / "manifest.jsonl")
+
+    panel = _painel_com_n_meses(36)
+    rng = np.random.RandomState(1)
+    n = len(panel)
+    panel = panel.assign(
+        p_l=rng.uniform(-20, 40, n),
+        valor_mercado=rng.uniform(1e6, 1e9, n),
+        roe=rng.uniform(-50, 50, n),
+        trends_ticker=rng.uniform(0, 100, n),
+    )
+    retorno_futuro = runner.calcular_retorno_futuro(panel)
+
+    salvas = runner.rodar_lote_baseline(panel, retorno_futuro)
+
+    assert len(salvas) == 5
+    assert all(registro["rota"] == "baseline" for registro in salvas)
+    linhas = (tmp_path / "manifest.jsonl").read_text(encoding="utf-8").splitlines()
+    assert len(linhas) == 5
+
+
 def test_rodar_lote_nao_salva_candidata_que_falha_validacao(tmp_path, monkeypatch):
     monkeypatch.setattr(runner, "CANDIDATES_DIR", tmp_path)
     monkeypatch.setattr(runner, "MANIFEST", tmp_path / "manifest.jsonl")

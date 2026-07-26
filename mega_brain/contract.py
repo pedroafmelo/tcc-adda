@@ -19,7 +19,7 @@ class CandidateMetadata:
 
     code: str
     justificativa: str
-    rota: Literal["structured", "dspy"]
+    rota: Literal["structured", "dspy", "baseline"]
 
 
 def normalizar_cross_sectional(raw: pd.Series) -> pd.Series:

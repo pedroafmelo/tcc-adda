@@ -1,10 +1,12 @@
-"""Runner da rota Structured Prompting: gera candidatas, valida contra o
-painel real, pontua (IC de Spearman + Sharpe) e salva as que passarem em
-`mega_brain/candidates/manifest.jsonl`."""
+"""Runner das três rotas (Structured Prompting, DSPy, Baseline): gera/obtém
+candidatas, valida contra o painel real, pontua (IC de Spearman + Sharpe) e
+salva as que passarem em `mega_brain/candidates/manifest.jsonl`."""
 
 from __future__ import annotations
 
+import inspect
 import json
+import re
 from pathlib import Path
 from typing import Callable
 
@@ -12,11 +14,41 @@ import anthropic
 import dspy
 import pandas as pd
 
-from mega_brain import contract, dspy_pipeline, scoring, structured_prompting, validation
+from mega_brain import baseline, contract, dspy_pipeline, scoring, structured_prompting, validation
 from mega_brain.painel import JANELA_DESCOBERTA, filtrar_janela
 
 CANDIDATES_DIR = Path(__file__).resolve().parent / "candidates"
 MANIFEST = CANDIDATES_DIR / "manifest.jsonl"
+
+BASELINE_FEATURES: list[tuple[Callable[[pd.DataFrame], pd.Series], str]] = [
+    (
+        baseline.momentum_preco,
+        "Momentum de preço 12m-1m (Jegadeesh-Titman): ações que subiram mais "
+        "nos últimos 12 meses (excluindo o mês mais recente) tendem a continuar "
+        "subindo no curto prazo.",
+    ),
+    (
+        baseline.value_earnings_yield,
+        "Value (earnings yield = 1/P_L): ações mais baratas em relação ao "
+        "lucro que geram tendem a ter retorno esperado maior.",
+    ),
+    (
+        baseline.size_valor_mercado,
+        "Size: empresas menores tendem a ter retorno esperado maior que "
+        "empresas grandes (small-cap premium).",
+    ),
+    (
+        baseline.qualidade_roe,
+        "Qualidade (ROE): empresas mais rentáveis sobre o patrimônio líquido "
+        "tendem a superar empresas menos rentáveis.",
+    ),
+    (
+        baseline.atencao_bruta_trends,
+        "Atenção bruta do Google Trends (busca pelo ticker), sem nenhum "
+        "processamento -- referência pra medir se a atenção crua já tem poder "
+        "preditivo por si só, sem o que Structured/DSPy fazem em cima dela.",
+    ),
+]
 
 
 def calcular_retorno_futuro(panel: pd.DataFrame) -> pd.Series:
@@ -132,3 +164,27 @@ def rodar_lote_dspy(
         return dspy_pipeline.gerar_candidata_dspy(programa, justificativas_aceitas)
 
     return _rodar_lote_generico(n_candidatas, gerar_fn, "dspy", panel, retorno_futuro)
+
+
+def _codigo_como_compute_feature(func: Callable[[pd.DataFrame], pd.Series]) -> str:
+    """Extrai o código fonte de uma função de mega_brain/baseline.py e
+    renomeia pra compute_feature, o único nome que
+    validation.executar_candidata reconhece -- assim as features manuais
+    passam pelo EXATO mesmo pipeline de validação das candidatas geradas."""
+    fonte = inspect.getsource(func)
+    return re.sub(rf"^def {func.__name__}\(", "def compute_feature(", fonte, count=1)
+
+
+def rodar_lote_baseline(panel: pd.DataFrame, retorno_futuro: pd.Series) -> list[dict]:
+    """Roda as 5 features manuais clássicas (mega_brain/baseline.py) pelo
+    mesmo pipeline de validação+scoring das rotas geradas -- garante que a
+    comparação das 4 configurações no passo 8 seja apples-to-apples."""
+    fila = iter(BASELINE_FEATURES)
+
+    def gerar_fn(justificativas_aceitas: list[str]) -> tuple[str, str]:
+        func, justificativa = next(fila)
+        return _codigo_como_compute_feature(func), justificativa
+
+    return _rodar_lote_generico(
+        len(BASELINE_FEATURES), gerar_fn, "baseline", panel, retorno_futuro
+    )
