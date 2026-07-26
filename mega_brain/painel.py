@@ -288,6 +288,29 @@ def carregar_fundamentos(universo: list) -> pd.DataFrame:
 
 
 # --------------------------------------------------------------------------
+# Janelas de validação (protocolo do projeto -- não reinventar, ver
+# .claude/etapa_2.md seção 7 e .claude/etapa_3.md)
+# --------------------------------------------------------------------------
+
+# Descoberta: única janela onde IC/Sharpe podem influenciar decisão (aceitar
+# candidata, dar feedback pro MIPRO). Avaliação: só pra reportar resultado
+# final das 4 configurações -- nenhuma decisão pode olhar pra ela.
+JANELA_DESCOBERTA = ("2019-01-01", "2021-12-31")
+JANELA_AVALIACAO = ("2022-01-01", "2024-12-31")
+
+
+def filtrar_janela(serie: pd.Series, inicio: str, fim: str) -> pd.Series:
+    """Recorta uma Series indexada por (ativo, data) pro intervalo [inicio, fim].
+
+    Usado só na hora de *pontuar* (calcular IC/Sharpe) -- o painel usado pra
+    calcular a feature em si continua completo, senão uma janela de rolling
+    perto do início da janela de descoberta ficaria sem histórico suficiente.
+    """
+    datas = serie.index.get_level_values("data")
+    return serie[(datas >= inicio) & (datas <= fim)]
+
+
+# --------------------------------------------------------------------------
 # Montagem final
 # --------------------------------------------------------------------------
 

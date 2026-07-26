@@ -87,6 +87,24 @@ def test_rodar_lote_salva_candidata_valida_no_manifest(tmp_path, monkeypatch):
     assert registro["justificativa"] == "Momentum de preço."
 
 
+def test_rodar_lote_nao_reinicia_id_em_chamadas_seguintes(tmp_path, monkeypatch):
+    monkeypatch.setattr(runner, "CANDIDATES_DIR", tmp_path)
+    monkeypatch.setattr(runner, "MANIFEST", tmp_path / "manifest.jsonl")
+
+    panel = _painel_com_n_meses(12)
+    retorno_futuro = runner.calcular_retorno_futuro(panel)
+
+    client = MagicMock()
+    client.messages.create.return_value = _resposta_falsa(CODE_VALIDO, "Momentum de preço.")
+
+    runner.rodar_lote(1, client, panel, retorno_futuro)
+    runner.rodar_lote(1, client, panel, retorno_futuro)
+
+    linhas = (tmp_path / "manifest.jsonl").read_text(encoding="utf-8").splitlines()
+    ids = [json.loads(linha)["id"] for linha in linhas]
+    assert ids == [0, 1]
+
+
 def test_rodar_lote_nao_salva_candidata_que_falha_validacao(tmp_path, monkeypatch):
     monkeypatch.setattr(runner, "CANDIDATES_DIR", tmp_path)
     monkeypatch.setattr(runner, "MANIFEST", tmp_path / "manifest.jsonl")

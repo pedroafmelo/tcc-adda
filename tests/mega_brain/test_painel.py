@@ -47,3 +47,17 @@ def test_meses_pt_cobre_os_12_meses():
     assert len(painel.MESES_PT) == 12
     assert painel.MESES_PT["Jan"] == "01"
     assert painel.MESES_PT["Dez"] == "12"
+
+
+def test_filtrar_janela_recorta_so_o_intervalo():
+    ativos = ["A", "B"]
+    datas = pd.date_range("2018-06-30", periods=48, freq="ME")
+    index = pd.MultiIndex.from_product([ativos, datas], names=["ativo", "data"])
+    serie = pd.Series(range(len(index)), index=index, dtype=float)
+
+    recortada = painel.filtrar_janela(serie, *painel.JANELA_DESCOBERTA)
+
+    datas_recortadas = recortada.index.get_level_values("data")
+    assert datas_recortadas.min() >= pd.Timestamp("2019-01-01")
+    assert datas_recortadas.max() <= pd.Timestamp("2021-12-31")
+    assert len(recortada) < len(serie)

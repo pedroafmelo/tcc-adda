@@ -11,6 +11,7 @@ import anthropic
 import pandas as pd
 
 from mega_brain import contract, scoring, structured_prompting, validation
+from mega_brain.painel import JANELA_DESCOBERTA, filtrar_janela
 
 CANDIDATES_DIR = Path(__file__).resolve().parent / "candidates"
 MANIFEST = CANDIDATES_DIR / "manifest.jsonl"
@@ -31,6 +32,16 @@ def calcular_retorno_futuro(panel: pd.DataFrame) -> pd.Series:
     return retorno - benchmark
 
 
+def _proximo_id() -> int:
+    """Conta quantas linhas já existem no manifesto, pra continuar a
+    numeração em vez de reiniciar do zero a cada chamada de rodar_lote
+    (senão duas rodadas geram `id` duplicado)."""
+    if not MANIFEST.exists():
+        return 0
+    with MANIFEST.open(encoding="utf-8") as arquivo:
+        return sum(1 for _ in arquivo)
+
+
 def rodar_lote(
     n_candidatas: int,
     client: anthropic.Anthropic,
@@ -42,6 +53,7 @@ def rodar_lote(
     gravadas em `candidates/manifest.jsonl`, uma linha por candidata."""
     CANDIDATES_DIR.mkdir(parents=True, exist_ok=True)
 
+    proximo_id = _proximo_id()
     aceitas_normalizadas: list[pd.Series] = []
     justificativas_aceitas: list[str] = []
     salvas: list[dict] = []
@@ -55,11 +67,18 @@ def rodar_lote(
             print(f"[{i + 1}/{n_candidatas}] rejeitada na validação: {erro}")
             continue
 
-        score = scoring.pontuar_candidata(normalizado, retorno_futuro)
+        # Pontuar só com a janela de descoberta (jan/2019-dez/2021) -- é a
+        # única onde a decisão de aceitar/rejeitar pode se basear, senão
+        # "vaza" informação da janela de avaliação pra decisão de design.
+        # O painel usado pra CALCULAR a feature (validar_candidata acima)
+        # continua completo -- só o score é recortado.
+        normalizado_descoberta = filtrar_janela(normalizado, *JANELA_DESCOBERTA)
+        retorno_descoberta = filtrar_janela(retorno_futuro, *JANELA_DESCOBERTA)
+        score = scoring.pontuar_candidata(normalizado_descoberta, retorno_descoberta)
         metadata = contract.CandidateMetadata(code=code, justificativa=justificativa, rota="structured")
 
         registro = {
-            "id": len(salvas),
+            "id": proximo_id + len(salvas),
             "rota": metadata.rota,
             "code": metadata.code,
             "justificativa": metadata.justificativa,
