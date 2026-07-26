@@ -12,6 +12,7 @@ mesma base de conhecimento do Structured Prompting)."""
 from __future__ import annotations
 
 import os
+from pathlib import Path
 
 import dspy
 import pandas as pd
@@ -24,6 +25,7 @@ from mega_brain.structured_prompting import carregar_base_conhecimento
 load_dotenv()
 
 MODELO = "anthropic/claude-sonnet-5"
+PROGRAMA_COMPILADO = Path(__file__).resolve().parent / "candidates" / "dspy_programa_compilado"
 
 
 class GerarFeatureSignature(dspy.Signature):
@@ -40,10 +42,33 @@ def configurar_lm() -> dspy.LM:
     """Configura o LM global do DSPy pro mesmo modelo do Structured
     Prompting (claude-sonnet-5) -- consistência entre rotas. Chamar uma vez
     antes de gerar_candidata_dspy/otimizar_programa numa rodada real; nos
-    testes o LM configurado é sempre um dspy.utils.DummyLM."""
-    lm = dspy.LM(MODELO, api_key=os.environ["ANTHROPIC_API_KEY"], max_tokens=4096)
+    testes o LM configurado é sempre um dspy.utils.DummyLM.
+
+    max_tokens=8192 (bem acima do 4096 do Structured Prompting): o
+    ChainOfThought soma um campo "reasoning" antes de code/justificativa, e
+    numa rodada real (2026-07-26) 4096 truncou respostas com frequência --
+    algumas candidatas quebraram na validação por causa de código cortado no
+    meio."""
+    lm = dspy.LM(MODELO, api_key=os.environ["ANTHROPIC_API_KEY"], max_tokens=8192)
     dspy.configure(lm=lm)
     return lm
+
+
+def salvar_programa(programa: dspy.Module) -> None:
+    """Persiste o programa compilado (instrução otimizada + demos) em disco
+    -- MIPROv2.compile é caro (chamadas reais, ~10min na rodada de
+    2026-07-26), não faz sentido recompilar toda vez que for gerar mais
+    candidatas."""
+    PROGRAMA_COMPILADO.parent.mkdir(parents=True, exist_ok=True)
+    programa.save(str(PROGRAMA_COMPILADO), save_program=True)
+
+
+def carregar_programa() -> dspy.Module:
+    """Carrega o programa compilado salvo por salvar_programa.
+
+    allow_pickle=True: o artefato é sempre um arquivo que este próprio
+    projeto gerou (salvar_programa), nunca uma fonte externa não confiável."""
+    return dspy.load(str(PROGRAMA_COMPILADO), allow_pickle=True)
 
 
 def construir_contexto_rodada(justificativas_aceitas: list[str]) -> str:

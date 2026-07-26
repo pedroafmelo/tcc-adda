@@ -120,6 +120,20 @@ def test_rodar_lote_dspy_salva_candidata_valida_no_manifest(tmp_path, monkeypatc
     assert len(linhas) == 1
 
 
+def test_salvar_e_carregar_programa_preserva_instrucao(tmp_path, monkeypatch):
+    monkeypatch.setattr(dspy_pipeline, "PROGRAMA_COMPILADO", tmp_path / "programa")
+
+    programa = dspy.ChainOfThought(dspy_pipeline.GerarFeatureSignature)
+    programa.predict.signature = programa.predict.signature.with_instructions(
+        "Instrução otimizada de teste."
+    )
+
+    dspy_pipeline.salvar_programa(programa)
+    carregado = dspy_pipeline.carregar_programa()
+
+    assert carregado.predict.signature.instructions == "Instrução otimizada de teste."
+
+
 def test_rodar_lote_dspy_nao_salva_candidata_que_falha_validacao(tmp_path, monkeypatch):
     monkeypatch.setattr(runner, "CANDIDATES_DIR", tmp_path)
     monkeypatch.setattr(runner, "MANIFEST", tmp_path / "manifest.jsonl")
