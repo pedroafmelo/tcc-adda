@@ -48,8 +48,16 @@ def configurar_lm() -> dspy.LM:
     ChainOfThought soma um campo "reasoning" antes de code/justificativa, e
     numa rodada real (2026-07-26) 4096 truncou respostas com frequência --
     algumas candidatas quebraram na validação por causa de código cortado no
-    meio."""
-    lm = dspy.LM(MODELO, api_key=os.environ["ANTHROPIC_API_KEY"], max_tokens=8192)
+    meio.
+
+    cache=False: dspy.LM cacheia em disco por padrão (hash do prompt) --
+    numa rodada real, duas chamadas de rodar_lote_dspy em processos
+    separados geraram a MESMA candidata (id=36 e id=37, scores idênticos)
+    porque a primeira candidata de cada lote sempre parte do mesmo
+    contexto_rodada vazio. Sem cache, cada chamada de fato gera de novo."""
+    lm = dspy.LM(
+        MODELO, api_key=os.environ["ANTHROPIC_API_KEY"], max_tokens=8192, cache=False
+    )
     dspy.configure(lm=lm)
     return lm
 
