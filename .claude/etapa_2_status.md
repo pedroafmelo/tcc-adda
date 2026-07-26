@@ -1,10 +1,16 @@
-# Status da Etapa 2 (ADFS) — checkpoint 2026-07-25
+# Status da Etapa 2 (ADFS) — checkpoint 2026-07-26
 
 > Documento de retomada. Se a conversa com o Claude for perdida (compactação,
 > reinício, nova sessão), cole este arquivo inteiro como contexto — junto com
 > `.claude/etapa_2.md` (o doc original da etapa) — pra continuar do mesmo ponto.
 
-## Onde estamos: passos 1-5 completos e testados; painel real pronto; passo 6 (DSPy) em design
+## Onde estamos: passos 1-6 completos e testados; passo 7 rodando (as duas rotas já populam candidates/); falta passo 8 (consolidação)
+
+**Atualização 2026-07-26 (madrugada)**: o usuário pediu explicitamente pra eu
+concluir o passo 6 sozinho (ia dormir, prazo apertado) -- decisão registrada
+aqui pra não parecer que rodei uma otimização real de MIPRO sem autorização.
+Passo 6 (DSPy/MIPRO) implementado, testado e **rodado de verdade** (chamadas
+reais de API, não mock). Ver seção própria abaixo.
 
 Ordem de trabalho é a da seção 9 de `.claude/etapa_2.md`. Raiz do código:
 `mega_brain/` (não `etapa2/` como o doc original sugeria).
@@ -163,9 +169,79 @@ ativos**, era 134), Trends re-rodado (retomou pelo cache, só termos novos).
 pro `fundamentos.csv` (14MB) — usar Python (`Path.read_text` + `.count()`)
 pra conferir presença de dado, não confiar cegamente em `grep` aqui.
 
-## EM ANDAMENTO — Passo 6, DSPy/MIPRO (`mega_brain/dspy_pipeline.py`)
+## Passo 6 — DSPy/MIPRO (`mega_brain/dspy_pipeline.py`) — COMPLETO E RODADO DE VERDADE
 
-Design **combinado, ainda não implementado**:
+Implementado e commitado (commits `68f2d9f`, `a6c92cb`, `aa1be26`, `0ecb0f0`,
+`336959f`). Rodei de ponta a ponta com dado e API reais (sem mock) — igual
+ao padrão usado pro Structured Prompting.
+
+**O que existe**:
+- `GerarFeatureSignature` (`dspy.Signature`) — mesmo shape do design
+  original (`base_conhecimento`/`contexto_rodada` como input fields,
+  `code`/`justificativa` como output fields).
+- `configurar_lm()` — `dspy.LM("anthropic/claude-sonnet-5", max_tokens=8192,
+  cache=False)`.
+- `construir_metrica(panel, retorno_futuro)` — reaproveita
+  `validar_candidata` + `pontuar_candidata`, só na janela de descoberta;
+  falha vira `-1.0`, sucesso vira `ic_medio + sharpe`.
+- `montar_trainset(justificativas_aceitas)` — 4 exemplos variando só
+  `contexto_rodada` (rodada vazia / 1/3 / 2/3 / todas as justificativas já
+  aceitas), sem "label" tradicional.
+- `otimizar_programa(...)` — `dspy.ChainOfThought` + `dspy.MIPROv2(auto="light")`.
+- `salvar_programa`/`carregar_programa` — persistem o programa compilado em
+  `mega_brain/candidates/dspy_programa_compilado/` (`save_program=True`,
+  precisa `allow_pickle=True` pra carregar — artefato sempre gerado por nós
+  mesmos). Existe porque `MIPROv2.compile` é caro (~10min de chamadas reais
+  na rodada de 2026-07-26) — não faz sentido recompilar toda vez.
+- `runner.py` ganhou `_rodar_lote_generico` (laço compartilhado pelas duas
+  rotas) e `rodar_lote_dspy(n, programa, panel, retorno_futuro)`, que grava
+  no mesmo `candidates/manifest.jsonl` com `rota="dspy"`.
+- Testes: `tests/mega_brain/test_dspy_pipeline.py` (11 testes, todos com
+  `dspy.utils.DummyLM` ou mock — nenhum teste automatizado chama a API real,
+  mesmo padrão do Structured Prompting) + 2 novos em `test_runner.py`/
+  `test_validation.py`. **55 testes passando no total**
+  (`uv run pytest tests/mega_brain/ -v`).
+
+**Bugs reais encontrados rodando de verdade** (só apareceram com dado e API
+reais, nenhum teste mockado pegaria):
+1. **`optuna` faltando**: `MIPROv2.compile` precisa de `optuna` (dependência
+   opcional do DSPy) pra fase de busca — `ModuleNotFoundError` na primeira
+   tentativa. Corrigido com `uv add optuna`.
+2. **Truncamento por `max_tokens=4096`**: `ChainOfThought` soma um campo
+   `reasoning` antes de `code`/`justificativa` — 4096 (mesmo valor do
+   Structured Prompting) truncava respostas com frequência durante a
+   otimização e causou 2 de 5 candidatas finais falharem (código cortado no
+   meio, virou erro de pandas incompreensível: "Length of new_levels (3)
+   must be <= self.nlevels (2)"). Subido pra `max_tokens=8192`.
+3. **`SyntaxError` não tratada derrubava o lote inteiro**: sem
+   `output_config.format=json_schema` (o DSPy não força isso como o
+   Structured Prompting), o LLM às vezes devolve `code` cercado em
+   ```` ```python ... ``` ```` (markdown). `checar_sem_lookahead_estatico`
+   chamava `ast.parse(code)` sem `try/except` — uma `SyntaxError` crua
+   propagava e matava o loop de `rodar_lote_dspy` inteiro, não só a
+   candidata problemática. Corrigido em dois lugares: (a)
+   `checar_sem_lookahead_estatico` agora converte `SyntaxError` em
+   `ValueError` (rejeição normal, log e segue o lote); (b)
+   `gerar_candidata_dspy` remove a cerca de markdown antes de devolver o
+   `code`, pra não desperdiçar uma geração só por formatação.
+4. **`dspy.LM` cacheia em disco por padrão**: como a primeira candidata de
+   cada chamada de `rodar_lote_dspy` sempre parte do mesmo
+   `contexto_rodada` vazio ("Nenhuma candidata aceita ainda nesta rodada."),
+   duas chamadas em processos separados bateram no cache e geraram a
+   **candidata idêntica** (`id=36` e `id=37` no manifest, scores idênticos
+   até a última casa decimal). Corrigido com `cache=False` em
+   `configurar_lm()`. **Nota**: os ids 36 e 37 ficaram no manifest como
+   estão (registro real do que aconteceu, não apaguei) — são um duplicado
+   conhecido, considerar isso ao consolidar no passo 8.
+
+**Resultado real no manifest** (`mega_brain/candidates/manifest.jsonl`,
+40 linhas): 33 `structured` + 7 `dspy` (ids 33-39). Instrução final que o
+MIPRO convergiu (de 3 propostas, venceu a de "comitê de risco" — framing de
+consequência real de erro de look-ahead): salva em
+`candidates/dspy_programa_compilado/` e reproduzida no histórico de commit
+(`aa1be26`/`0ecb0f0`).
+
+Design original (pra referência, já implementado conforme acima):
 
 ```python
 class GerarFeatureSignature(dspy.Signature):
@@ -207,9 +283,23 @@ como função objetivo — analogia: Structured Prompting é ajustar
 hiperparâmetro no olho, MIPRO é rodar uma busca bayesiana (tipo Optuna) onde
 o "hiperparâmetro" é o texto da instrução.
 
-**Próximo passo assim que retomar**: implementar `mega_brain/dspy_pipeline.py`
-com o design acima, escrever testes (mockando a chamada do LM, mesmo padrão
-de `test_structured_prompting.py`), rodar uma otimização pequena de verdade.
+(Texto acima é o design original, anterior à implementação — mantido só
+como referência histórica; ver a seção "Passo 6 — COMPLETO" logo acima pra o
+que de fato existe hoje.)
+
+## Próximo passo assim que retomar
+
+Passo 8: **consolidar as 4 configurações** (Baseline/Structured/DSPy/Combined).
+Isso ainda não foi discutido em detalhe com o usuário — é a próxima decisão
+de design a alinhar junto com ele (ele quer participar dessa parte, não só
+receber pronto, conforme `etapa_2.md` seção 8).
+
+Antes disso, vale considerar (não decidido ainda):
+- Rodar lotes maiores de DSPy pra ter um pool comparável em tamanho ao
+  Structured (33 vs. 7 candidatas hoje é desbalanceado).
+- Como tratar o duplicado conhecido (`id=36`/`id=37`) na hora de consolidar.
+- Se cabe rodar `auto="medium"` numa segunda leva de MIPRO (custo maior,
+  mas o "light" já mostrou o mecanismo funcionando de ponta a ponta).
 
 ## Pendente (ordem original, seção 9 de `etapa_2.md`)
 
@@ -218,10 +308,12 @@ de `test_structured_prompting.py`), rodar uma otimização pequena de verdade.
 3. ~~Validação~~ ✅
 4. ~~Scoring~~ ✅
 5. ~~Structured Prompting~~ ✅ (laço fechado, 33 candidatas no pool)
-6. DSPy/MIPRO — **em design, não implementado** (ver seção acima)
-7. Rodar as duas rotas lado a lado, popular `candidates/` (Structured já
-   popula; falta DSPy escrever no mesmo `manifest.jsonl` com `rota="dspy"`)
-8. Consolidar as 4 configurações (Baseline/Structured/DSPy/Combined)
+6. ~~DSPy/MIPRO~~ ✅ (implementado, testado, rodado de verdade — 7 candidatas)
+7. ~~Rodar as duas rotas lado a lado, popular `candidates/`~~ ✅ (mesmo
+   manifest.jsonl, 33 structured + 7 dspy — ver observação acima sobre
+   balancear o tamanho dos pools antes de consolidar)
+8. Consolidar as 4 configurações (Baseline/Structured/DSPy/Combined) —
+   **próximo passo**, ainda não iniciado
 
 ## Preferências de colaboração (ver memória do Claude também)
 
