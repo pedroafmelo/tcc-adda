@@ -3,7 +3,7 @@ name = "itau-quant-adfs"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.13"
 dependencies = [
     "bs4>=0.0.2",
     "numpy>=2.5.1",
@@ -22,6 +22,11 @@ dependencies = [
     "openpyxl>=3.1.5",
     "dspy>=3.2.1",
     "optuna>=4.9.0",
+    "scikit-learn>=1.9.0",
+    "xgboost>=3.3.0",
+    "torch>=2.13.0",
+    "jumpmodels>=0.1.1",
+    "riskfolio-lib>=7.3.0",
 ]
 
 [dependency-groups]
