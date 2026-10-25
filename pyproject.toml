@@ -1,0 +1,33 @@
+[project]
+name = "itau-quant-adfs"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "bs4>=0.0.2",
+    "numpy>=2.5.1",
+    "pandas>=3.0.3",
+    "python-bcb>=0.4.0",
+    "requests>=2.34.2",
+    "pytrends>=4.9.2",
+    "yfinance>=0.2.40",
+    "sidrapy>=0.1.4",
+    "ipeadatapy>=0.1.9",
+    "python-dotenv>=1.0.1",
+    "pyarrow>=17.0.0",
+    "statsmodels>=0.14.6",
+    "scipy>=1.18.0",
+    "anthropic>=0.117.0",
+    "openpyxl>=3.1.5",
+    "dspy>=3.2.1",
+    "optuna>=4.9.0",
+    "scikit-learn>=1.9.0",
+    "xgboost>=3.3.0",
+    "torch>=2.13.0",
+    "jumpmodels>=0.1.1",
+    "riskfolio-lib>=7.3.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.0.0"]
