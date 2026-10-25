@@ -1,0 +1,144 @@
+Ativo,Nome,Classe,Subsetor Bovespa,Tipo de Ativo,Bolsa / Fonte,Setor Econômico|Bovespa
+ALOS3<XBSP>,Allos,ON,Exploração de imóveis,Ação,Bovespa,Financeiro
+ALPA4<XBSP>,Alpargatas,PN,Tecidos vestuário e calçados,Ação,Bovespa,Consumo cíclico
+ABEV3<XBSP>,Ambev S/A,ON,Bebidas,Ação,Bovespa,Consumo não cíclico
+AMER3<XBSP>,Americanas,ON,Comércio,Ação,Bovespa,Consumo cíclico
+ASAI3<XBSP>,Assai,ON,Comércio e distribuição,Ação,Bovespa,Consumo não cíclico
+AURE3<XBSP>,Auren,ON,Energia elétrica,Ação,Bovespa,Utilidade pública
+AMOB3<XBSP>,Automob,ON,Automóveis e motocicletas,Ação,Bovespa,Consumo cíclico
+AXIA3<XBSP>,Axia Energia,ON,Energia elétrica,Ação,Bovespa,Utilidade pública
+AXIA6<XBSP>,Axia Energia,PNB,Energia elétrica,Ação,Bovespa,Utilidade pública
+AXIA7<XBSP>,Axia Energia,PNC,Energia elétrica,Ação,Bovespa,Utilidade pública
+AZUL54<XBSP>,Azul,PN,Transporte,Ação,Bovespa,Bens industriais
+AZZA3<XBSP>,Azzas 2154,ON,Comércio,Ação,Bovespa,Consumo cíclico
+B3SA3<XBSP>,B3,ON,Serviços financeiros diversos,Ação,Bovespa,Financeiro
+BIDI4<XBSP>,Banco Inter,PN,Intermediários financeiros,Ação,Bovespa,Financeiro
+BIDI11<XBSP>,Banco Inter,UNT,Intermediários financeiros,Ação,Bovespa,Financeiro
+BPAN4<XBSP>,Banco Pan,PN,Intermediários financeiros,Ação,Bovespa,Financeiro
+BBSE3<XBSP>,BBSeguridade,ON,Previdência e seguros,Ação,Bovespa,Financeiro
+BRML3<XBSP>,BR Malls Par,ON,Exploração de imóveis,Ação,Bovespa,Financeiro
+BRPR3<XBSP>,BR Propert,ON,Exploração de imóveis,Ação,Bovespa,Financeiro
+BBDC3<XBSP>,Bradesco,ON,Intermediários financeiros,Ação,Bovespa,Financeiro
+BBDC4<XBSP>,Bradesco,PN,Intermediários financeiros,Ação,Bovespa,Financeiro
+BRAP4<XBSP>,Bradespar,PN,Mineração,Ação,Bovespa,Materiais básicos
+BBAS3<XBSP>,Brasil,ON,Intermediários financeiros,Ação,Bovespa,Financeiro
+BRKM5<XBSP>,Braskem,PNA,Químicos,Ação,Bovespa,Materiais básicos
+BRAV3<XBSP>,Brava,ON,Petróleo gás e biocombustíveis,Ação,Bovespa,Petróleo gás e biocombustíveis
+BRFS3<XBSP>,BRF SA,ON,Alimentos processados,Ação,Bovespa,Consumo não cíclico
+BPAC11<XBSP>,Btgp Banco,UNT,Intermediários financeiros,Ação,Bovespa,Financeiro
+CXSE3<XBSP>,Caixa Seguri,ON,Previdência e seguros,Ação,Bovespa,Financeiro
+CRFB3<XBSP>,Carrefour BR,ON,Comércio e distribuição,Ação,Bovespa,Consumo não cíclico
+BHIA3<XBSP>,Casas Bahia,ON,Comércio,Ação,Bovespa,Consumo cíclico
+VVAR11<XBSP>,Casas Bahia,UNT N2,Comércio,Ação,Bovespa,Consumo cíclico
+CEAB3<XBSP>,Cea Modas,ON,Comércio,Ação,Bovespa,Consumo cíclico
+CMIG4<XBSP>,Cemig,PN,Energia elétrica,Ação,Bovespa,Utilidade pública
+CESP6<XBSP>,Cesp,PNB,Energia elétrica,Ação,Bovespa,Utilidade pública
+CTIP3<XBSP>,Cetip,ON,Serviços financeiros diversos,Ação,Bovespa,Financeiro
+HGTX3<XBSP>,Cia Hering,ON,Tecidos vestuário e calçados,Ação,Bovespa,Consumo cíclico
+CIEL3<XBSP>,Cielo,ON,Serviços financeiros diversos,Ação,Bovespa,Financeiro
+COGN3<XBSP>,Cogna ON,ON,Diversos,Ação,Bovespa,Consumo cíclico
+CSMG3<XBSP>,Copasa,ON,Água e saneamento,Ação,Bovespa,Utilidade pública
+CPLE3<XBSP>,Copel,ON,Energia elétrica,Ação,Bovespa,Utilidade pública
+CPLE5<XBSP>,Copel,PNA,Energia elétrica,Ação,Bovespa,Utilidade pública
+CPLE6<XBSP>,Copel,PNB,Energia elétrica,Ação,Bovespa,Utilidade pública
+CSAN3<XBSP>,Cosan,ON,Petróleo gás e biocombustíveis,Ação,Bovespa,Petróleo gás e biocombustíveis
+CPFE3<XBSP>,CPFL Energia,ON,Energia elétrica,Ação,Bovespa,Utilidade pública
+CMIN3<XBSP>,Csn Mineracao,ON,Mineração,Ação,Bovespa,Materiais básicos
+CURY3<XBSP>,Cury S/A,ON,Construção civil,Ação,Bovespa,Consumo cíclico
+CVCB3<XBSP>,Cvc Brasil,ON,Viagens e lazer,Ação,Bovespa,Consumo cíclico
+CYRE3<XBSP>,Cyrela Realt,ON,Construção civil,Ação,Bovespa,Consumo cíclico
+CYRE4<XBSP>,Cyrela Realt,PN Resg,Construção civil,Ação,Bovespa,Consumo cíclico
+DXCO3<XBSP>,Dexco,ON,Madeira e papel,Ação,Bovespa,Materiais básicos
+DIRR3<XBSP>,Direcional,ON,Construção civil,Ação,Bovespa,Consumo cíclico
+ECOR3<XBSP>,Ecorodovias,ON,Transporte,Ação,Bovespa,Bens industriais
+EMBJ3<XBSP>,Embraer,ON,Material de transporte,Ação,Bovespa,Bens industriais
+ENBR3<XBSP>,Energias BR,ON,Energia elétrica,Ação,Bovespa,Utilidade pública
+ENGI11<XBSP>,Energisa,UNT N2,Energia elétrica,Ação,Bovespa,Utilidade pública
+ENEV3<XBSP>,Eneva,ON,Energia elétrica,Ação,Bovespa,Utilidade pública
+EGIE3<XBSP>,Engie Brasil,ON,Energia elétrica,Ação,Bovespa,Utilidade pública
+EQTL3<XBSP>,Equatorial,ON,Energia elétrica,Ação,Bovespa,Utilidade pública
+EVEN3<XBSP>,Even,ON,Construção civil,Ação,Bovespa,Consumo cíclico
+EZTC3<XBSP>,Eztec,ON,Construção civil,Ação,Bovespa,Consumo cíclico
+FIBR3<XBSP>,Fibria,ON,Madeira e papel,Ação,Bovespa,Materiais básicos
+FLRY3<XBSP>,Fleury,ON,Serviços médico-hospitalares análises e diagnósticos,Ação,Bovespa,Saúde
+GFSA3<XBSP>,Gafisa,ON,Construção civil,Ação,Bovespa,Consumo cíclico
+GGBR4<XBSP>,Gerdau,PN,Siderurgia e metalurgia,Ação,Bovespa,Materiais básicos
+GOAU4<XBSP>,Gerdau Met,PN,Siderurgia e metalurgia,Ação,Bovespa,Materiais básicos
+GETT11<XBSP>,Getnet BR,UNT,Serviços financeiros diversos,Ação,Bovespa,Financeiro
+GOLL54<XBSP>,Gol,PN,Transporte,Ação,Bovespa,Bens industriais
+SOMA3<XBSP>,Grupo Soma,ON,Comércio,Ação,Bovespa,Consumo cíclico
+HAPV3<XBSP>,Hapvida,ON,Serviços médico-hospitalares análises e diagnósticos,Ação,Bovespa,Saúde
+HYPE3<XBSP>,Hypera,ON,Comércio e distribuição,Ação,Bovespa,Saúde
+IGTA3<XBSP>,Iguatemi,ON,Exploração de imóveis,Ação,Bovespa,Financeiro
+IGTI11<XBSP>,Iguatemi SA,UNT,Exploração de imóveis,Ação,Bovespa,Financeiro
+GNDI3<XBSP>,Intermedica,ON,Serviços médico-hospitalares análises e diagnósticos,Ação,Bovespa,Saúde
+IRBR3<XBSP>,Irbbrasil Re,ON,Previdência e seguros,Ação,Bovespa,Financeiro
+ISAE4<XBSP>,Isa Energia,PN,Energia elétrica,Ação,Bovespa,Utilidade pública
+ITSA4<XBSP>,Itausa,PN,Holdings diversificadas,Ação,Bovespa,Financeiro
+ITUB4<XBSP>,ItauUnibanco,PN,Intermediários financeiros,Ação,Bovespa,Financeiro
+JBSS3<XBSP>,JBS,ON,Alimentos processados,Ação,Bovespa,Consumo não cíclico
+JHSF3<XBSP>,JHSF Part,ON,Construção civil,Ação,Bovespa,Consumo cíclico
+KLBN11<XBSP>,Klabin S/A,UNT N2,Madeira e papel,Ação,Bovespa,Materiais básicos
+LIGT3<XBSP>,Light S/A,ON,Energia elétrica,Ação,Bovespa,Utilidade pública
+RENT3<XBSP>,Localiza,ON,Diversos,Ação,Bovespa,Consumo cíclico
+RENT4<XBSP>,Localiza,PN Resg,Diversos,Ação,Bovespa,Consumo cíclico
+LCAM3<XBSP>,Locamerica,ON,Diversos,Ação,Bovespa,Consumo cíclico
+LOGG3<XBSP>,Log Com Prop,ON,Exploração de imóveis,Ação,Bovespa,Financeiro
+LAME4<XBSP>,Lojas Americ,PN,Comércio,Ação,Bovespa,Consumo cíclico
+LREN3<XBSP>,Lojas Renner,ON,Comércio,Ação,Bovespa,Consumo cíclico
+LWSA3<XBSP>,Lwsa,ON,Programas e serviços,Ação,Bovespa,Tecnologia da informação
+MGLU3<XBSP>,Magaz Luiza,ON,Comércio,Ação,Bovespa,Consumo cíclico
+POMO4<XBSP>,Marcopolo,PN,Material de transporte,Ação,Bovespa,Bens industriais
+MBRF3<XBSP>,Marfrig,ON,Alimentos processados,Ação,Bovespa,Consumo não cíclico
+CASH3<XBSP>,Meliuz,ON,Programas e serviços,Ação,Bovespa,Tecnologia da informação
+BEEF3<XBSP>,Minerva,ON,Alimentos processados,Ação,Bovespa,Consumo não cíclico
+MOTV3<XBSP>,Motiva SA,ON,Transporte,Ação,Bovespa,Bens industriais
+MRVE3<XBSP>,MRV,ON,Construção civil,Ação,Bovespa,Consumo cíclico
+MULT3<XBSP>,Multiplan,ON,Exploração de imóveis,Ação,Bovespa,Financeiro
+NATU3<XBSP>,Natura,ON,Produtos de uso pessoal e de limpeza,Ação,Bovespa,Consumo não cíclico
+OIBR3<XBSP>,Oi,ON,Telecomunicações,Ação,Bovespa,Comunicações
+OIBR4<XBSP>,Oi,PN,Telecomunicações,Ação,Bovespa,Comunicações
+PCAR3<XBSP>,P.Acucar-Cbd,ON,Comércio e distribuição,Ação,Bovespa,Consumo não cíclico
+PCAR4<XBSP>,P.Acucar-Cbd,PN,Comércio e distribuição,Ação,Bovespa,Consumo não cíclico
+PDGR3<XBSP>,PDG Realt,ON,Construção civil,Ação,Bovespa,Consumo cíclico
+PETR3<XBSP>,Petrobras,ON,Petróleo gás e biocombustíveis,Ação,Bovespa,Petróleo gás e biocombustíveis
+PETR4<XBSP>,Petrobras,PN,Petróleo gás e biocombustíveis,Ação,Bovespa,Petróleo gás e biocombustíveis
+RECV3<XBSP>,Petrorecsa,ON,Petróleo gás e biocombustíveis,Ação,Bovespa,Petróleo gás e biocombustíveis
+PRIO3<XBSP>,Petrorio,ON,Petróleo gás e biocombustíveis,Ação,Bovespa,Petróleo gás e biocombustíveis
+AUAU3<XBSP>,Petzcobasi,ON,Comércio,Ação,Bovespa,Consumo cíclico
+PSSA3<XBSP>,Porto Seguro,ON,Previdência e seguros,Ação,Bovespa,Financeiro
+POSI3<XBSP>,Positivo Tec,ON,Computadores e equipamentos,Ação,Bovespa,Tecnologia da informação
+QUAL3<XBSP>,Qualicorp,ON,Serviços médico-hospitalares análises e diagnósticos,Ação,Bovespa,Saúde
+RADL3<XBSP>,RaiaDrogasil,ON,Comércio e distribuição,Ação,Bovespa,Saúde
+RAIZ4<XBSP>,Raizen,PN,Agropecuária,Ação,Bovespa,Consumo não cíclico
+RDOR3<XBSP>,Rede D Or,ON,Serviços médico-hospitalares análises e diagnósticos,Ação,Bovespa,Saúde
+RUMO3<XBSP>,Rumo Log,ON,Transporte,Ação,Bovespa,Bens industriais
+RAIL3<XBSP>,Rumo S.A.,ON,Transporte,Ação,Bovespa,Bens industriais
+ALLL3<XBSP>,Rumo S.A.,ON-old,Transporte,Ação,Bovespa,Bens industriais
+SBSP3<XBSP>,Sabesp,ON,Água e saneamento,Ação,Bovespa,Utilidade pública
+SAPR11<XBSP>,Sanepar,UNT N2,Água e saneamento,Ação,Bovespa,Utilidade pública
+SANB11<XBSP>,Santander BR,UNT,Intermediários financeiros,Ação,Bovespa,Financeiro
+STBP3<XBSP>,Santos Brp,ON,Transporte,Ação,Bovespa,Bens industriais
+SMTO3<XBSP>,Sao Martinho,ON,Alimentos processados,Ação,Bovespa,Consumo não cíclico
+CSNA3<XBSP>,Sid Nacional,ON,Siderurgia e metalurgia,Ação,Bovespa,Materiais básicos
+SLCE3<XBSP>,SLC Agricola,ON,Agropecuária,Ação,Bovespa,Consumo não cíclico
+SMFT3<XBSP>,Smart Fit,ON,Viagens e lazer,Ação,Bovespa,Consumo cíclico
+SMLS3<XBSP>,Smiles,ON,Diversos,Ação,Bovespa,Consumo cíclico
+CRUZ3<XBSP>,Souza Cruz,ON,-,Ação,Bovespa,-
+SULA11<XBSP>,Sul America,UNT N2,Previdência e seguros,Ação,Bovespa,Financeiro
+SUZB3<XBSP>,Suzano S.A.,ON,Madeira e papel,Ação,Bovespa,Materiais básicos
+SUZB5<XBSP>,Suzano S.A.,PNA,Madeira e papel,Ação,Bovespa,Materiais básicos
+TAEE11<XBSP>,Taesa,UNT N2,Energia elétrica,Ação,Bovespa,Utilidade pública
+VIVT3<XBSP>,Telef Brasil,ON,Telecomunicações,Ação,Bovespa,Comunicações
+VIVT4<XBSP>,Telef Brasil,PN,Telecomunicações,Ação,Bovespa,Comunicações
+TIMS3<XBSP>,Tim,ON,Telecomunicações,Ação,Bovespa,Comunicações
+TOTS3<XBSP>,Totvs,ON,Programas e serviços,Ação,Bovespa,Tecnologia da informação
+UGPA3<XBSP>,Ultrapar,ON,Petróleo gás e biocombustíveis,Ação,Bovespa,Petróleo gás e biocombustíveis
+USIM5<XBSP>,Usiminas,PNA,Siderurgia e metalurgia,Ação,Bovespa,Materiais básicos
+VALE3<XBSP>,Vale,ON,Mineração,Ação,Bovespa,Materiais básicos
+VALE5<XBSP>,Vale,PNA,Mineração,Ação,Bovespa,Materiais básicos
+VAMO3<XBSP>,Vamos,ON,Diversos,Ação,Bovespa,Consumo cíclico
+VBBR3<XBSP>,Vibra,ON,Petróleo gás e biocombustíveis,Ação,Bovespa,Petróleo gás e biocombustíveis
+VIVA3<XBSP>,Vivara S.A.,ON,Tecidos vestuário e calçados,Ação,Bovespa,Consumo cíclico
+WEGE3<XBSP>,Weg,ON,Máquinas e equipamentos,Ação,Bovespa,Bens industriais
+YDUQ3<XBSP>,Yduqs Part,ON,Diversos,Ação,Bovespa,Consumo cíclico
