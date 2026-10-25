@@ -1,0 +1,23 @@
+# Segredos — NUNCA commitar
+.env
+.env.*
+!.env.example
+
+# Dados brutos e caches de extração
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+
+# Scratch do fluxo SDD (auto-ignora, mas por garantia)
+.superpowers/
+
+# SO
+.DS_Store
+
+# testes
+*.ipynb
