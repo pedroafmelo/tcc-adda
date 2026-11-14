@@ -84,7 +84,11 @@ Fonte bruta: `data/raw/preco_volume_fundamentos/preco_volume.csv`, já mensal
 
 - `preco` — fechamento **ajustado** por proventos/desdobramentos (nunca usar
   preço não ajustado — desdobramento vira retorno falso).
-- `volume_financeiro` — volume em R$ negociado no mês.
+- `volume_financeiro` — volume negociado no mês, **em milhares de R$**
+  (herdado sem conversão da coluna bruta `Volume$|Em moeda orig|em milhares`
+  — confirmado batendo o valor de PETR4 contra a ordem de grandeza real de
+  liquidez da ação; ex.: 26.459.939 no painel = R$ 26,46 bilhões, não
+  R$ 26,46 milhões).
 
 ## Fundamentos (Economática)
 

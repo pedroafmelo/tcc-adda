@@ -9,24 +9,35 @@ class ScoreCandidata:
     sharpe: float
 
 
-def calcular_ic_spearman(
+def calcular_ic_mensal(
         feature_normalizada: pd.Series,
         retorno_futuro: pd.Series,
         minimo_ativos: int = 5
-) -> float:
-    """IC de Spearman mensal (feature vs. retorno excedente do mês seguinte).
-    média sobre os meses com pelo menos `minimo_ativos` ativos válidos."""
+) -> pd.Series:
+    """IC de Spearman mês a mês (feature vs. retorno excedente do mês
+    seguinte) -- série completa, NaN nos meses com menos de `minimo_ativos`
+    ativos válidos. Usada tanto pra tirar a média (calcular_ic_spearman)
+    quanto pra medir estabilidade do IC ao longo do tempo (Etapa 3)."""
 
     def _ic_do_mes(feature_mes: pd.Series) -> float:
         retorno_mes = retorno_futuro.loc[feature_mes.index]
         validos = feature_mes.notna() & retorno_mes.notna()
         if validos.sum() < minimo_ativos:
             return np.nan
-        
+
         return feature_mes[validos].corr(retorno_mes[validos], method="spearman")
-    
-    ic_mensal = feature_normalizada.groupby(level="data").apply(_ic_do_mes)
-    return ic_mensal.mean()
+
+    return feature_normalizada.groupby(level="data").apply(_ic_do_mes)
+
+
+def calcular_ic_spearman(
+        feature_normalizada: pd.Series,
+        retorno_futuro: pd.Series,
+        minimo_ativos: int = 5
+) -> float:
+    """IC de Spearman médio sobre os meses com pelo menos `minimo_ativos`
+    ativos válidos."""
+    return calcular_ic_mensal(feature_normalizada, retorno_futuro, minimo_ativos).mean()
 
 
 def calcular_sharpe_carteira(

@@ -66,6 +66,24 @@ def calcular_retorno_futuro(panel: pd.DataFrame) -> pd.Series:
     return retorno - benchmark
 
 
+def calcular_retorno_futuro_real(panel: pd.DataFrame, retorno_ibov_futuro: pd.Series) -> pd.Series:
+    """Mesma definição de calcular_retorno_futuro, mas com o benchmark real
+    do Ibovespa (painel.carregar_ibovespa) em vez da média do universo.
+
+    Matematicamente equivalente à proxy pra IC de Spearman e Sharpe
+    dólar-neutro (a constante subtraída por mês cancela em rank-corr e numa
+    carteira cujos pesos somam zero) -- ver .claude/etapa_3_status.md. Serve
+    só como alvo de AVALIAÇÃO (não precisa re-treinar nenhum modelo pra
+    usar esta função: os modelos continuam treinados com
+    calcular_retorno_futuro; troca-se só o que se compara na hora de
+    pontuar)."""
+    preco = panel["preco"]
+    retorno = preco.groupby(level="ativo").transform(lambda s: s.shift(-1) / s - 1)
+    datas = retorno.index.get_level_values("data")
+    benchmark = pd.Series(datas.map(retorno_ibov_futuro), index=retorno.index)
+    return retorno - benchmark
+
+
 def _proximo_id() -> int:
     """Conta quantas linhas já existem no manifesto, pra continuar a
     numeração em vez de reiniciar do zero a cada chamada de rodar_lote

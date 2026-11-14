@@ -23,6 +23,17 @@ PASTA_PVF = DATA_RAW / "preco_volume_fundamentos"
 LAG_FALLBACK_DIAS = 90
 LAG_SUSPEITO_DIAS = 200
 
+# Defasagem de publicação (Etapa 5, achado real -- ver conversa sobre viés de
+# look-ahead por defasagem de dados macro): IPCA/IGP-M são divulgados pelo
+# IBGE/FGV só ~1 mês depois do fim do mês de referência -- usar o valor no
+# mês M (não M+1) é look-ahead, mesmo sem nenhuma feature "espiar" linha
+# futura do painel. Fluxo de capital estrangeiro é divulgado bem mais rápido
+# (parte do Boletim Diário do Mercado da B3, não um indicador mensal como o
+# IPCA) -- sem confirmação de um número exato de dias, usamos 4 dias corridos
+# como premissa conservadora, não um valor medido.
+LAG_MESES_IPCA_IGPM = 1
+LAG_DIAS_FLUXO_ESTRANGEIRO = 4
+
 MESES_PT = {
     "Jan": "01", "Fev": "02", "Mar": "03", "Abr": "04", "Mai": "05", "Jun": "06",
     "Jul": "07", "Ago": "08", "Set": "09", "Out": "10", "Nov": "11", "Dez": "12",
@@ -79,6 +90,24 @@ def _acumular_taxa_diaria(valores_pct: pd.Series) -> float:
     É a forma certa de levar CDI/Selic diária pra mensal -- não é média
     nem último valor, é composição de juros."""
     return ((1 + valores_pct / 100).prod() - 1) * 100
+
+
+def _defasar_meses(serie: pd.Series, meses: int) -> pd.Series:
+    """Desloca o índice (mensal, dia 1) de `serie` `meses` pra frente -- o
+    valor que descrevia o mês M passa a "valer" a partir do mês M+meses.
+    Representa defasagem real de divulgação (ex: IPCA de janeiro só sai em
+    fevereiro): os VALORES não mudam, só o mês em que passam a estar
+    disponíveis."""
+    resultado = serie.copy()
+    resultado.index = resultado.index + pd.DateOffset(months=meses)
+    return resultado
+
+
+def _defasar_dias(datas: pd.Series, dias: int) -> pd.Series:
+    """Desloca uma série de datas (ex: data de pregão) `dias` dias corridos
+    pra frente -- representa que a informação do dia D só fica publicamente
+    disponível em D+dias."""
+    return datas + pd.Timedelta(days=dias)
 
 
 # --------------------------------------------------------------------------
@@ -138,8 +167,12 @@ def carregar_trends(universo: list) -> tuple[pd.DataFrame, pd.DataFrame]:
 
 def carregar_macro() -> pd.DataFrame:
     """cdi/selic_diaria: acumulados no mês (taxa diária). selic_meta/ptax:
-    último valor do mês (nível). ipca/igpm: já mensais, usa direto. Índice:
-    só `data` (broadcast pra todo ativo depois)."""
+    último valor do mês (nível). ipca/igpm: já mensais -- defasados
+    `LAG_MESES_IPCA_IGPM` mês(es) pra frente, porque o IBGE/FGV só divulga o
+    número do mês M bem depois do fim de M (achado real da Etapa 5: usar
+    ipca/igpm sem esse lag é look-ahead, mesmo sem nenhuma feature olhar
+    linha futura do painel). Índice: só `data` (broadcast pra todo ativo
+    depois)."""
     colunas = {}
 
     for nome in _SERIES_TAXA_DIARIA:
@@ -150,7 +183,10 @@ def carregar_macro() -> pd.DataFrame:
     for nome in (*_SERIES_NIVEL_DIARIO, *_SERIES_JA_MENSAL):
         df = pd.read_parquet(_ultimo_arquivo(DATA_RAW / "macro", f"{nome}_*.parquet")).copy()
         df["ano_mes"] = _mes_inicio(df["data"])
-        colunas[nome] = df.groupby("ano_mes")["valor"].last()
+        serie = df.groupby("ano_mes")["valor"].last()
+        if nome in _SERIES_JA_MENSAL:
+            serie = _defasar_meses(serie, LAG_MESES_IPCA_IGPM)
+        colunas[nome] = serie
 
     resultado = pd.DataFrame(colunas)
     resultado.index.name = "data"
@@ -179,7 +215,14 @@ def carregar_fluxo_estrangeiro() -> pd.Series:
     A planilha (uma aba por ano) tem cabeçalho mesclado no Excel -- os nomes
     de coluna que o pandas gera não são confiáveis. Lê por posição: coluna 1
     = data, coluna 3 = fluxo líquido do DIA (confirmado manualmente contra
-    as colunas de acumulado do mês/ano, que também existem na planilha)."""
+    as colunas de acumulado do mês/ano, que também existem na planilha).
+
+    Cada dia é defasado `LAG_DIAS_FLUXO_ESTRANGEIRO` dias corridos ANTES de
+    agrupar por mês (achado real da Etapa 5): o fluxo divulgado pela B3 é
+    bem mais rápido que um indicador mensal tipo IPCA (faz parte do Boletim
+    Diário do Mercado, não de uma apuração mensal fechada), mas ainda assim
+    tratamos como conhecido só alguns dias depois -- os últimos dias do mês
+    "escorregam" pro mês seguinte, mesma lógica do IPCA em escala menor."""
     caminho = PASTA_PVF / "fluxo_de_capital_estrageiro.xlsx"  # nome real do arquivo (com o typo)
     abas = pd.ExcelFile(caminho).sheet_names
 
@@ -196,7 +239,8 @@ def carregar_fluxo_estrangeiro() -> pd.Series:
     # 2109) -- descarta, não faz sentido pro painel de qualquer forma
     fluxo = fluxo[(fluxo["data"] >= "2015-01-01") & (fluxo["data"] <= pd.Timestamp.today())]
 
-    fluxo["ano_mes"] = _mes_inicio(fluxo["data"])
+    fluxo["data_disponivel"] = _defasar_dias(fluxo["data"], LAG_DIAS_FLUXO_ESTRANGEIRO)
+    fluxo["ano_mes"] = _mes_inicio(fluxo["data_disponivel"])
     serie = fluxo.groupby("ano_mes")["fluxo_dia"].sum()
     serie.index.name = "data"
     serie.name = "fluxo_estrangeiro"
@@ -235,6 +279,51 @@ def carregar_preco_volume(universo: list) -> pd.DataFrame:
         bruto[col] = pd.to_numeric(bruto[col].replace("-", np.nan), errors="coerce")
 
     return bruto.set_index(["ativo", "data"])[["preco", "volume_financeiro"]].sort_index()
+
+
+def carregar_composicao_ibov(universo: list) -> pd.Series:
+    """Peso mensal real de cada ativo na carteira teórica do Ibovespa (%),
+    `NaN` quando o ativo não era membro do índice naquele mês ("-" na
+    planilha bruta). Resolve o universo ponto-no-tempo que o painel (união
+    histórica dos 143 tickers que já passaram pelo índice) não tem por
+    construção -- ver .claude/etapa_3_status.md."""
+    bruto = pd.read_csv(DATA_RAW / "others" / "composicao_ibov.csv", encoding="latin1")
+    bruto.columns = ["ativo_bruto", "data_texto", "peso"]
+
+    bruto["ativo"] = bruto["ativo_bruto"].map(_limpar_ticker)
+    tickers_validos = {a.ticker for a in universo}
+    bruto = bruto[bruto["ativo"].isin(tickers_validos)]
+
+    partes_data = bruto["data_texto"].str.split("-", n=1, expand=True)
+    mes_num = partes_data[0].map(MESES_PT)
+    bruto["data"] = pd.to_datetime(partes_data[1] + "-" + mes_num + "-01", format="%Y-%m-%d")
+
+    bruto["peso"] = pd.to_numeric(bruto["peso"].replace("-", np.nan), errors="coerce")
+
+    resultado = bruto.set_index(["ativo", "data"])["peso"].sort_index()
+    resultado.name = "peso_ibov"
+    return resultado
+
+
+def carregar_ibovespa() -> pd.Series:
+    """Retorno mensal real do Ibovespa: nível de fechamento diário (ajustado
+    por proventos) agregado pro último pregão do mês, depois retorno mês a
+    mês -- mesma convenção "forward" de calcular_retorno_futuro
+    (mega_brain/runner.py): o valor na linha `t` é o retorno realizado de
+    `t` pra `t+1`, não o retorno terminado em `t`."""
+    bruto = pd.read_csv(PASTA_PVF / "ibovespa.csv", encoding="latin1")
+    bruto.columns = ["ativo", "data_texto", "fechamento"]
+    bruto["data"] = pd.to_datetime(bruto["data_texto"], errors="coerce")
+    bruto["fechamento"] = pd.to_numeric(bruto["fechamento"].replace("-", np.nan), errors="coerce")
+    bruto = bruto.dropna(subset=["data", "fechamento"])
+
+    bruto["ano_mes"] = _mes_inicio(bruto["data"])
+    nivel_mensal = bruto.groupby("ano_mes")["fechamento"].last().sort_index()
+
+    retorno_futuro = nivel_mensal.shift(-1) / nivel_mensal - 1
+    retorno_futuro.index.name = "data"
+    retorno_futuro.name = "retorno_ibov_futuro"
+    return retorno_futuro
 
 
 # --------------------------------------------------------------------------
@@ -327,6 +416,7 @@ def construir_painel() -> pd.DataFrame:
     fluxo = carregar_fluxo_estrangeiro()
     preco_volume = carregar_preco_volume(universo)
     fundamentos = carregar_fundamentos(universo)
+    composicao_ibov = carregar_composicao_ibov(universo)
 
     # Eixo de datas: limitado pela fonte mais restritiva (Trends).
     datas_trends = trends_ativo.index.get_level_values("data")
@@ -343,6 +433,7 @@ def construir_painel() -> pd.DataFrame:
     painel = painel.join(vix, on="data", how="left")
     painel = painel.join(fluxo, on="data", how="left")
     painel = painel.join(preco_volume, how="left")
+    painel = painel.join(composicao_ibov, how="left")
 
     # Fundamentos: merge_asof point-in-time -- pra cada (ativo, mês), pega o
     # trimestre mais recente já divulgado até aquele mês. merge_asof exige
