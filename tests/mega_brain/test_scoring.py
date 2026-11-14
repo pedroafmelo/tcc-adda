@@ -95,6 +95,30 @@ def test_sharpe_carteira_ignora_data_com_feature_toda_zero():
     assert np.isnan(sharpe)
 
 
+def test_ic_mensal_devolve_uma_linha_por_mes_com_nan_no_mes_ruim():
+    ativos = [f"A{i}" for i in range(6)]
+    datas = pd.date_range("2020-01-31", periods=2, freq="ME")
+    index = pd.MultiIndex.from_product([ativos, datas], names=["ativo", "data"])
+
+    feature = pd.Series(np.nan, index=index)
+    retorno = pd.Series(np.nan, index=index)
+    data_boa, data_ruim = datas[0], datas[1]
+
+    for i, ativo in enumerate(ativos):
+        feature.loc[(ativo, data_boa)] = float(i)
+        retorno.loc[(ativo, data_boa)] = float(i)
+    feature.loc[(ativos[0], data_ruim)] = 1.0
+    feature.loc[(ativos[1], data_ruim)] = 2.0
+    retorno.loc[(ativos[0], data_ruim)] = 2.0
+    retorno.loc[(ativos[1], data_ruim)] = 1.0
+
+    ic_mensal = scoring.calcular_ic_mensal(feature, retorno, minimo_ativos=5)
+
+    assert ic_mensal.loc[data_boa] == pytest.approx(1.0)
+    assert np.isnan(ic_mensal.loc[data_ruim])
+    assert scoring.calcular_ic_spearman(feature, retorno, minimo_ativos=5) == ic_mensal.mean()
+
+
 def test_pontuar_candidata_devolve_as_duas_metricas():
     feature = _serie_sintetica(n_ativos=6, n_meses=8, seed=0)
     retorno = feature**3
