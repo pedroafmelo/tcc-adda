@@ -1,0 +1,46 @@
+{
+  "baseline": {
+    "n_features": 5,
+    "hiperparametros_fixos": {
+      "n_estimators": 300,
+      "max_depth": 5,
+      "min_samples_leaf": 20
+    },
+    "hiperparametros_tunados": {
+      "n_estimators": 200,
+      "max_depth": 7,
+      "min_samples_leaf": 30
+    },
+    "score_tuning": 0.04932,
+    "fixo": {
+      "ic_medio": 0.05085,
+      "sharpe": 1.10835
+    },
+    "tunado": {
+      "ic_medio": 0.04243,
+      "sharpe": 1.03095
+    }
+  },
+  "structured": {
+    "n_features": 10,
+    "hiperparametros_fixos": {
+      "n_estimators": 300,
+      "max_depth": 5,
+      "min_samples_leaf": 20
+    },
+    "hiperparametros_tunados": {
+      "n_estimators": 300,
+      "max_depth": 7,
+      "min_samples_leaf": 10
+    },
+    "score_tuning": 1.00591,
+    "fixo": {
+      "ic_medio": 0.03167,
+      "sharpe": 1.01145
+    },
+    "tunado": {
+      "ic_medio": 0.02774,
+      "sharpe": 1.04346
+    }
+  }
+}
