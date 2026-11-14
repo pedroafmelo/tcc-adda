@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from mega_brain import runner
+from mega_brain import contract, runner, scoring
 
 
 def _painel_com_n_meses(n: int) -> pd.DataFrame:
@@ -65,6 +65,54 @@ def test_calcular_retorno_futuro_bate_com_calculo_manual():
     primeira_data = datas[0]
     assert resultado.loc[("A", primeira_data)] == pytest.approx(0.10, abs=1e-9)
     assert resultado.loc[("B", primeira_data)] == pytest.approx(-0.10, abs=1e-9)
+
+
+def test_calcular_retorno_futuro_real_usa_benchmark_do_ibov_nao_a_media():
+    ativos = ["A", "B"]
+    datas = pd.date_range("2020-01-31", periods=3, freq="ME")
+    index = pd.MultiIndex.from_product([ativos, datas], names=["ativo", "data"])
+    panel = pd.DataFrame({"preco": [100.0, 110.0, 121.0, 100.0, 90.0, 81.0]}, index=index)
+    # A sobe 10% ao mes, B cai 10% ao mes -- media do universo seria ~0%,
+    # mas o Ibov "real" sobe 5% no primeiro mes: o excedente tem que refletir
+    # esse benchmark, nao a media entre A e B
+    retorno_ibov_futuro = pd.Series([0.05, np.nan, np.nan], index=datas)
+
+    resultado = runner.calcular_retorno_futuro_real(panel, retorno_ibov_futuro)
+
+    primeira_data = datas[0]
+    assert resultado.loc[("A", primeira_data)] == pytest.approx(0.10 - 0.05, abs=1e-9)
+    assert resultado.loc[("B", primeira_data)] == pytest.approx(-0.10 - 0.05, abs=1e-9)
+
+
+def test_calcular_retorno_futuro_real_ic_e_sharpe_batem_com_a_proxy():
+    # prova empirica da equivalencia matematica discutida no checkpoint:
+    # trocar o benchmark (mesma constante por mes) nao muda IC nem Sharpe
+    ativos = [f"A{i}" for i in range(8)]
+    datas = pd.date_range("2020-01-31", periods=6, freq="ME")
+    index = pd.MultiIndex.from_product([ativos, datas], names=["ativo", "data"])
+    rng = np.random.RandomState(0)
+    preco_inicial = rng.uniform(10, 100, len(ativos))
+    precos = [preco_inicial]
+    for _ in range(5):
+        precos.append(precos[-1] * (1 + rng.standard_normal(len(ativos)) * 0.05))
+    panel = pd.DataFrame({"preco": np.concatenate(precos)}, index=index)
+
+    retorno_proxy = runner.calcular_retorno_futuro(panel)
+    retorno_ibov_futuro = pd.Series(rng.standard_normal(len(datas)) * 0.03, index=datas)
+    retorno_real = runner.calcular_retorno_futuro_real(panel, retorno_ibov_futuro)
+
+    # a equivalencia de Sharpe só vale pra pesos que somam zero por mês (por
+    # isso avaliacao.avaliar_previsoes SEMPRE normaliza antes de pontuar) --
+    # uma feature crua, sem normalizar, não tem essa garantia
+    feature_crua = pd.Series(rng.standard_normal(len(index)), index=index)
+    feature = contract.normalizar_cross_sectional(feature_crua)
+    ic_proxy = scoring.calcular_ic_spearman(feature, retorno_proxy, minimo_ativos=5)
+    ic_real = scoring.calcular_ic_spearman(feature, retorno_real, minimo_ativos=5)
+    sharpe_proxy = scoring.calcular_sharpe_carteira(feature, retorno_proxy)
+    sharpe_real = scoring.calcular_sharpe_carteira(feature, retorno_real)
+
+    assert ic_proxy == pytest.approx(ic_real)
+    assert sharpe_proxy == pytest.approx(sharpe_real)
 
 
 def test_rodar_lote_salva_candidata_valida_no_manifest(tmp_path, monkeypatch):

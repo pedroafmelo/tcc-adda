@@ -43,6 +43,38 @@ def test_acumular_taxa_diaria_taxa_zero_nao_muda_nada():
     assert painel._acumular_taxa_diaria(valores) == pytest.approx(0.0)
 
 
+def test_defasar_meses_desloca_indice_sem_mudar_valores():
+    # regressao Etapa 5: IPCA/IGP-M só divulgados ~1 mês depois do fim do
+    # mês de referência -- valor de janeiro só "passa a valer" em fevereiro
+    indice = pd.DatetimeIndex(["2020-01-01", "2020-02-01", "2020-03-01"])
+    serie = pd.Series([1.0, 2.0, 3.0], index=indice)
+
+    defasada = painel._defasar_meses(serie, meses=1)
+
+    assert list(defasada.index) == list(pd.DatetimeIndex(["2020-02-01", "2020-03-01", "2020-04-01"]))
+    assert list(defasada.values) == [1.0, 2.0, 3.0]
+
+
+def test_defasar_meses_com_zero_nao_muda_nada():
+    indice = pd.DatetimeIndex(["2020-01-01", "2020-02-01"])
+    serie = pd.Series([1.0, 2.0], index=indice)
+
+    defasada = painel._defasar_meses(serie, meses=0)
+
+    assert defasada.index.equals(serie.index)
+
+
+def test_defasar_dias_soma_dias_corridos():
+    # regressao Etapa 5: fluxo de capital estrangeiro só "conta" pro mês
+    # alguns dias depois do pregão -- dias no fim do mês podem escorregar
+    # pro mês seguinte quando agrupados depois dessa defasagem
+    datas = pd.Series(pd.to_datetime(["2020-01-28", "2020-01-30"]))
+
+    defasadas = painel._defasar_dias(datas, dias=4)
+
+    assert list(defasadas) == list(pd.to_datetime(["2020-02-01", "2020-02-03"]))
+
+
 def test_meses_pt_cobre_os_12_meses():
     assert len(painel.MESES_PT) == 12
     assert painel.MESES_PT["Jan"] == "01"
