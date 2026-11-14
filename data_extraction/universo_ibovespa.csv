@@ -12,13 +12,20 @@ AXIA7,Axia Energia,energia elétrica
 AZUL54,Azul,transporte
 AZZA3,Azzas 2154,comércio
 B3SA3,B3,serviços financeiros diversos
+BIDI4,Banco Inter,intermediários financeiros
+BIDI11,Banco Inter,intermediários financeiros
+BPAN4,Banco Pan,intermediários financeiros
 BBSE3,BBSeguridade,previdência e seguros
 BRML3,BR Malls,exploração de imóveis
 BRPR3,BR Properties,exploração de imóveis
+BBDC3,Bradesco,intermediários financeiros
+BBDC4,Bradesco,intermediários financeiros
 BRAP4,Bradespar,mineração
+BBAS3,Brasil,intermediários financeiros
 BRKM5,Braskem,químicos
 BRAV3,Brava,petróleo gás e biocombustíveis
 BRFS3,BRF,alimentos processados
+BPAC11,Btgp Banco,intermediários financeiros
 CXSE3,Caixa Seguri,previdência e seguros
 CRFB3,Carrefour,comércio e distribuição
 BHIA3,Casas Bahia,comércio
@@ -68,6 +75,7 @@ GNDI3,Intermedica,serviços médico-hospitalares análises e diagnósticos
 IRBR3,Irbbrasil Re,previdência e seguros
 ISAE4,Isa Energia,energia elétrica
 ITSA4,Itausa,holdings diversificadas
+ITUB4,ItauUnibanco,intermediários financeiros
 JBSS3,JBS,alimentos processados
 JHSF3,JHSF,construção civil
 KLBN11,Klabin,madeira e papel
@@ -109,6 +117,7 @@ RAIL3,Rumo,transporte
 ALLL3,Rumo,transporte
 SBSP3,Sabesp,água e saneamento
 SAPR11,Sanepar,água e saneamento
+SANB11,Santander BR,intermediários financeiros
 STBP3,Santos Brp,transporte
 SMTO3,Sao Martinho,alimentos processados
 CSNA3,Siderúrgica Nacional,siderurgia e metalurgia
