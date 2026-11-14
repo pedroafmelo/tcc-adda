@@ -4,7 +4,7 @@
 !.env.example
 
 # Dados brutos e caches de extração
-data/
+# data/
 
 # Python
 __pycache__/
@@ -21,3 +21,12 @@ __pycache__/
 
 # testes
 *.ipynb
+
+# docs
+docs/
+
+# claude
+*.claude/
+
+# uv
+*/uv.lock
