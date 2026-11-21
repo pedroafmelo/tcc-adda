@@ -1,9 +1,8 @@
-"""Tuning leve de hiperparâmetros -- só na janela de descoberta (2019-2021),
-nunca na de avaliação (2022-2024), pra não vazar informação da janela onde
-os resultados finais são reportados. Grid search pequeno (poucas dezenas de
-combinações), mesma métrica de aceitação usada na Etapa 2
-(ic_medio + sharpe), reaproveitando a mesma infraestrutura de walk-forward
--- só os anos dos folds mudam (2020/2021 em vez de 2022/2023/2024)."""
+"""Tuning leve de hiperparâmetros -- só em JANELA_TUNING (walk-forward anual
+2016–2021), nunca na janela de avaliação, pra não vazar informação da janela
+onde os resultados finais são reportados. Grid search pequeno, mesma métrica
+de aceitação da Etapa 2 (ic_medio + sharpe sobre as previsões dos folds
+concatenadas). LSTM e GRU usam a mesma grade (tunar_recorrente)."""
 
 from __future__ import annotations
 
@@ -92,30 +91,32 @@ def tunar_random_forest(
     return melhor_params, melhor_score
 
 
-def tunar_lstm(
+def tunar_recorrente(
     X: pd.DataFrame,
     y: pd.Series,
     panel: pd.DataFrame,
+    tipo: str,
     lookback: int = 12,
     restringir_membros_ibov: bool = True,
     grade: dict | None = None,
 ) -> tuple[dict, float]:
+    # épocas = passadas completas pelos dados em mini-lotes (desde a correção
+    # do sub-treino); o tamanho do lote é hiperparâmetro como os demais
     grade = grade or {
         "hidden_size": [8, 16, 32],
         "taxa_aprendizado": [1e-3, 3e-3],
-        "epocas": [20, 30, 50],
+        "epocas": [10, 30, 100],
+        "tamanho_lote": [64, 256],
     }
     datas = X.index.get_level_values("data")
     janelas = particao.gerar_janelas_walk_forward(datas, *JANELA_TUNING, treino_minimo_anos=2)
 
     melhor_score, melhor_params = float("-inf"), None
-    for hidden_size, taxa_aprendizado, epocas in product(*grade.values()):
-        params = {
-            "hidden_size": hidden_size,
-            "taxa_aprendizado": taxa_aprendizado,
-            "epocas": epocas,
-        }
-        modelo_fn = partial(recorrentes.prever_lstm, **params)
+    for valores in product(*grade.values()):
+        params = dict(zip(grade.keys(), valores))
+        # resolvido na hora (não no import) pra LSTM e GRU usarem a mesma grade
+        prever = recorrentes.prever_lstm if tipo == "lstm" else recorrentes.prever_gru
+        modelo_fn = partial(prever, **params)
         previsoes = orquestracao.rodar_walk_forward_sequencial(modelo_fn, X, y, janelas, lookback)
         score = _score(previsoes, y, panel, restringir_membros_ibov)
         if score > melhor_score:
