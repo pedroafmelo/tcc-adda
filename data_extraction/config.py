@@ -65,13 +65,11 @@ DATA_FIM = date.today().isoformat()
 # --- Google Trends ---------------------------------------------------------
 GEO = "BR"
 HL = "pt-BR"
-# Opção A: range absoluto de DATA_INICIO até o 1º dia do mês corrente. A janela
-# > 5 anos faz o Google Trends devolver frequência MENSAL. Terminar no início do
-# mês (e não em "hoje") deixa o TIMEFRAME ESTÁVEL dentro do mês: a chave de cache
-# não muda a cada dia, então o pull retoma entre dias sem rebaixar; e exclui o
-# mês corrente incompleto. (Semanal em histórico longo exigiria "costurar"
-# janelas de 5 anos com reescalonamento — não implementado.)
-TIMEFRAME = f"{DATA_INICIO} {date.today().replace(day=1).isoformat()}"
+# Janela FIXA do snapshot do artigo (> 5 anos -> Google Trends devolve frequência
+# mensal). O Trends normaliza cada termo pelo pico da janela pedida: mudar o fim
+# da janela reescala o histórico inteiro e invalida o cache (chave = termo +
+# janela). Só mude isso de propósito, sabendo que todos os termos serão recoletados.
+TIMEFRAME = f"{DATA_INICIO} 2026-07-01"
 MAX_KEYWORDS = 5                 # limite do pytrends por requisição
 DELAY_NORMAL = (20.0, 40.0)      # segundos entre requisições reais (min, max)
 # Ajustes do cliente pytrends p/ reduzir 429 (lib arquivada; o Google limita
@@ -94,6 +92,8 @@ TRENDS_CATEGORIAS: tuple[str, ...] = ("empresa", "ticker", "setor", "macro")
 # aviso; o cache retoma numa próxima execução (troque a SERPAPI_KEY p/ +quota).
 TRENDS_MAX_FALHAS_CONSECUTIVAS = 3
 SERPAPI_KEY = os.getenv("SERPAPI_KEY")
+# Postgres do projeto fatores_brasil (fatores de elaboração própria, metodologia NEFIN).
+DATABASE_URL = os.getenv("DATABASE_URL")
 SERPAPI_URL = "https://serpapi.com/search.json"
 # 429 do SerpApi costuma ser quota (não recupera esperando) -> retry curto.
 SERPAPI_RETRY_TENTATIVAS = 2
@@ -120,22 +120,3 @@ SIDRA_TABLES: dict[str, str] = {"ipca_detalhado": "1419", "pib": "7060"}
 
 # --- VIX -------------------------------------------------------------------
 VIX_TICKER = "^VIX"
-
-# --- dadosdemercado --------------------------------------------------------
-DADOSDEMERCADO_BASE_URL = "https://api.dadosdemercado.com.br/v1"
-# Endpoint validado na doc oficial (2026-07-05): GET /v1/investors, sem params.
-# Centralizado aqui para troca trivial; revalidar manualmente. Alternativa
-# documentada: "/bolsa/investidores-estrangeiros".
-DADOSDEMERCADO_INVESTORS_PATH = "/investors"
-DADOSDEMERCADO_TOKEN = os.getenv("DADOSDEMERCADO_API_TOKEN")
-
-# Mapeia os campos wide da API -> categorias em português (schema de saída).
-INVESTOR_FIELD_MAP: dict[str, str] = {
-    "foreigners": "estrangeiro",
-    "institutional": "institucional",
-    "individuals": "pessoa_fisica",
-    "financial_institutions": "inst_financeira",
-    "other": "outros",
-    "companies": "empresas",
-    "clubs": "clubes",
-}

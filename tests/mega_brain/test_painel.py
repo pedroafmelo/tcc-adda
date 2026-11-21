@@ -64,17 +64,6 @@ def test_defasar_meses_com_zero_nao_muda_nada():
     assert defasada.index.equals(serie.index)
 
 
-def test_defasar_dias_soma_dias_corridos():
-    # regressao Etapa 5: fluxo de capital estrangeiro só "conta" pro mês
-    # alguns dias depois do pregão -- dias no fim do mês podem escorregar
-    # pro mês seguinte quando agrupados depois dessa defasagem
-    datas = pd.Series(pd.to_datetime(["2020-01-28", "2020-01-30"]))
-
-    defasadas = painel._defasar_dias(datas, dias=4)
-
-    assert list(defasadas) == list(pd.to_datetime(["2020-02-01", "2020-02-03"]))
-
-
 def test_meses_pt_cobre_os_12_meses():
     assert len(painel.MESES_PT) == 12
     assert painel.MESES_PT["Jan"] == "01"
@@ -93,3 +82,29 @@ def test_filtrar_janela_recorta_so_o_intervalo():
     assert datas_recortadas.min() >= pd.Timestamp("2019-01-01")
     assert datas_recortadas.max() <= pd.Timestamp("2021-12-31")
     assert len(recortada) < len(serie)
+
+
+def test_carregar_trends_liga_empresa_a_todos_os_tickers(tmp_path):
+    """Regressão: o termo de empresa é coletado uma vez só (dedup por nome) e
+    gravado com o ticker de quem o coletou primeiro -- PETR4, BBDC4, VALE5 e
+    os tickers antigos (AMBV4...) ficavam sem trends_empresa."""
+    from data_extraction.config import Ativo
+
+    bruto = pd.DataFrame(
+        {
+            "termo": ["Petrobras", "PETR3", "PETR4"],
+            "categoria": ["empresa", "ticker", "ticker"],
+            "ticker_ativo": ["PETR3", "PETR3", "PETR4"],
+            "data": pd.to_datetime(["2020-01-01"] * 3),
+            "valor": [50.0, 10.0, 20.0],
+        }
+    )
+    caminho = tmp_path / "trends_2026-11-21.parquet"
+    bruto.to_parquet(caminho)
+    universo = [Ativo("PETR3", "Petrobras", ""), Ativo("PETR4", "Petrobras", "")]
+
+    por_ativo, _ = painel.carregar_trends(universo, caminho)
+
+    assert por_ativo.loc[("PETR4", pd.Timestamp("2020-01-01")), "trends_empresa"] == 50.0
+    assert por_ativo.loc[("PETR3", pd.Timestamp("2020-01-01")), "trends_empresa"] == 50.0
+    assert por_ativo.loc[("PETR4", pd.Timestamp("2020-01-01")), "trends_ticker"] == 20.0
