@@ -1,12 +1,12 @@
 """Ajuste do Sparse Jump Model (Etapa 4, passos 4-5) -- fit e escolha de
-hiperparâmetros só com dados até 2021-12 (nunca 2022-2024). Usa a
+hiperparâmetros só com dados até 2021-12 (nunca 2022-mai/2026). Usa a
 biblioteca `jumpmodels` (Shu & Mulvey, 2024) -- ver .claude/etapa_4.md.
 
-Decodificação: `.predict_online()` sobre a série contínua (2010-2024), não
+Decodificação: `.predict_online()` sobre a série contínua (2010-mai/2026), não
 `.predict()` -- este último decodifica com um algoritmo tipo Viterbi que
 olha a sequência inteira (inclusive o "futuro" dentro do trecho passado),
-o que vazaria informação de 2022-2024 pra dentro do próprio rótulo de
-2022-2024. Ver exemplo oficial da lib (examples/nasdaq/example.py) e
+o que vazaria informação de 2022-mai/2026 pra dentro do próprio rótulo de
+2022-mai/2026. Ver exemplo oficial da lib (examples/nasdaq/example.py) e
 .claude/etapa_4_status.md para a discussão completa.
 """
 
@@ -17,9 +17,13 @@ import pandas as pd
 from jumpmodels.preprocess import DataClipperStd, StandardScalerPD
 from jumpmodels.sparse_jump import SparseJumpModel
 
+from mega_brain import painel
+
 FIM_TREINO = "2021-12-01"  # tudo <= isso pode informar fit e escolha de hiperparâmetros
-INICIO_AVALIACAO = "2022-01-01"
-FIM_AVALIACAO = "2024-12-01"  # mesma janela de avaliação do projeto (etapa_2/3) -- não reinventar
+# Mesma janela de avaliação do projeto (fonte única em painel.JANELA_AVALIACAO);
+# aqui o índice é início de mês, então o fim vira o 1º dia do último mês.
+INICIO_AVALIACAO = painel.JANELA_AVALIACAO[0]
+FIM_AVALIACAO = str(pd.Timestamp(painel.JANELA_AVALIACAO[1]).to_period("M").to_timestamp().date())
 
 
 def preparar_dados(serie_mercado: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -117,6 +121,6 @@ def ajustar_modelo_final(
 def decodificar_avaliacao(modelo: SparseJumpModel, completo_proc: pd.DataFrame) -> pd.Series:
     """Roda `.predict_online()` sobre a série contínua completa (pra manter
     a penalidade de troca coerente entre 2021-12 e 2022-01) e devolve só o
-    trecho 2022-2024 -- esse é o resultado oficial, sem look-ahead."""
+    trecho 2022-mai/2026 -- esse é o resultado oficial, sem look-ahead."""
     labels_online = modelo.predict_online(completo_proc)
     return labels_online.loc[INICIO_AVALIACAO:FIM_AVALIACAO]

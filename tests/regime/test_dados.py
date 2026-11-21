@@ -1,5 +1,5 @@
 """Testes de regime/dados.py. `extrair_serie_mercado` sempre lê os arquivos
-reais de NEFIN/Ibovespa (não são mockados, mesma convenção de
+reais de fatores próprios/Ibovespa (não são mockados, mesma convenção de
 mega_brain/painel.py -- os loaders de arquivo não são isolados de I/O), mas
 o painel de entrada é sintético e pequeno, num intervalo de datas onde já
 confirmamos manualmente que os arquivos reais têm cobertura (2019)."""
@@ -36,8 +36,8 @@ def test_extrair_serie_mercado_tem_as_8_colunas_esperadas():
         "retorno_usd_brl",
         "delta_trends_crise",
         "retorno_ibovespa",
-        "vol_mercado_nefin",
-        "wml_nefin",
+        "vol_mercado",
+        "wml",
     }
     assert set(serie.columns) == esperado
 
@@ -100,3 +100,25 @@ def test_calcular_volatilidade_movel_e_o_desvio_padrao_na_janela():
     assert vol.iloc[2] == pytest.approx(serie.iloc[0:3].std())
     assert vol.iloc[-1] == pytest.approx(serie.iloc[-3:].std())
     assert vol.name == f"vol_movel_{serie.name}"
+
+
+def test_carregar_fatores_agrega_por_mes(tmp_path):
+    """vol_mercado = desvio-padrão dos retornos diários de Mkt-Rf no mês;
+    wml = retorno composto do WML no mês."""
+    dias = pd.to_datetime(["2020-01-02", "2020-01-03", "2020-01-06"])
+    longo = pd.concat(
+        [
+            pd.DataFrame({"data": dias, "fator": "Mkt-Rf", "retorno": [0.01, -0.01, 0.02]}),
+            pd.DataFrame({"data": dias, "fator": "WML", "retorno": [0.1, 0.1, -0.5]}),
+            pd.DataFrame({"data": dias, "fator": "SMB", "retorno": [9.0, 9.0, 9.0]}),
+        ]
+    )
+    caminho = tmp_path / "fatores_2026-11-21.parquet"
+    longo.to_parquet(caminho)
+
+    resultado = dados._carregar_fatores(caminho)
+
+    assert list(resultado.columns) == ["vol_mercado", "wml"]
+    assert resultado.index.tolist() == [pd.Timestamp("2020-01-01")]
+    assert resultado.loc["2020-01-01", "vol_mercado"] == pytest.approx(pd.Series([0.01, -0.01, 0.02]).std())
+    assert resultado.loc["2020-01-01", "wml"] == pytest.approx(1.1 * 1.1 * 0.5 - 1)
