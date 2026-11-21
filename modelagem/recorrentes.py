@@ -36,8 +36,16 @@ def treinar_recorrente(
     epocas: int = 30,
     taxa_aprendizado: float = 1e-3,
     hidden_size: int = 16,
+    tamanho_lote: int = 256,
 ) -> RedeRecorrente:
+    """Treino em mini-lotes embaralhados (Adam, MSE): cada época percorre o
+    conjunto inteiro em lotes de `tamanho_lote`, um passo de ajuste por lote.
+
+    Correção de bug (2026-11-21): antes era UM passo por época com o conjunto
+    inteiro -- com 20–50 épocas a rede mal saía da inicialização aleatória
+    (previsões 0,98 correlacionadas com as de uma rede sem treino)."""
     torch.manual_seed(seed)
+    gerador = torch.Generator().manual_seed(seed)
     n_features = seq_treino.shape[2]
     modelo = RedeRecorrente(n_features, hidden_size=hidden_size, tipo=tipo)
 
@@ -49,10 +57,13 @@ def treinar_recorrente(
 
     modelo.train()
     for _ in range(epocas):
-        otimizador.zero_grad()
-        perda = perda_fn(modelo(X), y)
-        perda.backward()
-        otimizador.step()
+        ordem = torch.randperm(len(X), generator=gerador)
+        for inicio in range(0, len(X), tamanho_lote):
+            lote = ordem[inicio : inicio + tamanho_lote]
+            otimizador.zero_grad()
+            perda = perda_fn(modelo(X[lote]), y[lote])
+            perda.backward()
+            otimizador.step()
 
     return modelo
 
@@ -76,7 +87,11 @@ def prever_lstm(
 
 
 def prever_gru(
-    seq_treino: np.ndarray, y_treino: np.ndarray, seq_teste: np.ndarray, seed: int = 42
+    seq_treino: np.ndarray,
+    y_treino: np.ndarray,
+    seq_teste: np.ndarray,
+    seed: int = 42,
+    **hiperparametros,
 ) -> np.ndarray:
-    modelo = treinar_recorrente("gru", seq_treino, y_treino, seed=seed)
+    modelo = treinar_recorrente("gru", seq_treino, y_treino, seed=seed, **hiperparametros)
     return prever_recorrente(modelo, seq_teste)

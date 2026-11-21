@@ -68,3 +68,21 @@ def test_bate_com_solucao_analitica_quando_ela_ja_e_factivel():
     w_analitico = (1 / delta) * np.linalg.inv(sigma.values) @ mu.values
     np.testing.assert_allclose(w.values, w_analitico, atol=1e-6)
     np.testing.assert_allclose(w.values, [0.5, 0.5], atol=1e-6)
+
+
+def test_encontra_o_otimo_exato_em_matriz_mal_condicionada():
+    """Regressão: o SLSQP parava longe do ótimo (e dizia "sucesso") quando a
+    covariância tem direções de risco quase zero -- a superfície fica plana
+    demais. Com mu = delta*Sigma*w_alvo e w_alvo interior, o ótimo é w_alvo."""
+    rng = np.random.RandomState(0)
+    n = 40
+    fatores = rng.standard_normal((n, 3)) * 0.05
+    sigma_arr = fatores @ fatores.T + np.diag(np.full(n, 1e-7))  # quase singular
+    ativos = [f"A{i}" for i in range(n)]
+    sigma = pd.DataFrame(sigma_arr, index=ativos, columns=ativos)
+    w_alvo = pd.Series(rng.dirichlet(np.ones(n)), index=ativos)
+    mu = sigma.dot(w_alvo) * 2.5
+
+    w = markowitz.otimizar_pesos(mu, sigma, delta=2.5)
+
+    assert w.values == pytest.approx(w_alvo.values, abs=1e-4)

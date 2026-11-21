@@ -15,7 +15,7 @@ def _painel_valido(n_ativos=4, n_meses=6) -> pd.DataFrame:
     datas = pd.date_range("2020-01-01", periods=n_meses, freq="MS")
     index = pd.MultiIndex.from_product([ativos, datas], names=["ativo", "data"])
     rng = np.random.RandomState(0)
-    return pd.DataFrame({"preco": rng.uniform(10, 100, len(index))}, index=index)
+    return pd.DataFrame({"preco": rng.uniform(10, 100, len(index)), "peso_ibov": 1.0}, index=index)
 
 
 def test_validar_painel_aceita_painel_bem_formado():

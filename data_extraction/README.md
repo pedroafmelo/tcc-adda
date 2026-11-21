@@ -27,7 +27,8 @@ cp data_extraction/.env.example .env
 
 | Variável                   | Usada por  | Como obter                                            |
 |----------------------------|------------|-------------------------------------------------------|
-| `DADOSDEMERCADO_API_TOKEN` | `fluxo.py` | Solicite por e-mail em `api@dadosdemercado.com.br`    |
+| `SERPAPI_KEY`              | `trends.py` | Conta em `serpapi.com` (com `TRENDS_PROVIDER=serpapi`) |
+| `DATABASE_URL`             | `fatores.py` | URL do Postgres do projeto fatores_brasil              |
 
 ## Como rodar cada script
 
@@ -35,20 +36,12 @@ cp data_extraction/.env.example .env
 uv run python -m data_extraction.trends   # Google Trends (pytrends)
 uv run python -m data_extraction.macro    # Macro BR (BCB SGS + PTAX + SIDRA)
 uv run python -m data_extraction.vix      # VIX (yfinance)
-uv run python -m data_extraction.fluxo    # Fluxo de investidores (dadosdemercado)
+uv run python -m data_extraction.fatores  # Fatores de risco próprios (Postgres do fatores_brasil)
+uv run python -m data_extraction.economatica  # Snapshot único: CSVs da Economática -> parquet
 ```
 
-Saída: `data/raw/{trends,macro,vix,fluxo}/{nome}_{YYYY-MM-DD}.parquet`. Se o
+Saída: `data/raw/{trends,macro,vix,fatores}/{nome}_{YYYY-MM-DD}.parquet`. Se o
 arquivo do dia já existe, o script **pula e loga** (re-executável sem duplicar).
-
-## ⚠️ Aviso: endpoint do fluxo precisa de validação manual
-
-O `fluxo.py` usa `GET /v1/investors`, confirmado na documentação oficial em
-2026-07-05 (`https://www.dadosdemercado.com.br/api/docs/bolsa/investidores-estrangeiros`),
-mas **não foi testado ao vivo** (requer token). **Revalide manualmente** contra
-a doc antes de confiar nos dados. O path está centralizado em
-`config.DADOSDEMERCADO_INVESTORS_PATH` — se mudar, altere só ali. Alternativa
-documentada: `/bolsa/investidores-estrangeiros`.
 
 ## Notas
 

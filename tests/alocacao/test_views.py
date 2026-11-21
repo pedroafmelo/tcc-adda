@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import numpy as np
 import pandas as pd
 import pytest
 
@@ -84,3 +85,35 @@ def test_omega_das_views_usa_tau_default():
     omega = views.omega_das_views(sigma, q)
 
     assert omega["A0"] == pytest.approx(views.TAU * 0.04)
+
+
+def _mes_com_tres_ativos(previsoes_brutas):
+    data = pd.Timestamp("2022-01-01")
+    indice = pd.MultiIndex.from_product([["A", "B", "C"], [data]], names=["ativo", "data"])
+    previsoes = pd.Series(previsoes_brutas, index=indice)
+    ativos = pd.Index(["A", "B", "C"])
+    sigma = pd.DataFrame(np.diag([0.04, 0.09, 0.16]), index=ativos, columns=ativos)  # vol 0,2 / 0,3 / 0,4
+    pi = pd.Series(0.01, index=ativos)
+    return previsoes, data, ativos, sigma, pi
+
+
+def test_views_calibradas_seguem_grinold_kahn_e_ignoram_o_nivel_bruto():
+    """Q = Π + IC·σ·z: o nível (viés) e a escala crua da previsão somem; só
+    a posição relativa no mês importa."""
+    previsoes, data, ativos, sigma, pi = _mes_com_tres_ativos([0.10, 0.20, 0.30])  # z = -1, 0, 1
+
+    q = views.views_calibradas(previsoes, data, ativos, sigma, pi, ic=0.05)
+
+    assert q.loc[["A", "B", "C"]].tolist() == pytest.approx([0.01 - 0.05 * 0.2, 0.01, 0.01 + 0.05 * 0.4])
+
+
+def test_views_calibradas_sem_informacao_nao_geram_view_nenhuma():
+    """Sem informação (IC <= 0, IC indefinido ou previsão sem dispersão) não
+    há view: uma view igual ao prior ainda reduziria a incerteza dos ativos com
+    previsão e inclinaria a carteira na direção deles."""
+    previsoes, data, ativos, sigma, pi = _mes_com_tres_ativos([0.10, 0.20, 0.30])
+    assert views.views_calibradas(previsoes, data, ativos, sigma, pi, ic=-0.02).empty
+    assert views.views_calibradas(previsoes, data, ativos, sigma, pi, ic=float("nan")).empty
+
+    constantes, *_ = _mes_com_tres_ativos([0.05, 0.05, 0.05])  # previsão sem dispersão
+    assert views.views_calibradas(constantes, data, ativos, sigma, pi, ic=0.05).empty

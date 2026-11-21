@@ -1,5 +1,5 @@
 """Construção do painel real (ativo, data): junta trends, macro, vix,
-preço/volume, fundamentos e fluxo de capital estrangeiro no formato que
+preço/volume e fundamentos no formato que
 mega_brain/contract.py espera (ver mega_brain/knowledge_base/schema.md e
 .claude/etapa_2_status.md para o histórico das decisões)."""
 
@@ -16,7 +16,7 @@ from data_extraction import config as data_config
 
 RAIZ = Path(__file__).resolve().parent.parent
 DATA_RAW = RAIZ / "data" / "raw"
-PASTA_PVF = DATA_RAW / "preco_volume_fundamentos"
+PASTA_ECONOMATICA = DATA_RAW / "economatica"  # snapshot congelado (data_extraction/economatica.py)
 
 # Lag de divulgação: usado quando `DtDvlg` está vazio ou vem com valor
 # implausível (a planilha real tem um outlier de ~3000 dias numa linha).
@@ -27,12 +27,8 @@ LAG_SUSPEITO_DIAS = 200
 # look-ahead por defasagem de dados macro): IPCA/IGP-M são divulgados pelo
 # IBGE/FGV só ~1 mês depois do fim do mês de referência -- usar o valor no
 # mês M (não M+1) é look-ahead, mesmo sem nenhuma feature "espiar" linha
-# futura do painel. Fluxo de capital estrangeiro é divulgado bem mais rápido
-# (parte do Boletim Diário do Mercado da B3, não um indicador mensal como o
-# IPCA) -- sem confirmação de um número exato de dias, usamos 4 dias corridos
-# como premissa conservadora, não um valor medido.
+# futura do painel.
 LAG_MESES_IPCA_IGPM = 1
-LAG_DIAS_FLUXO_ESTRANGEIRO = 4
 
 MESES_PT = {
     "Jan": "01", "Fev": "02", "Mar": "03", "Abr": "04", "Mai": "05", "Jun": "06",
@@ -103,33 +99,48 @@ def _defasar_meses(serie: pd.Series, meses: int) -> pd.Series:
     return resultado
 
 
-def _defasar_dias(datas: pd.Series, dias: int) -> pd.Series:
-    """Desloca uma série de datas (ex: data de pregão) `dias` dias corridos
-    pra frente -- representa que a informação do dia D só fica publicamente
-    disponível em D+dias."""
-    return datas + pd.Timedelta(days=dias)
-
-
 # --------------------------------------------------------------------------
 # Trends
 # --------------------------------------------------------------------------
 
 
-def carregar_trends(universo: list) -> tuple[pd.DataFrame, pd.DataFrame]:
+def carregar_trends(universo: list, caminho: Path | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Pivot do trends por categoria.
 
     Retorna (por_ativo, macro): `por_ativo` tem índice (ativo, data) com
     trends_empresa/trends_ticker/trends_setor; `macro` tem índice só `data`
     (broadcast) com trends_macro_<termo>.
     """
-    bruto = pd.read_parquet(_ultimo_arquivo(DATA_RAW / "trends", "trends_*.parquet")).copy()
+    caminho = caminho or _ultimo_arquivo(DATA_RAW / "trends", "trends_*.parquet")
+    bruto = pd.read_parquet(caminho).copy()
     bruto["data"] = _mes_inicio(bruto["data"])
 
-    diretos = bruto[bruto["categoria"].isin(["empresa", "ticker"])]
-    pivot_diretos = diretos.pivot_table(
-        index=["ticker_ativo", "data"], columns="categoria", values="valor", aggfunc="mean"
-    ).rename(columns={"empresa": "trends_empresa", "ticker": "trends_ticker"})
-    pivot_diretos.index.names = ["ativo", "data"]
+    # ticker: 1 termo por ativo. Empresa: o termo é coletado uma vez por NOME
+    # (dedup na coleta) e gravado com o ticker de quem chegou primeiro -- liga
+    # pelo nome a todos os tickers da mesma empresa (PETR3/PETR4, AMBV4/ABEV3).
+    tickers = bruto[bruto["categoria"] == "ticker"]
+    pivot_ticker = tickers.pivot_table(index=["ticker_ativo", "data"], values="valor", aggfunc="mean")
+    pivot_ticker = pivot_ticker.rename(columns={"valor": "trends_ticker"})
+    pivot_ticker.index.names = ["ativo", "data"]
+
+    empresa_bruto = bruto[bruto["categoria"] == "empresa"][["termo", "data", "valor"]]
+    linhas_empresa = [
+        empresa_bruto[empresa_bruto["termo"] == a.empresa].assign(ativo=a.ticker)
+        for a in universo
+        if a.empresa
+    ]
+    linhas_empresa = [x for x in linhas_empresa if not x.empty]
+    if linhas_empresa:
+        pivot_empresa = (
+            pd.concat(linhas_empresa, ignore_index=True)
+            .groupby(["ativo", "data"])["valor"].mean()
+            .to_frame("trends_empresa")
+        )
+    else:
+        pivot_empresa = pd.DataFrame(
+            columns=["trends_empresa"], index=pd.MultiIndex.from_tuples([], names=["ativo", "data"])
+        )
+    pivot_diretos = pivot_empresa.join(pivot_ticker, how="outer")
 
     mapa_setor = {a.ticker: a.termo_setorial for a in universo if a.termo_setorial}
     setor_bruto = bruto[bruto["categoria"] == "setor"][["termo", "data", "valor"]]
@@ -204,50 +215,6 @@ def carregar_vix() -> pd.Series:
 
 
 # --------------------------------------------------------------------------
-# Fluxo de capital estrangeiro
-# --------------------------------------------------------------------------
-
-
-def carregar_fluxo_estrangeiro() -> pd.Series:
-    """Fluxo líquido do investidor estrangeiro na B3, somado por mês (é
-    variável de fluxo, não nível -- soma, igual volume).
-
-    A planilha (uma aba por ano) tem cabeçalho mesclado no Excel -- os nomes
-    de coluna que o pandas gera não são confiáveis. Lê por posição: coluna 1
-    = data, coluna 3 = fluxo líquido do DIA (confirmado manualmente contra
-    as colunas de acumulado do mês/ano, que também existem na planilha).
-
-    Cada dia é defasado `LAG_DIAS_FLUXO_ESTRANGEIRO` dias corridos ANTES de
-    agrupar por mês (achado real da Etapa 5): o fluxo divulgado pela B3 é
-    bem mais rápido que um indicador mensal tipo IPCA (faz parte do Boletim
-    Diário do Mercado, não de uma apuração mensal fechada), mas ainda assim
-    tratamos como conhecido só alguns dias depois -- os últimos dias do mês
-    "escorregam" pro mês seguinte, mesma lógica do IPCA em escala menor."""
-    caminho = PASTA_PVF / "fluxo_de_capital_estrageiro.xlsx"  # nome real do arquivo (com o typo)
-    abas = pd.ExcelFile(caminho).sheet_names
-
-    partes = []
-    for aba in abas:
-        parte = pd.read_excel(caminho, sheet_name=aba, header=None, skiprows=2, usecols=[1, 3])
-        parte.columns = ["data", "fluxo_dia"]
-        partes.append(parte)
-
-    fluxo = pd.concat(partes, ignore_index=True)
-    fluxo["data"] = pd.to_datetime(fluxo["data"], dayfirst=True, errors="coerce")
-    fluxo = fluxo.dropna(subset=["data"])
-    # datas implausíveis (erro de digitação na planilha original, ex.: ano
-    # 2109) -- descarta, não faz sentido pro painel de qualquer forma
-    fluxo = fluxo[(fluxo["data"] >= "2015-01-01") & (fluxo["data"] <= pd.Timestamp.today())]
-
-    fluxo["data_disponivel"] = _defasar_dias(fluxo["data"], LAG_DIAS_FLUXO_ESTRANGEIRO)
-    fluxo["ano_mes"] = _mes_inicio(fluxo["data_disponivel"])
-    serie = fluxo.groupby("ano_mes")["fluxo_dia"].sum()
-    serie.index.name = "data"
-    serie.name = "fluxo_estrangeiro"
-    return serie
-
-
-# --------------------------------------------------------------------------
 # Preço / volume
 # --------------------------------------------------------------------------
 
@@ -255,7 +222,7 @@ def carregar_fluxo_estrangeiro() -> pd.Series:
 def carregar_preco_volume(universo: list) -> pd.DataFrame:
     """preco (fechamento ajustado) e volume_financeiro, indexado por
     (ativo, data). Já vem mensal no arquivo, formato "Jan-2008"."""
-    bruto = pd.read_csv(PASTA_PVF / "preco_volume.csv", encoding="latin1")
+    bruto = pd.read_parquet(PASTA_ECONOMATICA / "preco_volume.parquet")
     colunas = bruto.columns
     bruto = bruto.rename(
         columns={
@@ -287,7 +254,7 @@ def carregar_composicao_ibov(universo: list) -> pd.Series:
     planilha bruta). Resolve o universo ponto-no-tempo que o painel (união
     histórica dos 143 tickers que já passaram pelo índice) não tem por
     construção -- ver .claude/etapa_3_status.md."""
-    bruto = pd.read_csv(DATA_RAW / "others" / "composicao_ibov.csv", encoding="latin1")
+    bruto = pd.read_parquet(PASTA_ECONOMATICA / "composicao_ibov.parquet")
     bruto.columns = ["ativo_bruto", "data_texto", "peso"]
 
     bruto["ativo"] = bruto["ativo_bruto"].map(_limpar_ticker)
@@ -311,7 +278,7 @@ def carregar_ibovespa() -> pd.Series:
     mês -- mesma convenção "forward" de calcular_retorno_futuro
     (mega_brain/runner.py): o valor na linha `t` é o retorno realizado de
     `t` pra `t+1`, não o retorno terminado em `t`."""
-    bruto = pd.read_csv(PASTA_PVF / "ibovespa.csv", encoding="latin1")
+    bruto = pd.read_parquet(PASTA_ECONOMATICA / "ibovespa.parquet")
     bruto.columns = ["ativo", "data_texto", "fechamento"]
     bruto["data"] = pd.to_datetime(bruto["data_texto"], errors="coerce")
     bruto["fechamento"] = pd.to_numeric(bruto["fechamento"].replace("-", np.nan), errors="coerce")
@@ -336,7 +303,7 @@ def carregar_fundamentos(universo: list) -> pd.DataFrame:
     mercado -- com a data em que cada trimestre ficou disponível
     publicamente (`disponivel_em`), pronta pra um merge_asof point-in-time
     em construir_painel()."""
-    bruto = pd.read_csv(PASTA_PVF / "fundamentos.csv", encoding="latin1")
+    bruto = pd.read_parquet(PASTA_ECONOMATICA / "fundamentos.parquet")
     colunas = bruto.columns
 
     renome = {
@@ -385,7 +352,7 @@ def carregar_fundamentos(universo: list) -> pd.DataFrame:
 # candidata, dar feedback pro MIPRO). Avaliação: só pra reportar resultado
 # final das 4 configurações -- nenhuma decisão pode olhar pra ela.
 JANELA_DESCOBERTA = ("2019-01-01", "2021-12-31")
-JANELA_AVALIACAO = ("2022-01-01", "2024-12-31")
+JANELA_AVALIACAO = ("2022-01-01", "2026-05-31")  # mai/2026 = último mês com retorno futuro completo (preço de jul/2026 é mês parcial)
 
 
 def filtrar_janela(serie: pd.Series, inicio: str, fim: str) -> pd.Series:
@@ -413,7 +380,6 @@ def construir_painel() -> pd.DataFrame:
     trends_ativo, trends_macro = carregar_trends(universo)
     macro = carregar_macro()
     vix = carregar_vix()
-    fluxo = carregar_fluxo_estrangeiro()
     preco_volume = carregar_preco_volume(universo)
     fundamentos = carregar_fundamentos(universo)
     composicao_ibov = carregar_composicao_ibov(universo)
@@ -431,7 +397,6 @@ def construir_painel() -> pd.DataFrame:
     painel = painel.join(trends_macro, on="data", how="left")
     painel = painel.join(macro, on="data", how="left")
     painel = painel.join(vix, on="data", how="left")
-    painel = painel.join(fluxo, on="data", how="left")
     painel = painel.join(preco_volume, how="left")
     painel = painel.join(composicao_ibov, how="left")
 

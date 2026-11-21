@@ -29,3 +29,33 @@ def omega_das_views(sigma: pd.DataFrame, q: pd.Series, tau: float = TAU) -> pd.S
     variancias = pd.Series(np.diag(sigma), index=sigma.index)
     return tau * variancias.loc[q.index]
 
+
+
+def views_calibradas(
+    previsoes: pd.Series,
+    data_corte: pd.Timestamp,
+    membros: pd.Index,
+    sigma: pd.DataFrame,
+    pi: pd.Series,
+    ic: float,
+) -> pd.Series:
+    """Views calibradas (Grinold & Kahn): Q = Π + IC · σ_i · z_i.
+
+    z_i é o z-score cross-sectional da previsão do modelo no mês (entre os
+    ativos com view) -- descarta o nível e a escala crus da previsão, que não
+    são retornos esperados calibrados (um modelo pode ordenar bem e errar o
+    número). σ_i = desvio do ativo (raiz da diagonal de Sigma). IC = IC de
+    validação do modelo (<= 2021). Sem informação aproveitável -- IC <= 0 ou
+    indefinido, ou previsão sem dispersão no mês -- não há view NENHUMA: uma
+    view igual ao prior ainda reduziria a incerteza dos ativos com previsão e
+    inclinaria a carteira na direção deles."""
+    sem_views = pd.Series(dtype=float)
+    if not np.isfinite(ic) or ic <= 0:
+        return sem_views
+    brutas = views_do_mes(previsoes, data_corte, membros)
+    desvio = brutas.std()
+    if not np.isfinite(desvio) or desvio < 1e-12:  # 0 "de verdade" vira ~1e-17 em ponto flutuante
+        return sem_views
+    z = (brutas - brutas.mean()) / desvio
+    volatilidade = pd.Series(np.sqrt(np.diag(sigma)), index=sigma.index).loc[brutas.index]
+    return pi.loc[brutas.index] + ic * volatilidade * z

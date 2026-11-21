@@ -128,3 +128,33 @@ def test_pontuar_candidata_devolve_as_duas_metricas():
     assert isinstance(resultado, scoring.ScoreCandidata)
     assert resultado.ic_medio == pytest.approx(1.0)
     assert resultado.sharpe > 0
+
+
+def _mercado_com_intruso():
+    """3 meses, 3 membros com alvo; um 4º ativo sem alvo (não-membro) com
+    feature extrema em todos os meses."""
+    datas = pd.date_range("2020-01-01", periods=3, freq="MS")
+    indice = pd.MultiIndex.from_product([["A", "B", "C", "X"], datas], names=["ativo", "data"])
+    # intruso com valor diferente por mês: dilui os pesos dos membros por um fator que muda mês a mês
+    feature = pd.Series([-1, -1, 0, 0, 0, 1, 1, 1, -1, 50, 1, 10], index=indice, dtype=float)
+    alvo = pd.Series([-0.02, -0.01, 0.0, 0.0, 0.01, 0.0, 0.03, 0.02, -0.01] + [np.nan] * 3, index=indice)
+    return feature, alvo
+
+
+def test_ic_e_sharpe_ignoram_linha_sem_alvo():
+    feature, alvo = _mercado_com_intruso()
+    sem_intruso = feature.drop("X", level="ativo")
+
+    assert scoring.calcular_ic_spearman(feature, alvo, minimo_ativos=3) == pytest.approx(
+        scoring.calcular_ic_spearman(sem_intruso, alvo, minimo_ativos=3)
+    )
+    assert scoring.calcular_sharpe_carteira(feature, alvo) == pytest.approx(
+        scoring.calcular_sharpe_carteira(sem_intruso, alvo)
+    )
+
+
+def test_sharpe_de_feature_toda_nan_e_nan_sem_quebrar():
+    """Modelo degenerado (previsão constante -> z-score NaN no mês todo) não
+    pode derrubar o tuning: Sharpe NaN, que o tuning converte em -inf."""
+    feature, alvo = _mercado_com_intruso()
+    assert np.isnan(scoring.calcular_sharpe_carteira(feature * np.nan, alvo))

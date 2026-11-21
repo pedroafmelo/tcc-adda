@@ -124,6 +124,6 @@ def validar_candidata(
     contract.validar_formato_saida(raw, panel)
     checar_sem_lookahead_empirico(code, panel, raw)
     checar_cobertura_minima(raw)
-    normalizado = contract.normalizar_cross_sectional(raw)
+    normalizado = contract.normalizar_cross_sectional(raw, contract.elegibilidade(panel))
     checar_redundancia(normalizado, aceitas_normalizadas)
     return normalizado

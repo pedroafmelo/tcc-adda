@@ -2,10 +2,17 @@
 usada tanto no prior de equilíbrio do Black-Litterman quanto na otimização
 de Markowitz ao final."""
 
+import numpy as np
 import pandas as pd
+from sklearn.covariance import LedoitWolf
+
 from mega_brain import painel
 
 VOLUME_MINIMO = 50_000
+# Menor autovalor admitido na matriz de CORRELAÇÃO projetada (escala 0–1).
+PISO_AUTOVALOR = 1e-4
+# Meses da janela comum usada só para estimar a intensidade de Ledoit-Wolf.
+JANELA_LEDOIT_WOLF = 60
 
 
 def retorno_realizado(panel: pd.DataFrame) -> pd.Series:
@@ -64,7 +71,53 @@ def matriz_covariancia(retorno: pd.Series, panel: pd.DataFrame, data_corte: pd.T
     matriz_larga = retorno_historico.unstack(level="ativo")
     matriz_larga = matriz_larga[membros_ibov]
 
-    return matriz_larga.cov()
+    # par a par, cada par usa o histórico que tem em comum (IPOs, troca de
+    # ticker, filtro de liquidez) -> a matriz pode sair incoerente (autovalor
+    # negativo = "carteira com risco negativo", que o otimizador explora)
+    valida = projetar_semidefinida(matriz_larga.cov())
+    # encolhimento: sem ele, a matriz fica mal-condicionada (84 ativos, históricos
+    # curtos) e um ajuste pequeno de peso se espalha pela carteira inteira
+    janela = matriz_larga.iloc[-JANELA_LEDOIT_WOLF:].dropna(axis=1)
+    return encolher_correlacoes(valida, intensidade_ledoit_wolf(janela))
+
+
+def intensidade_ledoit_wolf(janela: pd.DataFrame) -> float:
+    """Intensidade ótima de Ledoit & Wolf (2004) para encolher as correlações
+    em direção à identidade, estimada nos retornos padronizados de uma janela
+    comum (ativos com histórico completo nela) -- vem dos dados, não é escolhida.
+    Sem dados para estimar (menos de 2 ativos ou 12 meses), não encolhe."""
+    if janela.shape[1] < 2 or janela.shape[0] < 12:
+        return 0.0
+    padronizados = (janela - janela.mean()) / janela.std()
+    return float(LedoitWolf(assume_centered=True).fit(padronizados.values).shrinkage_)
+
+
+def encolher_correlacoes(cov: pd.DataFrame, intensidade: float) -> pd.DataFrame:
+    """(1 - a)·Correlação + a·Identidade, mantendo a variância de cada ativo.
+    Combinação convexa de matrizes positivas: continua válida e fica bem
+    condicionada."""
+    desvio = np.sqrt(np.diag(cov.values))
+    correlacao = cov.values / np.outer(desvio, desvio)
+    encolhida = (1 - intensidade) * correlacao + intensidade * np.eye(len(correlacao))
+    return pd.DataFrame(encolhida * np.outer(desvio, desvio), index=cov.index, columns=cov.columns)
+
+
+def projetar_semidefinida(cov: pd.DataFrame, piso: float = PISO_AUTOVALOR) -> pd.DataFrame:
+    """Torna a covariância válida (positiva semidefinida) pelo método espectral
+    de Rebonato & Jäckel (1999): na matriz de correlação, autovalores abaixo de
+    `piso` sobem para `piso`, a diagonal é renormalizada para 1 e a matriz volta
+    à escala de covariância com o desvio original de cada ativo -- a variância
+    de cada ativo não muda; as correlações mudam o mínimo necessário. Matriz já
+    válida (menor autovalor >= piso) volta intacta."""
+    desvio = np.sqrt(np.diag(cov.values))
+    correlacao = cov.values / np.outer(desvio, desvio)
+    autovalores, autovetores = np.linalg.eigh(correlacao)
+    if autovalores.min() >= piso:
+        return cov
+    correlacao = autovetores @ np.diag(np.maximum(autovalores, piso)) @ autovetores.T
+    escala = np.sqrt(np.diag(correlacao))
+    correlacao = correlacao / np.outer(escala, escala)
+    return pd.DataFrame(correlacao * np.outer(desvio, desvio), index=cov.index, columns=cov.columns)
 
 
 def pesos_mercado(panel: pd.DataFrame, data_corte: pd.Timestamp, retorno: pd.Series) -> pd.Series:

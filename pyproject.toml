@@ -27,6 +27,7 @@ dependencies = [
     "torch>=2.13.0",
     "jumpmodels>=0.1.1",
     "riskfolio-lib>=7.3.0",
+    "psycopg2-binary>=2.9.13",
 ]
 
 [dependency-groups]

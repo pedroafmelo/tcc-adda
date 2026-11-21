@@ -1,0 +1,208 @@
+{
+  "manifest": "mega_brain/candidates/manifest_v3.jsonl",
+  "features": {
+    "baseline": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "structured": [
+      78,
+      75,
+      85,
+      34,
+      71,
+      86,
+      18,
+      12,
+      73,
+      26
+    ],
+    "dspy": [
+      41,
+      64,
+      59,
+      55,
+      106,
+      45,
+      35,
+      50,
+      44,
+      116
+    ],
+    "combined": [
+      78,
+      75,
+      85,
+      34,
+      71,
+      86,
+      18,
+      12,
+      73,
+      26,
+      41,
+      64,
+      59,
+      55,
+      106,
+      45,
+      35,
+      50,
+      44,
+      116
+    ]
+  },
+  "modelos": {
+    "baseline": {
+      "modelo": "lstm",
+      "params": {
+        "hidden_size": 8,
+        "taxa_aprendizado": 0.003,
+        "epocas": 20
+      },
+      "nota_validacao": 0.9053074881324513,
+      "notas_todos": {
+        "random_forest": -0.47676195345005834,
+        "xgboost": -0.640483247031966,
+        "lstm": 0.9053074881324513,
+        "gru": 0.5686086975727488
+      },
+      "params_todos": {
+        "random_forest": {
+          "n_estimators": 200,
+          "max_depth": 3,
+          "min_samples_leaf": 10
+        },
+        "xgboost": {
+          "max_depth": 2,
+          "learning_rate": 0.03,
+          "n_estimators": 200
+        },
+        "lstm": {
+          "hidden_size": 8,
+          "taxa_aprendizado": 0.003,
+          "epocas": 20
+        },
+        "gru": {
+          "hidden_size": 8,
+          "taxa_aprendizado": 0.001,
+          "epocas": 20
+        }
+      }
+    },
+    "structured": {
+      "modelo": "gru",
+      "params": {
+        "hidden_size": 8,
+        "taxa_aprendizado": 0.001,
+        "epocas": 20
+      },
+      "nota_validacao": 0.7616842606198105,
+      "notas_todos": {
+        "random_forest": -0.0751383491441216,
+        "xgboost": -0.1116150690657035,
+        "lstm": 0.5158952816752508,
+        "gru": 0.7616842606198105
+      },
+      "params_todos": {
+        "random_forest": {
+          "n_estimators": 300,
+          "max_depth": 3,
+          "min_samples_leaf": 10
+        },
+        "xgboost": {
+          "max_depth": 4,
+          "learning_rate": 0.1,
+          "n_estimators": 200
+        },
+        "lstm": {
+          "hidden_size": 16,
+          "taxa_aprendizado": 0.001,
+          "epocas": 20
+        },
+        "gru": {
+          "hidden_size": 8,
+          "taxa_aprendizado": 0.001,
+          "epocas": 20
+        }
+      }
+    },
+    "dspy": {
+      "modelo": "lstm",
+      "params": {
+        "hidden_size": 8,
+        "taxa_aprendizado": 0.001,
+        "epocas": 20
+      },
+      "nota_validacao": 0.3733353872269068,
+      "notas_todos": {
+        "random_forest": -0.2667826441945199,
+        "xgboost": -0.2627571613516796,
+        "lstm": 0.3733353872269068,
+        "gru": -0.017998766090345578
+      },
+      "params_todos": {
+        "random_forest": {
+          "n_estimators": 300,
+          "max_depth": 3,
+          "min_samples_leaf": 10
+        },
+        "xgboost": {
+          "max_depth": 4,
+          "learning_rate": 0.1,
+          "n_estimators": 200
+        },
+        "lstm": {
+          "hidden_size": 8,
+          "taxa_aprendizado": 0.001,
+          "epocas": 20
+        },
+        "gru": {
+          "hidden_size": 8,
+          "taxa_aprendizado": 0.001,
+          "epocas": 20
+        }
+      }
+    },
+    "combined": {
+      "modelo": "lstm",
+      "params": {
+        "hidden_size": 8,
+        "taxa_aprendizado": 0.001,
+        "epocas": 20
+      },
+      "nota_validacao": 0.8676368045475732,
+      "notas_todos": {
+        "random_forest": -0.22320773067219055,
+        "xgboost": -0.25875660494100544,
+        "lstm": 0.8676368045475732,
+        "gru": 0.20324999264496238
+      },
+      "params_todos": {
+        "random_forest": {
+          "n_estimators": 200,
+          "max_depth": 3,
+          "min_samples_leaf": 10
+        },
+        "xgboost": {
+          "max_depth": 4,
+          "learning_rate": 0.05,
+          "n_estimators": 200
+        },
+        "lstm": {
+          "hidden_size": 8,
+          "taxa_aprendizado": 0.001,
+          "epocas": 20
+        },
+        "gru": {
+          "hidden_size": 8,
+          "taxa_aprendizado": 0.003,
+          "epocas": 20
+        }
+      }
+    }
+  }
+}
