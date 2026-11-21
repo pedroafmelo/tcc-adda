@@ -1,0 +1,4 @@
+[baseline] vencedor: lstm (nota +0.905); notas: {'random_forest': np.float64(-0.47676195345005834), 'xgboost': np.float64(-0.640483247031966), 'lstm': np.float64(0.9053074881324513), 'gru': np.float64(0.5686086975727488)}
+[structured] vencedor: gru (nota +0.762); notas: {'random_forest': np.float64(-0.0751383491441216), 'xgboost': np.float64(-0.1116150690657035), 'lstm': np.float64(0.5158952816752508), 'gru': np.float64(0.7616842606198105)}
+[dspy] vencedor: lstm (nota +0.373); notas: {'random_forest': np.float64(-0.2667826441945199), 'xgboost': np.float64(-0.2627571613516796), 'lstm': np.float64(0.3733353872269068), 'gru': np.float64(-0.017998766090345578)}
+[combined] vencedor: lstm (nota +0.868); notas: {'random_forest': np.float64(-0.22320773067219055), 'xgboost': np.float64(-0.25875660494100544), 'lstm': np.float64(0.8676368045475732), 'gru': np.float64(0.20324999264496238)}
