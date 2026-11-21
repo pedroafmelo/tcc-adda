@@ -4,11 +4,11 @@ cada coluna já é uma característica do MERCADO como um todo num dado mês."""
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import pandas as pd
 
 from mega_brain import painel as painel_mod
-
-NEFIN_CSV = painel_mod.DATA_RAW / "others" / "nefin_factors.csv"
 
 # Enxuto anti-colinear (decidido com o usuário) -- colunas já broadcast no
 # painel (mesmo valor pra todo ativo no mês).
@@ -27,18 +27,22 @@ COLUNAS_NIVEL = ["vix", "ipca"]
 COLUNAS_VARIACAO = ["cdi", "usd_brl_ptax", "trends_macro_crise"]
 
 
-def _carregar_nefin() -> pd.DataFrame:
-    """Fatores NEFIN diários -> 2 features mensais: volatilidade realizada do
-    fator mercado (Rm_minus_Rf, desvio-padrão dos retornos diários no mês) e
-    retorno composto do fator momentum (WML) no mês."""
-    bruto = pd.read_csv(NEFIN_CSV, index_col=0)
-    bruto["Date"] = pd.to_datetime(bruto["Date"])
-    bruto["ano_mes"] = bruto["Date"].values.astype("datetime64[M]")
+def _carregar_fatores(caminho: Path | None = None) -> pd.DataFrame:
+    """Fatores próprios diários (data_extraction/fatores.py, metodologia
+    NEFIN) -> 2 features mensais: volatilidade realizada do fator mercado
+    (Mkt-Rf, desvio-padrão dos retornos diários no mês) e retorno composto do
+    fator momentum (WML) no mês."""
+    caminho = caminho or painel_mod._ultimo_arquivo(painel_mod.DATA_RAW / "fatores", "fatores_*.parquet")
+    bruto = pd.read_parquet(caminho)
+    diario = bruto.pivot(index="data", columns="fator", values="retorno")
+    meses = pd.DatetimeIndex(diario.index).to_period("M").to_timestamp()
 
-    vol_mercado = bruto.groupby("ano_mes")["Rm_minus_Rf"].std()
-    wml_mensal = bruto.groupby("ano_mes")["WML"].apply(lambda r: (1 + r).prod() - 1)
-
-    resultado = pd.DataFrame({"vol_mercado_nefin": vol_mercado, "wml_nefin": wml_mensal})
+    resultado = pd.DataFrame(
+        {
+            "vol_mercado": diario["Mkt-Rf"].groupby(meses).std(),
+            "wml": diario["WML"].groupby(meses).apply(lambda r: (1 + r).prod() - 1),
+        }
+    )
     resultado.index.name = "data"
     return resultado
 
@@ -74,7 +78,7 @@ def calcular_volatilidade_movel(serie: pd.Series, janela: int = 6) -> pd.Series:
 
 def extrair_serie_mercado(panel: pd.DataFrame) -> pd.DataFrame:
     """Colapsa o painel (ativo, data) pra 1 linha por data (broadcast) +
-    fatores NEFIN. `retorno_ibovespa` é o retorno REALIZADO terminado em
+    fatores próprios. `retorno_ibovespa` é o retorno REALIZADO terminado em
     `data` (ver comentário do shift -- não confundir com
     `retorno_ibov_futuro`, que é o alvo usado na Etapa 3). `delta_cdi`,
     `retorno_usd_brl` e `delta_trends_crise` são variações mês a mês (não
@@ -94,14 +98,14 @@ def extrair_serie_mercado(panel: pd.DataFrame) -> pd.DataFrame:
     retorno_ibovespa = painel_mod.carregar_ibovespa().shift(1)
     retorno_ibovespa.name = "retorno_ibovespa"
 
-    nefin = _carregar_nefin()
+    fatores = _carregar_fatores()
 
     serie_mercado = (
         nivel.join(variacao_cdi)
         .join(variacao_ptax)
         .join(variacao_crise)
         .join(retorno_ibovespa, how="left")
-        .join(nefin, how="left")
+        .join(fatores, how="left")
     )
     # diff/pct_change geram 1 NaN na primeira linha (2010-01); ipca tem 1 na
     # ponta mais recente (ainda não divulgado) -- ambos de borda, sem custo.

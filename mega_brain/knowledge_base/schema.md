@@ -7,10 +7,14 @@ Documenta o painel que `compute_feature(panel: pd.DataFrame) -> pd.Series` receb
 ## Universo de ativos
 
 Fonte: `data_extraction/universo_ibovespa.csv` — colunas `ticker`, `empresa`,
-`termo_setorial`. 143 tickers (união histórica de tudo que já esteve no Ibovespa,
-incluindo o setor financeiro — bancos foram excluídos por engano numa extração
-inicial e corrigidos depois; ver `.claude/etapa_2_status.md`). É este arquivo que
-mapeia `ativo` ao nome buscável (`empresa`) e ao termo setorial usado no Trends.
+`termo_setorial`. 168 tickers: todo ativo com peso no Ibovespa em algum mês desde
+2010-01 (inclui quem saiu do índice cedo). É este arquivo que mapeia `ativo` ao nome
+buscável (`empresa`) e ao termo setorial usado no Trends.
+
+O painel tem linhas para todos os tickers em todos os meses, mas **a feature só é
+avaliada nos membros do índice em cada mês** (composição ponto-no-tempo): o z-score
+mensal usa média/desvio dos membros, e o IC/Sharpe usa só eles. O alvo é o retorno do
+mês seguinte em excesso ao Ibovespa.
 
 ## Atenção (Google Trends)
 
@@ -58,7 +62,7 @@ natureza da variável**, não é uma regra única pra tudo:
 - **Nível/preço** (`selic_meta`, `usd_brl_ptax`, `vix`): último valor
   observado no mês — é a "foto" do nível vigente no fechamento, sem olhar
   pra frente.
-- **Fluxo** (volume, fluxo de capital — ver seções abaixo): soma do mês, não
+- **Fluxo** (volume — ver seções abaixo): soma do mês, não
   média nem último valor — é o total acumulado, não uma foto de um instante.
 
 Todas as colunas de macro são **broadcast**: mesmo valor pra todos os ativos
@@ -121,21 +125,7 @@ Não filtrado automaticamente ainda — se uma feature for usar essa coluna,
 considerar excluir ou tratar separadamente o setor financeiro
 (`termo_setorial == "intermediários financeiros"`).
 
-## Fluxo de capital estrangeiro (B3)
-
-Fonte bruta: `data/raw/preco_volume_fundamentos/fluxo_de_capital_estrageiro.xlsx`
-(nome do arquivo tem esse typo mesmo, sem "n") — uma aba por ano (2015-2026),
-cabeçalho mesclado no Excel. `mega_brain/painel.py` lê por posição: coluna 1 =
-data, coluna 3 = fluxo líquido do dia (confirmado contra as colunas de
-acumulado do mês/ano que também existem na planilha).
-
-Coluna do painel: `fluxo_estrangeiro` = soma do fluxo diário no mês (é
-variável de fluxo, mesma lógica do volume — nunca média nem último valor).
-**Broadcast**: mesmo valor pra todos os ativos (é um agregado de mercado, não
-por ativo). Só cobre 2015 em diante — painel começa em 2010, então os
-primeiros ~5 anos ficam `NaN` nessa coluna.
-
-## Resumo — colunas do painel (v2, com preço/fundamentos/fluxo)
+## Resumo — colunas do painel (v3, com preço/fundamentos)
 
 ```
 MultiIndex: (ativo, data) — mensal, dia 1 do mês
@@ -145,11 +135,10 @@ trends_macro_selic, trends_macro_inflacao, trends_macro_dolar,
 trends_macro_crise, trends_macro_recessao, trends_macro_juros
 cdi, selic_diaria, selic_meta, usd_brl_ptax, ipca, igpm
 vix
-fluxo_estrangeiro
 preco, volume_financeiro
 valor_mercado, p_l, p_vpa, roe, margem_liquida,
 divida_liquida_patrimonio, receita_liquida
 ```
 
-Gerado por `mega_brain.painel.construir_painel()`. Testado com os dados reais
-em 2026-07-25: 143 ativos × 198 meses (2010-01 a 2026-06) = 28.314 linhas.
+Gerado por `mega_brain.painel.construir_painel()`: 168 ativos × 198 meses
+(2010-01 a 2026-06) = 33.264 linhas.

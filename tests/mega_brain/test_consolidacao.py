@@ -1,61 +1,91 @@
-"""Testes da consolidação (mega_brain/consolidacao.py) -- manifest sintético
-em tmp_path, sem depender do manifest.jsonl real."""
+"""Testes da consolidação (mega_brain/consolidacao.py) -- manifest e painel
+sintéticos em tmp_path, sem depender dos arquivos reais."""
 
 from __future__ import annotations
 
 import json
 
+import numpy as np
+import pandas as pd
+
 from mega_brain import consolidacao
 
-
-def _escrever_manifest(tmp_path, registros: list[dict]):
-    caminho = tmp_path / "manifest.jsonl"
-    with caminho.open("w", encoding="utf-8") as arquivo:
-        for r in registros:
-            arquivo.write(json.dumps(r) + "\n")
-    return caminho
+PRECO = "def compute_feature(panel):\n    return panel['preco']\n"
+PRECO_DOBRO = "def compute_feature(panel):\n    return 2 * panel['preco']\n"  # correlação 1 com PRECO
+VARIACAO = "def compute_feature(panel):\n    return panel['preco'].groupby(level='ativo').pct_change()\n"
+VOL = "def compute_feature(panel):\n    return panel['preco'].groupby(level='ativo').transform(lambda s: s.rolling(3).std())\n"
 
 
-def _registro(id_, rota, ic, sharpe):
-    return {
-        "id": id_, "rota": rota, "code": f"code-{id_}",
-        "justificativa": f"just-{id_}", "ic_medio": ic, "sharpe": sharpe,
-    }
+def _painel():
+    ativos = [f"A{i}" for i in range(6)]
+    datas = pd.date_range("2020-01-01", periods=12, freq="MS")
+    index = pd.MultiIndex.from_product([ativos, datas], names=["ativo", "data"])
+    rng = np.random.RandomState(0)
+    return pd.DataFrame({"preco": rng.uniform(10, 100, len(index)), "peso_ibov": 1.0}, index=index)
 
 
-def test_montar_configuracoes_baseline_inclui_tudo(tmp_path):
+def _registro(id_, rota, code, score, rodada=1):
+    return {"id": id_, "rota": rota, "rodada": rodada, "code": code,
+            "justificativa": f"just-{id_}", "ic_medio": score, "sharpe": 0.0}
+
+
+def test_top_n_pula_redundante():
     registros = [
-        _registro(0, "baseline", 0.01, 0.1),
-        _registro(1, "baseline", -0.05, -0.5),
+        _registro(0, "structured", PRECO, 0.5),
+        _registro(1, "structured", PRECO_DOBRO, 0.4),
+        _registro(2, "structured", VARIACAO, 0.3),
     ]
-    caminho = _escrever_manifest(tmp_path, registros)
 
-    configs = consolidacao.montar_configuracoes(caminho)
+    escolhidas = consolidacao.selecionar_top_n(registros, "structured", _painel(), n=2)
 
-    assert len(configs["baseline"]) == 2
-
-
-def test_montar_configuracoes_corta_top_n_por_score_e_ignora_none(tmp_path):
-    registros = [_registro(i, "structured", i * 0.01, i * 0.1) for i in range(15)]
-    registros.append(_registro(99, "structured", None, None))  # rejeitada, sem score
-    caminho = _escrever_manifest(tmp_path, registros)
-
-    configs = consolidacao.montar_configuracoes(caminho)
-
-    assert len(configs["structured"]) == consolidacao.TOP_N_POR_ROTA
-    # maior score é o id=14 (0.14 + 1.4); confirma ordenação decrescente
-    assert configs["structured"][0]["id"] == 14
-    assert configs["structured"][-1]["id"] == 5  # 10º melhor de 0..14
-    assert all(r["id"] != 99 for r in configs["structured"])
+    assert [r["id"] for r in escolhidas] == [0, 2]
 
 
-def test_montar_configuracoes_combined_e_uniao_dos_dois_top_n(tmp_path):
-    registros = [_registro(i, "structured", i * 0.01, i * 0.1) for i in range(12)]
-    registros += [_registro(100 + i, "dspy", i * 0.02, i * 0.2) for i in range(12)]
-    caminho = _escrever_manifest(tmp_path, registros)
+def test_top_n_com_poucas_sobreviventes_devolve_as_que_houver():
+    registros = [
+        _registro(0, "dspy", PRECO, 0.5),
+        _registro(1, "dspy", VARIACAO, None),  # sem score: fora
+        _registro(2, "structured", VOL, 0.9),  # outra rota: fora
+    ]
 
-    configs = consolidacao.montar_configuracoes(caminho)
+    escolhidas = consolidacao.selecionar_top_n(registros, "dspy", _painel(), n=10)
 
-    assert len(configs["combined"]) == len(configs["structured"]) + len(configs["dspy"])
-    ids_combined = {r["id"] for r in configs["combined"]}
-    assert ids_combined == {r["id"] for r in configs["structured"]} | {r["id"] for r in configs["dspy"]}
+    assert [r["id"] for r in escolhidas] == [0]
+
+
+def test_montar_configuracoes_le_ids_da_configuracao_congelada(tmp_path):
+    manifest = tmp_path / "manifest_v3.jsonl"
+    registros = [
+        _registro(0, "baseline", PRECO, 0.1, rodada=0),
+        _registro(1, "structured", VARIACAO, 0.2),
+        _registro(2, "dspy", VOL, 0.3),
+    ]
+    manifest.write_text("".join(json.dumps(r) + "\n" for r in registros))
+    configuracao = tmp_path / "configuracao_final.json"
+    configuracao.write_text(json.dumps({
+        "manifest": str(manifest),
+        "features": {"baseline": [0], "structured": [1], "dspy": [2], "combined": [1, 2]},
+    }))
+
+    configs = consolidacao.montar_configuracoes(configuracao)
+
+    assert {k: [r["id"] for r in v] for k, v in configs.items()} == {
+        "baseline": [0], "structured": [1], "dspy": [2], "combined": [1, 2],
+    }
+    assert configs["dspy"][0]["code"] == VOL
+
+
+def test_quadro_variacao_mostra_origem_e_top_n_de_cada_rodada():
+    registros = [
+        _registro(0, "structured", PRECO, 0.5, rodada=1),
+        _registro(1, "structured", VARIACAO, 0.4, rodada=2),
+        _registro(2, "structured", VOL, 0.1, rodada=2),
+    ]
+
+    quadro = consolidacao.quadro_variacao(registros, "structured", _painel(), n=2)
+
+    assert quadro["final_por_rodada"] == {1: 1, 2: 1}
+    assert quadro["rodadas"][1]["ids"] == [0]
+    assert quadro["rodadas"][2]["ids"] == [1, 2]
+    assert quadro["rodadas"][2]["ic_medio"] == 0.25
+    assert 0 <= quadro["similaridade_media"] <= 1

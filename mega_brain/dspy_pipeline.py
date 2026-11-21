@@ -62,21 +62,22 @@ def configurar_lm() -> dspy.LM:
     return lm
 
 
-def salvar_programa(programa: dspy.Module) -> None:
+def salvar_programa(programa: dspy.Module, caminho: Path | None = None) -> None:
     """Persiste o programa compilado (instrução otimizada + demos) em disco
     -- MIPROv2.compile é caro (chamadas reais, ~10min na rodada de
     2026-07-26), não faz sentido recompilar toda vez que for gerar mais
     candidatas."""
-    PROGRAMA_COMPILADO.parent.mkdir(parents=True, exist_ok=True)
-    programa.save(str(PROGRAMA_COMPILADO), save_program=True)
+    caminho = caminho or PROGRAMA_COMPILADO
+    caminho.parent.mkdir(parents=True, exist_ok=True)
+    programa.save(str(caminho), save_program=True)
 
 
-def carregar_programa() -> dspy.Module:
+def carregar_programa(caminho: Path | None = None) -> dspy.Module:
     """Carrega o programa compilado salvo por salvar_programa.
 
     allow_pickle=True: o artefato é sempre um arquivo que este próprio
     projeto gerou (salvar_programa), nunca uma fonte externa não confiável."""
-    return dspy.load(str(PROGRAMA_COMPILADO), allow_pickle=True)
+    return dspy.load(str(caminho or PROGRAMA_COMPILADO), allow_pickle=True)
 
 
 def construir_contexto_rodada(justificativas_aceitas: list[str]) -> str:

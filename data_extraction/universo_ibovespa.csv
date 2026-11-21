@@ -1,8 +1,11 @@
 ticker,empresa,termo_setorial
+AGEI3,Agre Empreendimentos,construção civil
 ALOS3,Allos,exploração de imóveis
 ALPA4,Alpargatas,tecidos vestuário e calçados
 ABEV3,Ambev,bebidas
+AMBV4,Ambev,bebidas
 AMER3,Americanas,comércio
+AEDU3,Anhanguera Educacional,diversos
 ASAI3,Assai,comércio e distribuição
 AURE3,Auren,energia elétrica
 AMOB3,Automob,automóveis e motocicletas
@@ -25,6 +28,7 @@ BBAS3,Brasil,intermediários financeiros
 BRKM5,Braskem,químicos
 BRAV3,Brava,petróleo gás e biocombustíveis
 BRFS3,BRF,alimentos processados
+BISA3,Brookfield Incorporações,construção civil
 BPAC11,Btgp Banco,intermediários financeiros
 CXSE3,Caixa Seguri,previdência e seguros
 CRFB3,Carrefour,comércio e distribuição
@@ -42,15 +46,18 @@ CPLE3,Copel,energia elétrica
 CPLE5,Copel,energia elétrica
 CPLE6,Copel,energia elétrica
 CSAN3,Cosan,petróleo gás e biocombustíveis
+RLOG3,Cosan Logística,transporte
 CPFE3,CPFL Energia,energia elétrica
 CMIN3,Csn Mineracao,mineração
 CURY3,Cury,construção civil
 CVCB3,Cvc Brasil,viagens e lazer
 CYRE3,Cyrela,construção civil
 CYRE4,Cyrela,construção civil
+DASA3,Dasa,serviços médico-hospitalares análises e diagnósticos
 DXCO3,Dexco,madeira e papel
 DIRR3,Direcional,construção civil
 ECOR3,Ecorodovias,transporte
+ELPL4,Eletropaulo,energia elétrica
 EMBJ3,Embraer,material de transporte
 ENBR3,Energias do Brasil,energia elétrica
 ENGI11,Energisa,energia elétrica
@@ -78,6 +85,7 @@ ITSA4,Itausa,holdings diversificadas
 ITUB4,ItauUnibanco,intermediários financeiros
 JBSS3,JBS,alimentos processados
 JHSF3,JHSF,construção civil
+KLBN4,Klabin,madeira e papel
 KLBN11,Klabin,madeira e papel
 LIGT3,Light,energia elétrica
 RENT3,Localiza,diversos
@@ -92,10 +100,13 @@ POMO4,Marcopolo,material de transporte
 MBRF3,Marfrig,alimentos processados
 CASH3,Meliuz,programas e serviços
 BEEF3,Minerva,alimentos processados
+MMXM3,MMX,mineração
 MOTV3,Motiva,transporte
 MRVE3,MRV,construção civil
 MULT3,Multiplan,exploração de imóveis
 NATU3,Natura,produtos de uso pessoal e de limpeza
+NETC4,Net Serviços,telecomunicações
+OGXP3,OGX,petróleo gás e biocombustíveis
 OIBR3,Oi ação,telecomunicações
 OIBR4,Oi ação,telecomunicações
 PCAR3,Pão de Açúcar,comércio e distribuição
@@ -107,14 +118,19 @@ RECV3,Petrorecsa,petróleo gás e biocombustíveis
 PRIO3,Petrorio,petróleo gás e biocombustíveis
 AUAU3,Petzcobasi,comércio
 PSSA3,Porto Seguro,previdência e seguros
+PRTX3,Portx,transporte
 POSI3,Positivo Tec,computadores e equipamentos
+PRML3,Prumo,transporte
 QUAL3,Qualicorp,serviços médico-hospitalares análises e diagnósticos
 RADL3,RaiaDrogasil,comércio e distribuição
 RAIZ4,Raizen,agropecuária
 RDOR3,Rede D Or,serviços médico-hospitalares análises e diagnósticos
+RDCD3,Redecard,serviços financeiros diversos
+RSID3,Rossi Residencial,construção civil
 RUMO3,Rumo,transporte
 RAIL3,Rumo,transporte
 ALLL3,Rumo,transporte
+ALLL11,Rumo,transporte
 SBSP3,Sabesp,água e saneamento
 SAPR11,Sanepar,água e saneamento
 SANB11,Santander BR,intermediários financeiros
@@ -129,16 +145,25 @@ SULA11,Sul America,previdência e seguros
 SUZB3,Suzano,madeira e papel
 SUZB5,Suzano,madeira e papel
 TAEE11,Taesa,energia elétrica
+TAMM4,TAM Linhas Aéreas,transporte
 VIVT3,Telef Brasil,telecomunicações
 VIVT4,Telef Brasil,telecomunicações
+TNLP3,Oi ação,telecomunicações
+TNLP4,Oi ação,telecomunicações
+TMAR5,Oi ação,telecomunicações
+LAND3,Terra Santa Agro,agropecuária
 TIMS3,Tim,telecomunicações
+TCSL4,Tim,telecomunicações
 TOTS3,Totvs,programas e serviços
 UGPA3,Ultrapar,petróleo gás e biocombustíveis
+UGPA4,Ultrapar,petróleo gás e biocombustíveis
+USIM3,Usiminas,siderurgia e metalurgia
 USIM5,Usiminas,siderurgia e metalurgia
 VALE3,Vale,mineração
 VALE5,Vale,mineração
 VAMO3,Vamos,diversos
 VBBR3,Vibra,petróleo gás e biocombustíveis
 VIVA3,Vivara,tecidos vestuário e calçados
+VIVO4,Vivo,telecomunicações
 WEGE3,Weg,máquinas e equipamentos
 YDUQ3,Yduqs,diversos

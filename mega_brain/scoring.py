@@ -46,7 +46,12 @@ def calcular_sharpe_carteira(
 ) -> float:
     """Sharpe anualizado de uma carteira dólar-neutra hipotética, com peso
     de cada ativo = z-score da feature (normalidzado por data para soma 
-    dos pesos = 1)."""
+    dos pesos = 1). Só entram linhas com feature E alvo: um não-membro (alvo
+    NaN) não pode diluir os pesos dos membros."""
+    validos = feature_normalizada.notna() & retorno_futuro.reindex(feature_normalizada.index).notna()
+    feature_normalizada = feature_normalizada[validos]
+    if feature_normalizada.empty:
+        return np.nan
 
     def _peso(feature_mes: pd.Series) -> pd.Series:
         exposicao_bruta = feature_mes.abs().sum()

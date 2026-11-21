@@ -68,3 +68,29 @@ def test_rede_recorrente_lstm_e_gru_tem_shapes_de_saida_corretos():
         modelo = recorrentes.RedeRecorrente(n_features=3, hidden_size=8, tipo=tipo)
         saida = modelo(x)
         assert saida.shape == (4,)
+
+
+def test_prever_gru_aceita_hiperparametros():
+    rng = np.random.RandomState(0)
+    seq_treino, y_treino = rng.standard_normal((20, 12, 2)), rng.standard_normal(20)
+    seq_teste = rng.standard_normal((5, 12, 2))
+
+    previsao = recorrentes.prever_gru(seq_treino, y_treino, seq_teste, hidden_size=4, epocas=2, taxa_aprendizado=3e-3)
+
+    assert previsao.shape == (5,)
+
+
+def test_treino_supera_chute_da_media_e_acerta_o_nivel():
+    """Regressão do bug de sub-treino (1 passo por época, lote = conjunto
+    inteiro): a rede ficava praticamente na inicialização aleatória -- erro
+    de treino pior que prever a média e nível médio deslocado."""
+    rng = np.random.RandomState(0)
+    seq = rng.standard_normal((3000, 12, 3)).astype(np.float32)
+    y = 0.05 + 0.1 * seq[:, -1, 0] + 0.02 * rng.standard_normal(3000)
+
+    for tipo in ("lstm", "gru"):
+        modelo = recorrentes.treinar_recorrente(tipo, seq, y)
+        previsao = recorrentes.prever_recorrente(modelo, seq)
+
+        assert ((previsao - y) ** 2).mean() < 0.5 * ((y - y.mean()) ** 2).mean()
+        assert abs(previsao.mean() - y.mean()) < 0.01

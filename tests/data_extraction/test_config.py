@@ -33,14 +33,7 @@ def test_termos_macro_e_sgs():
     }
 
 
-def test_timeframe_estavel_no_mes():
-    inicio, fim = config.TIMEFRAME.split(" ")
-    assert inicio == config.DATA_INICIO
-    assert fim.endswith("-01")  # termina no 1º dia do mês -> estável dentro do mês
-
-
-def test_dadosdemercado_defaults():
-    assert config.DADOSDEMERCADO_BASE_URL == "https://api.dadosdemercado.com.br/v1"
-    assert config.DADOSDEMERCADO_INVESTORS_PATH == "/investors"
-    assert config.INVESTOR_FIELD_MAP["foreigners"] == "estrangeiro"
-    assert config.INVESTOR_FIELD_MAP["financial_institutions"] == "inst_financeira"
+def test_timeframe_fixo_no_snapshot_do_artigo():
+    """A janela do Trends é fixa: com date.today() a coleta mudaria de janela
+    todo mês, invalidaria o cache e reescalaria todos os termos."""
+    assert config.TIMEFRAME == "2010-01-01 2026-07-01"

@@ -51,12 +51,13 @@ def test_turnover_mensal_primeiro_mes_e_nan():
     assert pd.isna(turnover.iloc[0])
 
 
-def test_turnover_mensal_soma_variacao_absoluta_dos_dois_ativos():
+def test_turnover_mensal_e_de_uma_perna():
     pesos = _pesos_dois_meses()
     turnover = backtest.turnover_mensal(pesos)
 
-    # A0 caiu de 1.0 pra 0.4 (|Δ|=0.6), A1 subiu de 0.0 pra 0.6 (|Δ|=0.6)
-    assert turnover.iloc[1] == pytest.approx(1.2)
+    # A0 caiu de 1.0 pra 0.4 (|Δ|=0.6), A1 subiu de 0.0 pra 0.6 (|Δ|=0.6):
+    # girou 60% da carteira (vendeu 0.6, comprou 0.6) -- convenção de mercado
+    assert turnover.iloc[1] == pytest.approx(0.6)
 
 
 def test_sharpe_carteira_bate_com_conta_direta():
@@ -99,7 +100,7 @@ def test_drawdown_maximo_captura_queda_do_pico():
     assert dd == pytest.approx(0.88 / 1.10 - 1)
 
 
-def test_retorno_liquido_de_custo_desconta_meio_turnover_vezes_custo():
+def test_retorno_liquido_de_custo_cobra_as_duas_pernas():
     datas = pd.date_range("2022-01-01", periods=2, freq="MS")
     retorno_bruto = pd.Series([0.05, 0.05], index=datas)
     turnover = pd.Series([np.nan, 1.0], index=datas)  # 1a perna: sem turnover (NaN)
@@ -107,4 +108,5 @@ def test_retorno_liquido_de_custo_desconta_meio_turnover_vezes_custo():
     liquido = backtest.retorno_liquido_de_custo(retorno_bruto, turnover, custo_bps=0.0020)
 
     assert liquido.iloc[0] == pytest.approx(0.05)  # NaN de turnover -> custo 0
-    assert liquido.iloc[1] == pytest.approx(0.05 - (1.0 / 2) * 0.0020)
+    # turnover 1.0 de uma perna = vendeu 100% e comprou 100%: 20 bps em cada perna
+    assert liquido.iloc[1] == pytest.approx(0.05 - 2 * 1.0 * 0.0020)
