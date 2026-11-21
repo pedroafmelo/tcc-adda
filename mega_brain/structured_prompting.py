@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import Callable
 
 import anthropic
 from dotenv import load_dotenv
@@ -75,10 +76,13 @@ _SCHEMA_SAIDA = {
 
 
 def gerar_candidata(
-    client: anthropic.Anthropic, justificativas_aceitas: list[str]
+    client: anthropic.Anthropic,
+    justificativas_aceitas: list[str],
+    ao_usar: Callable[[object], None] | None = None,
 ) -> tuple[str, str]:
     """Uma chamada = uma candidata. Retorna (code, justificativa) já
-    parseado do JSON estruturado da resposta."""
+    parseado do JSON estruturado da resposta. `ao_usar` recebe o
+    `response.usage` (tokens) -- é como a regeração registra o custo."""
     if justificativas_aceitas:
         lista = "\n".join(f"- {j}" for j in justificativas_aceitas)
         mensagem = (
@@ -106,6 +110,8 @@ def gerar_candidata(
         messages=[{"role": "user", "content": mensagem}],
     )
 
+    if ao_usar is not None:
+        ao_usar(response.usage)
     texto = next(bloco.text for bloco in response.content if bloco.type == "text")
     dados = json.loads(texto)
     return dados["code"], dados["justificativa"]
