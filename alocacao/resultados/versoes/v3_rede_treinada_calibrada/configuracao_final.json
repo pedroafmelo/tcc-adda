@@ -1,0 +1,264 @@
+{
+  "manifest": "mega_brain/candidates/manifest_v3.jsonl",
+  "features": {
+    "baseline": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "structured": [
+      78,
+      75,
+      85,
+      34,
+      71,
+      86,
+      18,
+      12,
+      73,
+      26
+    ],
+    "dspy": [
+      41,
+      64,
+      59,
+      55,
+      106,
+      45,
+      35,
+      50,
+      44,
+      116
+    ],
+    "combined": [
+      78,
+      75,
+      85,
+      34,
+      71,
+      86,
+      18,
+      12,
+      73,
+      26,
+      41,
+      64,
+      59,
+      55,
+      106,
+      45,
+      35,
+      50,
+      44,
+      116
+    ]
+  },
+  "modelos": {
+    "baseline": {
+      "modelo": "lstm",
+      "params": {
+        "hidden_size": 16,
+        "taxa_aprendizado": 0.001,
+        "epocas": 100,
+        "tamanho_lote": 256
+      },
+      "nota_validacao": 0.302821621492928,
+      "ic_validacao": 0.003646294368377112,
+      "melhor_arvore": {
+        "modelo": "random_forest",
+        "params": {
+          "n_estimators": 200,
+          "max_depth": 3,
+          "min_samples_leaf": 10
+        },
+        "nota_validacao": -0.47676195345005834,
+        "ic_validacao": -0.016960291189359357
+      },
+      "notas_todos": {
+        "random_forest": -0.47676195345005834,
+        "xgboost": -0.640483247031966,
+        "lstm": 0.302821621492928,
+        "gru": 0.26544059569960743
+      },
+      "params_todos": {
+        "random_forest": {
+          "n_estimators": 200,
+          "max_depth": 3,
+          "min_samples_leaf": 10
+        },
+        "xgboost": {
+          "max_depth": 2,
+          "learning_rate": 0.03,
+          "n_estimators": 200
+        },
+        "lstm": {
+          "hidden_size": 16,
+          "taxa_aprendizado": 0.001,
+          "epocas": 100,
+          "tamanho_lote": 256
+        },
+        "gru": {
+          "hidden_size": 32,
+          "taxa_aprendizado": 0.001,
+          "epocas": 100,
+          "tamanho_lote": 64
+        }
+      }
+    },
+    "structured": {
+      "modelo": "gru",
+      "params": {
+        "hidden_size": 8,
+        "taxa_aprendizado": 0.001,
+        "epocas": 10,
+        "tamanho_lote": 256
+      },
+      "nota_validacao": 0.3808809948447497,
+      "ic_validacao": 0.025076923541274596,
+      "melhor_arvore": {
+        "modelo": "random_forest",
+        "params": {
+          "n_estimators": 300,
+          "max_depth": 3,
+          "min_samples_leaf": 10
+        },
+        "nota_validacao": -0.07513834914412187,
+        "ic_validacao": -0.01476533632573885
+      },
+      "notas_todos": {
+        "random_forest": -0.07513834914412187,
+        "xgboost": -0.1116150690657035,
+        "lstm": 0.27394331676781325,
+        "gru": 0.3808809948447497
+      },
+      "params_todos": {
+        "random_forest": {
+          "n_estimators": 300,
+          "max_depth": 3,
+          "min_samples_leaf": 10
+        },
+        "xgboost": {
+          "max_depth": 4,
+          "learning_rate": 0.1,
+          "n_estimators": 200
+        },
+        "lstm": {
+          "hidden_size": 16,
+          "taxa_aprendizado": 0.001,
+          "epocas": 10,
+          "tamanho_lote": 256
+        },
+        "gru": {
+          "hidden_size": 8,
+          "taxa_aprendizado": 0.001,
+          "epocas": 10,
+          "tamanho_lote": 256
+        }
+      }
+    },
+    "dspy": {
+      "modelo": "lstm",
+      "params": {
+        "hidden_size": 32,
+        "taxa_aprendizado": 0.003,
+        "epocas": 100,
+        "tamanho_lote": 64
+      },
+      "nota_validacao": 0.3598498636267221,
+      "ic_validacao": 0.00046516076728848345,
+      "melhor_arvore": {
+        "modelo": "random_forest",
+        "params": {
+          "n_estimators": 300,
+          "max_depth": 3,
+          "min_samples_leaf": 10
+        },
+        "nota_validacao": -0.2667826441945197,
+        "ic_validacao": -0.04830006740468715
+      },
+      "notas_todos": {
+        "random_forest": -0.2667826441945197,
+        "xgboost": -0.2627571613516796,
+        "lstm": 0.3598498636267221,
+        "gru": 0.17634774832170977
+      },
+      "params_todos": {
+        "random_forest": {
+          "n_estimators": 300,
+          "max_depth": 3,
+          "min_samples_leaf": 10
+        },
+        "xgboost": {
+          "max_depth": 4,
+          "learning_rate": 0.1,
+          "n_estimators": 200
+        },
+        "lstm": {
+          "hidden_size": 32,
+          "taxa_aprendizado": 0.003,
+          "epocas": 100,
+          "tamanho_lote": 64
+        },
+        "gru": {
+          "hidden_size": 8,
+          "taxa_aprendizado": 0.001,
+          "epocas": 10,
+          "tamanho_lote": 64
+        }
+      }
+    },
+    "combined": {
+      "modelo": "lstm",
+      "params": {
+        "hidden_size": 8,
+        "taxa_aprendizado": 0.001,
+        "epocas": 10,
+        "tamanho_lote": 256
+      },
+      "nota_validacao": 0.7074037611036932,
+      "ic_validacao": 0.01527774126802292,
+      "melhor_arvore": {
+        "modelo": "random_forest",
+        "params": {
+          "n_estimators": 200,
+          "max_depth": 3,
+          "min_samples_leaf": 10
+        },
+        "nota_validacao": -0.22320773067219077,
+        "ic_validacao": -0.04687821277096194
+      },
+      "notas_todos": {
+        "random_forest": -0.22320773067219077,
+        "xgboost": -0.25875660494100544,
+        "lstm": 0.7074037611036932,
+        "gru": 0.2654857614156037
+      },
+      "params_todos": {
+        "random_forest": {
+          "n_estimators": 200,
+          "max_depth": 3,
+          "min_samples_leaf": 10
+        },
+        "xgboost": {
+          "max_depth": 4,
+          "learning_rate": 0.05,
+          "n_estimators": 200
+        },
+        "lstm": {
+          "hidden_size": 8,
+          "taxa_aprendizado": 0.001,
+          "epocas": 10,
+          "tamanho_lote": 256
+        },
+        "gru": {
+          "hidden_size": 16,
+          "taxa_aprendizado": 0.003,
+          "epocas": 100,
+          "tamanho_lote": 256
+        }
+      }
+    }
+  }
+}
