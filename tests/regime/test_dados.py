@@ -122,3 +122,13 @@ def test_carregar_fatores_agrega_por_mes(tmp_path):
     assert resultado.index.tolist() == [pd.Timestamp("2020-01-01")]
     assert resultado.loc["2020-01-01", "vol_mercado"] == pytest.approx(pd.Series([0.01, -0.01, 0.02]).std())
     assert resultado.loc["2020-01-01", "wml"] == pytest.approx(1.1 * 1.1 * 0.5 - 1)
+
+
+def test_extrair_serie_mercado_pode_excluir_a_atencao_a_crise():
+    """Ablação do regime: sem a variação da busca por "crise", as outras 7
+    variáveis continuam iguais."""
+    completa = dados.extrair_serie_mercado(_painel_sintetico())
+    sem_crise = dados.extrair_serie_mercado(_painel_sintetico(), excluir=["delta_trends_crise"])
+
+    assert "delta_trends_crise" not in sem_crise.columns
+    pd.testing.assert_frame_equal(sem_crise, completa.drop(columns="delta_trends_crise"))
