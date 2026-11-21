@@ -24,19 +24,43 @@ def test_termo_setor_fallback():
     assert bu.termo_setor("-", "-") == ""  # ambos ausentes -> vazio (será ignorado)
 
 
-def test_gerar_universo_dedup_e_formato(tmp_path):
-    origem = tmp_path / "src.csv"
-    origem.write_text(
-        "Ativo,Nome,Classe,Subsetor Bovespa,Tipo de Ativo,Bolsa / Fonte,Setor Econômico|Bovespa\n"
-        "PETR4<XBSP>,Petrobras,PN,Petróleo gás e biocombustíveis,Ação,Bovespa,Petróleo\n"
-        "PETR4<XBSP>,Petrobras,PN,Petróleo gás e biocombustíveis,Ação,Bovespa,Petróleo\n"  # dup ticker
-        "ITUB4<XBSP>,Itau Unibanco S/A,PN,Bancos,Ação,Bovespa,Financeiro\n",
-        encoding="utf-8",
+def test_gerar_universo_usa_membros_desde_2010(tmp_path):
+    """Universo = todo ativo com peso no Ibovespa em algum mês >= 2010-01;
+    nome e setor vêm do cadastro de ações (acoes_completo)."""
+    import pandas as pd
+
+    col_peso = "Comp carteira|em %|Ibovespa"
+    composicao = pd.DataFrame(
+        {
+            "Ativo": ["XXXX3<XBSP>", "XXXX3<XBSP>", "YYYY3<XBSP>", "YYYY3<XBSP>", "ZZZZ4<XBSP>"],
+            "Data": ["Dez-2009", "Jan-2010", "Jun-2012", "Jul-2012", "Mar-2020"],
+            col_peso: ["1,2", "-", "0,8", "-", "2,1"],
+        }
     )
+    acoes = pd.DataFrame(
+        {
+            "Ativo": ["XXXX3<XBSP>", "YYYY3<XBSP>", "ZZZZ4<XBSP>"],
+            "Nome": ["Xis S/A", "Ipsilon ON", "Zeta"],
+            "Subsetor Bovespa": ["Bebidas", "-", "Bancos"],
+            "Setor Econômico|Bovespa": ["Consumo", "Financeiro", "Financeiro"],
+        }
+    )
+    caminho_comp, caminho_acoes = tmp_path / "composicao.parquet", tmp_path / "acoes.parquet"
+    composicao.to_parquet(caminho_comp)
+    acoes.to_parquet(caminho_acoes)
     destino = tmp_path / "universo.csv"
-    saida = bu.gerar_universo(origem, destino)
+
+    saida = bu.gerar_universo(caminho_comp, caminho_acoes, destino)
+
     assert list(saida.columns) == ["ticker", "empresa", "termo_setorial"]
-    assert saida["ticker"].tolist() == ["PETR4", "ITUB4"]  # dedup por ticker
-    assert saida.loc[saida["ticker"] == "ITUB4", "empresa"].iloc[0] == "Itau Unibanco"
-    assert saida.loc[saida["ticker"] == "ITUB4", "termo_setorial"].iloc[0] == "bancos"
+    assert sorted(saida["ticker"]) == ["YYYY3", "ZZZZ4"]  # XXXX3 só foi membro em 2009
+    assert saida.set_index("ticker").loc["YYYY3", "empresa"] == "Ipsilon"
+    assert saida.set_index("ticker").loc["YYYY3", "termo_setorial"] == "financeiro"
     assert destino.exists()
+
+
+def test_override_por_ticker_corrige_nome_e_setor():
+    linha = {"ticker": "TNLP3", "empresa": "Telemar", "termo_setorial": ""}
+    assert bu.aplicar_overrides_ticker(linha) == {"ticker": "TNLP3", "empresa": "Oi ação", "termo_setorial": "telecomunicações"}
+    sem_override = {"ticker": "PETR4", "empresa": "Petrobras", "termo_setorial": "petróleo"}
+    assert bu.aplicar_overrides_ticker(sem_override) == sem_override

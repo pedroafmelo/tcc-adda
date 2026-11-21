@@ -47,6 +47,36 @@ OVERRIDES_NOME: dict[str, str] = {
 }
 
 
+# Tickers que saíram do índice antes de 2015 (entraram no universo para evitar
+# viés de sobrevivência): nome buscável e/ou setor quando o cadastro da
+# Economática vem abreviado ou com setor "-". None = mantém o que veio.
+# Setor copiado de um par já no universo (ex.: Telemar -> setor da Oi).
+OVERRIDES_TICKER: dict[str, tuple[str | None, str | None]] = {
+    "AGEI3": ("Agre Empreendimentos", "construção civil"),
+    "AEDU3": ("Anhanguera Educacional", "diversos"),
+    "BISA3": ("Brookfield Incorporações", "construção civil"),
+    "RLOG3": ("Cosan Logística", None),
+    "MMXM3": ("MMX", None),
+    "NETC4": ("Net Serviços", "telecomunicações"),
+    "OGXP3": ("OGX", None),
+    "PRTX3": (None, "transporte"),
+    "RDCD3": (None, "serviços financeiros diversos"),
+    "RSID3": ("Rossi Residencial", None),
+    "TAMM4": ("TAM Linhas Aéreas", "transporte"),
+    "TNLP3": ("Oi ação", "telecomunicações"),
+    "TNLP4": ("Oi ação", "telecomunicações"),
+    "TMAR5": ("Oi ação", "telecomunicações"),
+    "LAND3": ("Terra Santa Agro", None),
+    "VIVO4": (None, "telecomunicações"),
+}
+
+
+def aplicar_overrides_ticker(linha: dict) -> dict:
+    """Aplica OVERRIDES_TICKER a uma linha do universo (ticker, empresa, termo_setorial)."""
+    empresa, setor = OVERRIDES_TICKER.get(linha["ticker"], (None, None))
+    return {**linha, "empresa": empresa or linha["empresa"], "termo_setorial": setor or linha["termo_setorial"]}
+
+
 def limpar_ticker(ativo: str) -> str:
     """Remove o sufixo de bolsa entre <>: ``ALOS3<XBSP>`` -> ``ALOS3``."""
     return re.sub(r"<[^>]*>", "", ativo).strip()
@@ -77,25 +107,46 @@ def termo_setor(subsetor: str, setor_economico: str) -> str:
     return eco.lower() if eco and eco != "-" else ""
 
 
-def gerar_universo(origem: Path, destino: Path) -> pd.DataFrame:
-    """Lê o dataset bruto e escreve o CSV do universo (1 linha por ticker)."""
-    df = pd.read_csv(origem)
+_MESES = {"Jan": 1, "Fev": 2, "Mar": 3, "Abr": 4, "Mai": 5, "Jun": 6,
+          "Jul": 7, "Ago": 8, "Set": 9, "Out": 10, "Nov": 11, "Dez": 12}
+COLUNA_PESO = "Comp carteira|em %|Ibovespa"
+
+
+def gerar_universo(composicao: Path, acoes: Path, destino: Path, inicio: str = "2010-01-01") -> pd.DataFrame:
+    """Universo = todo ativo com peso no Ibovespa em algum mês >= ``inicio``
+    (composição ponto-no-tempo da Economática), com nome e setor do cadastro
+    de ações. Inclui quem saiu do índice cedo -- tirar esses seria viés de
+    sobrevivência no treino."""
+    comp = pd.read_parquet(composicao)
+    partes = comp["Data"].str.split("-", n=1, expand=True)
+    mes, ano = partes[0], partes[1]
+    data = pd.to_datetime(dict(year=ano.astype(int), month=mes.map(_MESES), day=1))
+    peso = comp[COLUNA_PESO]
+    membro = peso.notna() & (peso.str.strip() != "-") & (data >= pd.Timestamp(inicio))
+    tickers = {limpar_ticker(a) for a in comp.loc[membro, "Ativo"]}
+
+    cadastro = pd.read_parquet(acoes)
     linhas: list[dict] = []
     vistos: set[str] = set()
-    for _, r in df.iterrows():
+    for _, r in cadastro.iterrows():
         ticker = limpar_ticker(str(r["Ativo"]))
-        if not ticker or ticker in vistos:
+        if ticker not in tickers or ticker in vistos:
             continue
         vistos.add(ticker)
         linhas.append(
-            {
-                "ticker": ticker,
-                "empresa": limpar_nome(str(r["Nome"])),
-                "termo_setorial": termo_setor(
-                    str(r["Subsetor Bovespa"]), str(r.get("Setor Econômico|Bovespa", ""))
-                ),
-            }
+            aplicar_overrides_ticker(
+                {
+                    "ticker": ticker,
+                    "empresa": limpar_nome(str(r["Nome"])),
+                    "termo_setorial": termo_setor(
+                        str(r["Subsetor Bovespa"]), str(r.get("Setor Econômico|Bovespa", ""))
+                    ),
+                }
+            )
         )
+    faltando = tickers - vistos
+    if faltando:
+        logger.warning("Membros sem cadastro em acoes_completo (fora do universo): %s", sorted(faltando))
     saida = pd.DataFrame(linhas, columns=["ticker", "empresa", "termo_setorial"])
     destino.parent.mkdir(parents=True, exist_ok=True)
     saida.to_csv(destino, index=False, encoding="utf-8")
@@ -103,6 +154,6 @@ def gerar_universo(origem: Path, destino: Path) -> pd.DataFrame:
 
 
 if __name__ == "__main__":
-    origem = config.DATA_RAW / "others" / "ativos_ibov.csv"
-    saida = gerar_universo(origem, config.UNIVERSO_CSV)
+    pasta = config.DATA_RAW / "economatica"
+    saida = gerar_universo(pasta / "composicao_ibov.parquet", pasta / "acoes_completo.parquet", config.UNIVERSO_CSV)
     logger.info("Universo gerado: %d ativos -> %s", len(saida), config.UNIVERSO_CSV)
