@@ -53,9 +53,10 @@ def montar_matriz_features(config: list[dict], panel: pd.DataFrame) -> pd.DataFr
     esse mês inteiro em `linhas_completas`. Mesmo tratamento já aplicado ao
     caminho sequencial do LSTM em modelagem/sequencias.py."""
     colunas = {}
+    elegivel = contract.elegibilidade(panel)
     for registro in config:
         bruto = validation.executar_candidata(registro["code"], panel)
-        colunas[f"f_{registro['id']}"] = contract.normalizar_cross_sectional(bruto)
+        colunas[f"f_{registro['id']}"] = contract.normalizar_cross_sectional(bruto, elegivel)
     X = pd.DataFrame(colunas, index=panel.index)
     return X.groupby(level="ativo").ffill()
 

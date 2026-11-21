@@ -26,7 +26,9 @@ def avaliar_previsoes(previsoes: pd.Series, retorno_futuro: pd.Series) -> Result
     """`previsoes` é a saída bruta do modelo (um score por (ativo, data), só
     nos meses de teste dos folds de walk-forward concatenados). Normaliza
     cross-sectionalmente antes de pontuar -- pro modelo só precisar acertar o
-    RANKING dentro do mês, mesma convenção usada pras candidatas."""
+    RANKING dentro do mês, mesma convenção usada pras candidatas. Linhas sem
+    alvo (não-membros do índice) saem ANTES de normalizar."""
+    previsoes = previsoes[retorno_futuro.reindex(previsoes.index).notna()]
     normalizado = contract.normalizar_cross_sectional(previsoes)
     retorno_alinhado = retorno_futuro.loc[normalizado.index]
 

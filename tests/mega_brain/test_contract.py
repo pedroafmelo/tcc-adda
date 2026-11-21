@@ -85,3 +85,22 @@ def test_validar_formato_saida_rejeita_dataframe_em_vez_de_series():
 
     with pytest.raises(ValueError, match="Series"):
         contract.validar_formato_saida(resultado, panel)
+
+
+def test_normalizar_usa_regua_dos_elegiveis():
+    """Média/desvio do mês vêm só dos elegíveis (membros do índice), mas a
+    régua é aplicada a todas as linhas com dado -- o não-membro fica com
+    valor (serve de histórico pro LSTM/GRU), não NaN."""
+    indice = pd.MultiIndex.from_product([["A", "B", "C", "D"], [pd.Timestamp("2020-01-01")]], names=["ativo", "data"])
+    raw = pd.Series([1.0, 2.0, 3.0, 10.0], index=indice)
+    elegivel = pd.Series([True, True, True, False], index=indice)
+
+    normalizado = contract.normalizar_cross_sectional(raw, elegivel)
+
+    assert normalizado.tolist() == pytest.approx([-1.0, 0.0, 1.0, 8.0])
+
+
+def test_elegibilidade_e_peso_ibov_nao_nulo():
+    indice = pd.MultiIndex.from_product([["A", "B"], [pd.Timestamp("2020-01-01")]], names=["ativo", "data"])
+    panel = pd.DataFrame({"peso_ibov": [1.5, float("nan")]}, index=indice)
+    assert contract.elegibilidade(panel).tolist() == [True, False]

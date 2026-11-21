@@ -20,12 +20,18 @@ from dspy.utils import DummyLM
 from mega_brain import dspy_pipeline, runner
 
 
+def _alvo(panel: pd.DataFrame) -> pd.Series:
+    """Alvo com Ibovespa sintético zerado (todos os ativos são membros)."""
+    datas = panel.index.get_level_values("data").unique()
+    return runner.calcular_alvo(panel, pd.Series(0.0, index=datas))
+
+
 def _painel_com_n_meses(n: int) -> pd.DataFrame:
     ativos = [f"A{i}" for i in range(6)]
     datas = pd.date_range("2020-01-31", periods=n, freq="ME")
     index = pd.MultiIndex.from_product([ativos, datas], names=["ativo", "data"])
     rng = np.random.RandomState(0)
-    return pd.DataFrame({"preco": rng.uniform(10, 100, len(index))}, index=index)
+    return pd.DataFrame({"preco": rng.uniform(10, 100, len(index)), "peso_ibov": 1.0}, index=index)
 
 
 CODE_VALIDO = """
@@ -96,7 +102,7 @@ def test_montar_trainset_varia_contexto_rodada_e_marca_inputs():
 
 def test_construir_metrica_penaliza_candidata_com_lookahead():
     panel = _painel_com_n_meses(12)
-    retorno_futuro = runner.calcular_retorno_futuro(panel)
+    retorno_futuro = _alvo(panel)
     metrica = dspy_pipeline.construir_metrica(panel, retorno_futuro)
 
     pred = SimpleNamespace(code=CODE_INVALIDO_LOOKAHEAD)
@@ -105,7 +111,7 @@ def test_construir_metrica_penaliza_candidata_com_lookahead():
 
 def test_construir_metrica_pontua_candidata_valida():
     panel = _painel_com_n_meses(12)
-    retorno_futuro = runner.calcular_retorno_futuro(panel)
+    retorno_futuro = _alvo(panel)
     metrica = dspy_pipeline.construir_metrica(panel, retorno_futuro)
 
     pred = SimpleNamespace(code=CODE_VALIDO)
@@ -120,7 +126,7 @@ def test_rodar_lote_dspy_salva_candidata_valida_no_manifest(tmp_path, monkeypatc
     monkeypatch.setattr(runner, "MANIFEST", tmp_path / "manifest.jsonl")
 
     panel = _painel_com_n_meses(12)
-    retorno_futuro = runner.calcular_retorno_futuro(panel)
+    retorno_futuro = _alvo(panel)
 
     programa = MagicMock(
         return_value=SimpleNamespace(code=CODE_VALIDO, justificativa="Momentum de preço.")
@@ -153,7 +159,7 @@ def test_rodar_lote_dspy_nao_salva_candidata_que_falha_validacao(tmp_path, monke
     monkeypatch.setattr(runner, "MANIFEST", tmp_path / "manifest.jsonl")
 
     panel = _painel_com_n_meses(12)
-    retorno_futuro = runner.calcular_retorno_futuro(panel)
+    retorno_futuro = _alvo(panel)
 
     programa = MagicMock(
         return_value=SimpleNamespace(code=CODE_INVALIDO_LOOKAHEAD, justificativa="Look-ahead proposital.")
