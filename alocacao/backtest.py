@@ -11,7 +11,7 @@ from mega_brain import painel
 
 def pesos_do_mes(previsoes, panel_df, retorno_realizado,
                  ibov_futuro, data_corte, com_regime, peso_maximo,
-                 regime_resultados_dir=None):
+                 regime_resultados_dir=None, ic=None):
 
     membros = covariancia.membros_investiveis(panel_df, retorno_realizado, data_corte)
     sigma = covariancia.matriz_covariancia(retorno_realizado, panel_df, data_corte)
@@ -19,7 +19,11 @@ def pesos_do_mes(previsoes, panel_df, retorno_realizado,
     delta = covariancia.delta_mercado(ibov_futuro, panel_df, data_corte)
     pi = covariancia.prior_equilibrio(sigma, pesos_mkt, delta)
 
-    q = views.views_do_mes(previsoes, data_corte, membros)
+    # ic=None: previsão crua como view; com ic: views calibradas (Grinold & Kahn)
+    if ic is None:
+        q = views.views_do_mes(previsoes, data_corte, membros)
+    else:
+        q = views.views_calibradas(previsoes, data_corte, membros, sigma, pi, ic)
     omega = views.omega_das_views(sigma, q)
 
     if com_regime == False:
@@ -28,17 +32,18 @@ def pesos_do_mes(previsoes, panel_df, retorno_realizado,
         regime = consulta.regime_em(data_corte, resultados_dir=regime_resultados_dir)
         fator = regime_mod.fator_regime(regime)
 
-    posterior, m = black_litterman.posterior_black_litterman(sigma, pi, q, omega * fator, tau=views.TAU)
+    posterior, _ = black_litterman.posterior_black_litterman(sigma, pi, q, omega * fator, tau=views.TAU)
 
-    sigma_total = sigma + m
-
-    pesos = markowitz.otimizar_pesos(posterior, sigma_total, delta * fator, peso_maximo)
+    # otimiza com Sigma, não Sigma+M (Idzorek, 2005): sem views o ótimo é
+    # exatamente a carteira de mercado; com Sigma+M ele soma 1/(1+tau) e a
+    # restrição de 100% investido completa o resto de forma distorcida
+    pesos = markowitz.otimizar_pesos(posterior, sigma, delta * fator, peso_maximo)
 
     return pesos
 
 
-def run_backtest(previsoes, panel_df, com_regime, peso_maximo, regime_resultados_dir=None):
-    """Roda pesos_do_mes de forma iterativa, entre 2022-2024, devolvendo
+def run_backtest(previsoes, panel_df, com_regime, peso_maximo, regime_resultados_dir=None, ic=None):
+    """Roda pesos_do_mes de forma iterativa, entre 2022-mai/2026, devolvendo
     um DataFrame (data x ativo) com o peso de cada ativo do mes (0 onde nao
     tem peso). `regime_resultados_dir` permite apontar pra uma versão
     alternativa do regime (ex: regime/resultados_v2/, com IPCA defasado)."""
@@ -52,7 +57,7 @@ def run_backtest(previsoes, panel_df, com_regime, peso_maximo, regime_resultados
     for data_corte in datas:
         pesos_mensais[data_corte] = pesos_do_mes(previsoes, panel_df, retorno_realizado,
                                                  ibov_futuro, data_corte, com_regime,
-                                                 peso_maximo, regime_resultados_dir)
+                                                 peso_maximo, regime_resultados_dir, ic)
 
     return pd.DataFrame(pesos_mensais).T.fillna(0.0)
 
@@ -69,11 +74,12 @@ def retorno_carteira(pesos: pd.DataFrame, retorno_futuro: pd.Series) -> pd.Serie
 
 
 def turnover_mensal(pesos: pd.DataFrame) -> pd.Series:
-    """Turnover de cada mês: soma de |Δpeso| ativo a ativo entre um mês e o
-    anterior -- conta compra E venda (turnover "de mão dupla"). Primeiro mês
-    fica NaN (não há peso do mês anterior pra comparar)."""
+    """Turnover de cada mês em UMA perna (convenção de mercado): ½·Σ|Δpeso|
+    entre um mês e o anterior -- a fração da carteira que foi girada (vender
+    30% e comprar 30% = turnover 0,30). Primeiro mês fica NaN (não há peso do
+    mês anterior pra comparar)."""
 
-    return pesos.diff().abs().sum(axis=1, min_count=1)
+    return pesos.diff().abs().sum(axis=1, min_count=1) / 2
 
 
 def sharpe_carteira(retorno: pd.Series, cdi_mensal: pd.Series) -> float:
@@ -109,12 +115,12 @@ def retorno_liquido_de_custo(
     retorno_bruto: pd.Series, turnover: pd.Series, custo_bps: float
 ) -> pd.Series:
     """Desconta custo de transação do retorno bruto: `custo_bps` (ex: 0,0020
-    = 20 bps) é cobrado por unidade de turnover "de uma perna" só (compra OU
-    venda) -- turnover_mensal soma as duas pernas, por isso dividimos por 2.
+    = 20 bps) é cobrado em CADA perna -- o valor negociado é Σ|Δpeso| =
+    2 × turnover de uma perna (venda + compra).
     Simplificação deliberada: custo fixo por real girado, sem impacto de
     mercado nem custo diferente por ativo (não há dado de bid-ask/impacto no
     painel) -- serve como teste de sensibilidade, não modelo de custo real."""
 
-    custo = turnover.fillna(0.0) / 2 * custo_bps
+    custo = 2 * turnover.fillna(0.0) * custo_bps
 
     return retorno_bruto - custo

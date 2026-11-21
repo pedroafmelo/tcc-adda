@@ -1,5 +1,5 @@
 """Passo 8 da Etapa 5: roda as 4 configs (Baseline/Structured/DSPy/Combined)
-com e sem modulação de regime, na janela de avaliação 2022-2024, e monta a
+com e sem modulação de regime, na janela de avaliação 2022-mai/2026, e monta a
 comparação final -- retorno acumulado, vol, Sharpe, drawdown e turnover,
 brutos e líquidos de um custo de transação hipotético. Teto de concentração
 por ativo fechado em 10% (ver conversa: 20% ainda deixava 60% da carteira em
@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 from alocacao import backtest, covariancia, previsoes_finais
@@ -30,17 +31,26 @@ def _serie_por_data(serie: pd.Series) -> dict:
     return {d.strftime("%Y-%m-%d"): round(float(v), 6) for d, v in serie.items()}
 
 
-def _metricas(pesos: pd.DataFrame, retorno_futuro: pd.Series, cdi_mensal: pd.Series) -> dict:
+def _metricas(
+    pesos: pd.DataFrame, retorno_futuro: pd.Series, cdi_mensal: pd.Series, inicio: str | None = None
+) -> dict:
+    """Métricas da carteira; com `inicio`, só a partir desse mês -- o giro é
+    calculado na série inteira antes do recorte (o 1º mês do recorte paga o
+    giro vindo do mês anterior)."""
     retorno_bruto = backtest.retorno_carteira(pesos, retorno_futuro)
     turnover = backtest.turnover_mensal(pesos)
     retorno_liquido = backtest.retorno_liquido_de_custo(retorno_bruto, turnover, CUSTO_BPS)
+    if inicio is not None:
+        retorno_bruto, turnover, retorno_liquido = (
+            serie.loc[inicio:] for serie in (retorno_bruto, turnover, retorno_liquido)
+        )
 
     return {
         "acumulado_bruto": float((1 + retorno_bruto).prod() - 1),
         "acumulado_liquido": float((1 + retorno_liquido).prod() - 1),
         "retorno_bruto_medio_anualizado": float((1 + retorno_bruto.mean()) ** 12) - 1,
         "retorno_liq_medio_anualizado": float((1 + retorno_liquido.mean()) ** 12) - 1,
-        "vol_mensal_anualizada": float(retorno_bruto.std()),
+        "vol_anualizada": float(retorno_bruto.std() * np.sqrt(12)),
         "sharpe_bruto": float(backtest.sharpe_carteira(retorno_bruto, cdi_mensal)),
         "sharpe_liquido": float(backtest.sharpe_carteira(retorno_liquido, cdi_mensal)),
         "max_drawdown": float(backtest.drawdown_maximo(retorno_bruto)),
@@ -49,9 +59,9 @@ def _metricas(pesos: pd.DataFrame, retorno_futuro: pd.Series, cdi_mensal: pd.Ser
     }
 
 
-def _metricas_ibovespa(panel_df: pd.DataFrame, cdi_mensal: pd.Series) -> dict:
+def _metricas_ibovespa(panel_df: pd.DataFrame, cdi_mensal: pd.Series, inicio: str | None = None) -> dict:
     ibov_futuro = painel.carregar_ibovespa()
-    datas = pd.date_range(*painel.JANELA_AVALIACAO, freq="MS")
+    datas = pd.date_range(inicio or painel.JANELA_AVALIACAO[0], painel.JANELA_AVALIACAO[1], freq="MS")
     ret = ibov_futuro.reindex(datas)
 
     return {

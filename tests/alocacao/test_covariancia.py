@@ -235,3 +235,76 @@ def test_retorno_realizado_tem_nome_retorno_realizado():
     retorno = covariancia.retorno_realizado(panel)
 
     assert retorno.name == "retorno_realizado"
+
+
+def _cov_de(correlacao, desvios):
+    desvios = np.asarray(desvios)
+    ativos = [f"A{i}" for i in range(len(desvios))]
+    cov = np.asarray(correlacao) * np.outer(desvios, desvios)
+    return pd.DataFrame(cov, index=ativos, columns=ativos)
+
+
+def test_projetar_corrige_matriz_impossivel_e_preserva_a_variancia_de_cada_ativo():
+    """A~B e B~C muito positivos com A~C muito negativo é impossível (autovalor
+    negativo) -- é o tipo de incoerência que a covariância par a par, com
+    históricos de tamanhos diferentes, produz no painel real."""
+    impossivel = _cov_de([[1, 0.9, -0.9], [0.9, 1, 0.9], [-0.9, 0.9, 1]], [0.1, 0.2, 0.3])
+    assert np.linalg.eigvalsh(impossivel.values).min() < 0
+
+    valida = covariancia.projetar_semidefinida(impossivel)
+
+    assert np.linalg.eigvalsh(valida.values).min() >= -1e-12
+    assert np.diag(valida.values) == pytest.approx(np.diag(impossivel.values))
+    assert np.allclose(valida.values, valida.values.T)
+
+
+def test_projetar_nao_mexe_em_matriz_ja_valida():
+    valida = _cov_de([[1, 0.3, 0.1], [0.3, 1, 0.2], [0.1, 0.2, 1]], [0.1, 0.2, 0.3])
+    pd.testing.assert_frame_equal(covariancia.projetar_semidefinida(valida), valida)
+
+
+def test_black_litterman_sem_views_reproduz_a_carteira_de_mercado():
+    """Com covariância válida e nenhuma view, o posterior é o prior de
+    equilíbrio e o Markowitz devolve a própria carteira de mercado -- o teste
+    que teria pego a covariância inválida (BL sem informação apostando 10% em
+    ações pequenas)."""
+    from alocacao import black_litterman, markowitz, views
+
+    sigma = _cov_de(
+        [[1, .3, .2, .1, .2], [.3, 1, .25, .15, .1], [.2, .25, 1, .3, .2], [.1, .15, .3, 1, .25], [.2, .1, .2, .25, 1]],
+        [0.08, 0.10, 0.12, 0.09, 0.11],
+    )
+    w_mkt = pd.Series([0.30, 0.25, 0.20, 0.15, 0.10], index=sigma.index)
+    pi = covariancia.prior_equilibrio(sigma, w_mkt, 2.5)
+    sem_views = pd.Series(dtype=float)
+
+    posterior, m = black_litterman.posterior_black_litterman(sigma, pi, sem_views, views.omega_das_views(sigma, sem_views), tau=views.TAU)
+    # o otimizador usa Sigma, não Sigma+M (Idzorek, 2005): com Sigma+M o ótimo
+    # sem views é w_mkt/(1+tau) e a restrição de somar 1 "completa" os 4,8%
+    # com a carteira de mínima variância, distorcendo os pesos
+    pesos = markowitz.otimizar_pesos(posterior, sigma, 2.5, peso_maximo=1.0)
+
+    assert pesos.values == pytest.approx(w_mkt.values, abs=1e-4)
+
+
+def test_encolher_correlacoes_preserva_variancias_e_puxa_para_zero():
+    cov = _cov_de([[1, 0.8, 0.6], [0.8, 1, 0.7], [0.6, 0.7, 1]], [0.1, 0.2, 0.3])
+
+    encolhida = covariancia.encolher_correlacoes(cov, intensidade=0.25)
+
+    assert np.diag(encolhida.values) == pytest.approx(np.diag(cov.values))
+    corr = encolhida.values / np.outer([0.1, 0.2, 0.3], [0.1, 0.2, 0.3])
+    assert corr[0, 1] == pytest.approx(0.75 * 0.8)
+    assert np.linalg.eigvalsh(encolhida.values).min() > 0
+
+
+def test_intensidade_ledoit_wolf_fica_entre_zero_e_um():
+    rng = np.random.RandomState(0)
+    janela = pd.DataFrame(rng.standard_normal((60, 20)))
+    assert 0 <= covariancia.intensidade_ledoit_wolf(janela) <= 1
+
+
+def test_intensidade_sem_dados_suficientes_e_zero():
+    """Janela comum sem ativos com histórico completo: não há como estimar,
+    então não encolhe (em vez de quebrar)."""
+    assert covariancia.intensidade_ledoit_wolf(pd.DataFrame(index=range(27))) == 0.0
