@@ -13,7 +13,7 @@ BLOCO_ESTRESSE_TREINO = ("2015-06-01", "2016-03-01")
 BLOCO_ESTRESSE_AVALIACAO = ("2022-03-01", "2022-09-01")
 
 
-def _serie_sintetica(inicio="2010-01-01", n_meses=180, seed=0) -> pd.DataFrame:
+def _serie_sintetica(inicio="2010-01-01", n_meses=198, seed=0) -> pd.DataFrame:
     datas = pd.date_range(inicio, periods=n_meses, freq="MS")
     rng = np.random.RandomState(seed)
 
@@ -45,7 +45,7 @@ def test_padronizacao_do_treino_nao_muda_se_alterar_dados_futuros():
     )
 
 
-def test_decodificar_avaliacao_recorta_exatamente_2022_2024():
+def test_decodificar_avaliacao_recorta_exatamente_a_janela_de_avaliacao():
     serie = _serie_sintetica()
     treino_proc, completo_proc = sjm.preparar_dados(serie)
     retorno_treino = pd.Series(0.0, index=treino_proc.index)
@@ -102,3 +102,13 @@ def test_modelo_recupera_o_bloco_de_estresse_sintetico_na_avaliacao():
     assert dentro.nunique() == 1
     assert dentro.iloc[0] != antes.iloc[0]
     assert dentro.iloc[0] != depois.iloc[0]
+
+
+def test_janela_sjm_igual_a_do_painel():
+    """Fonte única da janela de avaliação: o SJM não pode ter cópia própria
+    que fique dessincronizada de `painel.JANELA_AVALIACAO`."""
+    from mega_brain import painel
+
+    assert sjm.INICIO_AVALIACAO == painel.JANELA_AVALIACAO[0]
+    fim_painel = pd.Timestamp(painel.JANELA_AVALIACAO[1]).to_period("M").to_timestamp()
+    assert pd.Timestamp(sjm.FIM_AVALIACAO) == fim_painel

@@ -1,7 +1,7 @@
 """Roda a Etapa 4 do início ao fim: extrai a série de mercado, ajusta o SJM
 no treino (2010-2021, hiperparâmetros escolhidos manualmente após validar
 contra crises conhecidas -- ver .claude/etapa_4_status.md), decodifica a
-avaliação (2022-2024, `.predict_online()`, sem look-ahead) e salva os
+avaliação (2022-mai/2026, `.predict_online()`, sem look-ahead) e salva os
 resultados em regime/resultados/."""
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ import numpy as np
 from mega_brain import painel as painel_mod
 from regime import dados, sjm
 
-RESULTADOS = Path(__file__).resolve().parent / "resultados"
+RESULTADOS = Path(__file__).resolve().parent / "resultados_v2"  # regime oficial (o que o backtest lê)
 
 # Hiperparâmetros escolhidos no grid search (regime/resultados/grid_search.csv)
 # validando contra episódios históricos conhecidos, não só separação/
