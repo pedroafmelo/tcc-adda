@@ -57,3 +57,19 @@ def test_previsoes_finais_pode_usar_a_melhor_arvore(tmp_path, monkeypatch):
 
     assert usados["fn"].func is arvores.prever_xgboost
     assert usados["fn"].keywords == {"max_depth": 2}
+
+
+def test_previsoes_finais_pode_gerar_so_algumas_configuracoes(tmp_path, monkeypatch):
+    caminho = tmp_path / "configuracao_final.json"
+    caminho.write_text(json.dumps({"modelos": {
+        "baseline": {"modelo": "random_forest", "params": {}},
+        "combined": {"modelo": "random_forest", "params": {}},
+    }}))
+    monkeypatch.setattr(previsoes_finais.consolidacao, "montar_configuracoes", lambda c: {"baseline": [], "combined": []})
+    monkeypatch.setattr(previsoes_finais.dados, "montar_matriz_features", lambda cfg, p: pd.DataFrame())
+    monkeypatch.setattr(previsoes_finais.runner, "calcular_alvo", lambda p: pd.Series(dtype=float))
+    monkeypatch.setattr(previsoes_finais.particao, "gerar_janelas_walk_forward", lambda *a, **k: [])
+    monkeypatch.setattr(previsoes_finais.orquestracao, "rodar_walk_forward", lambda fn, X, y, j: pd.Series(dtype=float))
+    painel = pd.DataFrame(index=pd.MultiIndex.from_tuples([("A", pd.Timestamp("2022-01-01"))], names=["ativo", "data"]))
+
+    assert list(previsoes_finais.gerar_previsoes(painel, caminho, apenas=["combined"])) == ["combined"]

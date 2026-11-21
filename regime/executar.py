@@ -24,9 +24,9 @@ JUMP_PENALTY = 5.0
 MAX_FEATS = 4.0
 
 
-def rodar_tudo(resultados_dir: Path = RESULTADOS) -> dict:
+def rodar_tudo(resultados_dir: Path = RESULTADOS, excluir: list[str] | tuple = ()) -> dict:
     panel = painel_mod.construir_painel()
-    serie = dados.extrair_serie_mercado(panel)
+    serie = dados.extrair_serie_mercado(panel, excluir)
     treino_proc, completo_proc = sjm.preparar_dados(serie)
     retorno_treino = serie.loc[: sjm.FIM_TREINO, "retorno_ibovespa"]
 
