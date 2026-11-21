@@ -14,7 +14,7 @@ def _painel_com_n_meses(n: int) -> pd.DataFrame:
     datas = pd.date_range("2020-01-31", periods=n, freq="ME")
     index = pd.MultiIndex.from_product([ativos, datas], names=["ativo", "data"])
     return pd.DataFrame(
-        {"preco": np.arange(len(index), dtype=float) + 1.0},
+        {"preco": np.arange(len(index), dtype=float) + 1.0, "peso_ibov": 1.0},
         index=index,
     )
 

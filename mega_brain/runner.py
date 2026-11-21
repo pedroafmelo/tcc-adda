@@ -15,7 +15,7 @@ import dspy
 import pandas as pd
 
 from mega_brain import baseline, contract, dspy_pipeline, scoring, structured_prompting, validation
-from mega_brain.painel import JANELA_DESCOBERTA, filtrar_janela
+from mega_brain.painel import JANELA_DESCOBERTA, carregar_ibovespa, filtrar_janela
 
 CANDIDATES_DIR = Path(__file__).resolve().parent / "candidates"
 MANIFEST = CANDIDATES_DIR / "manifest.jsonl"
@@ -51,32 +51,9 @@ BASELINE_FEATURES: list[tuple[Callable[[pd.DataFrame], pd.Series], str]] = [
 ]
 
 
-def calcular_retorno_futuro(panel: pd.DataFrame) -> pd.Series:
-    """Retorno excedente: retorno do ativo no mês seguinte menos a média
-    cross-sectional simples do universo naquele mês.
-
-    Simplificação conhecida: usamos a média do próprio universo como proxy
-    do Ibovespa, já que não extraímos o índice separadamente (ver
-    knowledge_base/schema.md). Trocar por um benchmark real é só substituir
-    esta função depois -- o resto do runner não muda.
-    """
-    preco = panel["preco"]
-    retorno = preco.groupby(level="ativo").transform(lambda s: s.shift(-1) / s - 1)
-    benchmark = retorno.groupby(level="data").transform("mean")
-    return retorno - benchmark
-
-
 def calcular_retorno_futuro_real(panel: pd.DataFrame, retorno_ibov_futuro: pd.Series) -> pd.Series:
-    """Mesma definição de calcular_retorno_futuro, mas com o benchmark real
-    do Ibovespa (painel.carregar_ibovespa) em vez da média do universo.
-
-    Matematicamente equivalente à proxy pra IC de Spearman e Sharpe
-    dólar-neutro (a constante subtraída por mês cancela em rank-corr e numa
-    carteira cujos pesos somam zero) -- ver .claude/etapa_3_status.md. Serve
-    só como alvo de AVALIAÇÃO (não precisa re-treinar nenhum modelo pra
-    usar esta função: os modelos continuam treinados com
-    calcular_retorno_futuro; troca-se só o que se compara na hora de
-    pontuar)."""
+    """Retorno do ativo no mês seguinte menos o retorno do Ibovespa real no
+    mesmo período (sem máscara de elegibilidade -- ver calcular_alvo)."""
     preco = panel["preco"]
     retorno = preco.groupby(level="ativo").transform(lambda s: s.shift(-1) / s - 1)
     datas = retorno.index.get_level_values("data")
@@ -84,72 +61,101 @@ def calcular_retorno_futuro_real(panel: pd.DataFrame, retorno_ibov_futuro: pd.Se
     return retorno - benchmark
 
 
-def _proximo_id() -> int:
-    """Conta quantas linhas já existem no manifesto, pra continuar a
-    numeração em vez de reiniciar do zero a cada chamada de rodar_lote
-    (senão duas rodadas geram `id` duplicado)."""
-    if not MANIFEST.exists():
-        return 0
-    with MANIFEST.open(encoding="utf-8") as arquivo:
-        return sum(1 for _ in arquivo)
+def calcular_alvo(panel: pd.DataFrame, retorno_ibov_futuro: pd.Series | None = None) -> pd.Series:
+    """Alvo único da esteira (descoberta, MIPRO, tuning, treino, avaliação):
+    excesso sobre o Ibovespa real, NaN onde o ativo não era membro do índice
+    no mês -- assim nenhuma etapa treina ou pontua em quem só entraria (ou já
+    saiu) do índice. `retorno_ibov_futuro` só é passado em teste."""
+    if retorno_ibov_futuro is None:
+        retorno_ibov_futuro = carregar_ibovespa()
+    alvo = calcular_retorno_futuro_real(panel, retorno_ibov_futuro)
+    return alvo.where(contract.elegibilidade(panel))
+
+
+def _ler_manifest(manifest: Path) -> list[dict]:
+    if not manifest.exists():
+        return []
+    with manifest.open(encoding="utf-8") as arquivo:
+        return [json.loads(linha) for linha in arquivo if linha.strip()]
+
+
+def _proximo_id(manifest: Path | None = None) -> int:
+    """Continua a numeração do manifesto em vez de reiniciar do zero a cada
+    lote (senão duas rodadas geram `id` duplicado)."""
+    return len(_ler_manifest(manifest or MANIFEST))
 
 
 def _rodar_lote_generico(
-    n_candidatas: int,
+    n_aceitas: int,
     gerar_fn: Callable[[list[str]], tuple[str, str]],
     rota: str,
     panel: pd.DataFrame,
     retorno_futuro: pd.Series,
+    rodada: int | None = None,
+    manifest: Path | None = None,
+    max_tentativas: int | None = None,
 ) -> list[dict]:
-    """Laço comum às duas rotas: gera, valida, pontua só na janela de
-    descoberta, salva em `candidates/manifest.jsonl`. `gerar_fn` isola a
-    única diferença real entre Structured Prompting e DSPy -- como uma
-    candidata é gerada. Candidatas que falham na validação são só logadas
-    (não salvas); as que passam são pontuadas e gravadas, uma linha por
-    candidata."""
-    CANDIDATES_DIR.mkdir(parents=True, exist_ok=True)
+    """Laço comum às rotas: gera, valida, pontua só na janela de descoberta
+    e grava no manifesto até ter `n_aceitas` aceitas ou esgotar
+    `max_tentativas` gerações (padrão = `n_aceitas`, uma tentativa por vaga).
+    `gerar_fn` isola a única diferença real entre as rotas -- como uma
+    candidata é gerada. Rejeitadas só são logadas.
 
-    proximo_id = _proximo_id()
-    aceitas_normalizadas: list[pd.Series] = []
-    justificativas_aceitas: list[str] = []
+    Com `rodada`, cada linha ganha esse campo e o lote RETOMA: as aceitas que
+    já estão no manifesto para (rota, rodada) contam na meta e entram no
+    contexto (justificativas e filtro de redundância) -- uma rodada
+    interrompida (erro de API, quota) continua de onde parou."""
+    manifest = manifest or MANIFEST
+    manifest.parent.mkdir(parents=True, exist_ok=True)
+    max_tentativas = max_tentativas or n_aceitas
+    elegivel = contract.elegibilidade(panel)
+
+    existentes = [
+        r for r in _ler_manifest(manifest) if rodada is not None and r["rota"] == rota and r.get("rodada") == rodada
+    ]
+    aceitas_normalizadas = [
+        contract.normalizar_cross_sectional(validation.executar_candidata(r["code"], panel), elegivel)
+        for r in existentes
+    ]
+    justificativas_aceitas = [r["justificativa"] for r in existentes]
     salvas: list[dict] = []
+    tentativas = 0
 
-    for i in range(n_candidatas):
+    while len(existentes) + len(salvas) < n_aceitas and tentativas < max_tentativas:
+        tentativas += 1
         code, justificativa = gerar_fn(justificativas_aceitas)
 
         try:
             normalizado = validation.validar_candidata(code, panel, aceitas_normalizadas)
         except ValueError as erro:
-            print(f"[{i + 1}/{n_candidatas}] rejeitada na validação: {erro}")
+            print(f"[{rota} r{rodada} tentativa {tentativas}] rejeitada na validação: {erro}")
             continue
 
         # Pontuar só com a janela de descoberta (jan/2019-dez/2021) -- é a
-        # única onde a decisão de aceitar/rejeitar pode se basear, senão
-        # "vaza" informação da janela de avaliação pra decisão de design.
-        # O painel usado pra CALCULAR a feature (validar_candidata acima)
-        # continua completo -- só o score é recortado.
+        # única onde a decisão de aceitar/rejeitar pode se basear. O painel
+        # usado pra CALCULAR a feature continua completo -- só o score é recortado.
         normalizado_descoberta = filtrar_janela(normalizado, *JANELA_DESCOBERTA)
         retorno_descoberta = filtrar_janela(retorno_futuro, *JANELA_DESCOBERTA)
         score = scoring.pontuar_candidata(normalizado_descoberta, retorno_descoberta)
         metadata = contract.CandidateMetadata(code=code, justificativa=justificativa, rota=rota)
 
         registro = {
-            "id": proximo_id + len(salvas),
+            "id": _proximo_id(manifest),
             "rota": metadata.rota,
             "code": metadata.code,
             "justificativa": metadata.justificativa,
             "ic_medio": float(score.ic_medio) if pd.notna(score.ic_medio) else None,
             "sharpe": float(score.sharpe) if pd.notna(score.sharpe) else None,
         }
-        with MANIFEST.open("a", encoding="utf-8") as arquivo:
+        if rodada is not None:
+            registro["rodada"] = rodada
+        with manifest.open("a", encoding="utf-8") as arquivo:
             arquivo.write(json.dumps(registro, ensure_ascii=False) + "\n")
 
         aceitas_normalizadas.append(normalizado)
         justificativas_aceitas.append(justificativa)
         salvas.append(registro)
-        print(
-            f"[{i + 1}/{n_candidatas}] aceita: IC={registro['ic_medio']} Sharpe={registro['sharpe']}"
-        )
+        print(f"[{rota} r{rodada} tentativa {tentativas}] aceita: IC={registro['ic_medio']} Sharpe={registro['sharpe']}")
 
     return salvas
 

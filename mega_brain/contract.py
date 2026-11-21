@@ -22,25 +22,24 @@ class CandidateMetadata:
     rota: Literal["structured", "dspy", "baseline"]
 
 
-def normalizar_cross_sectional(raw: pd.Series) -> pd.Series:
-    """ 
-    Normaliza a série da feature construída (sempre harness)
+def elegibilidade(panel: pd.DataFrame) -> pd.Series:
+    """Linha (ativo, mês) elegível = o ativo era membro do Ibovespa naquele
+    mês (peso não nulo na composição ponto-no-tempo)."""
+    return panel["peso_ibov"].notna()
 
-    Args: 
-        raw[pd.Series]: A série criada pelo modelo a ser normalizada
 
-    Returns:
-        [pd.Series]: A série normalizada
-    
-    """
+def normalizar_cross_sectional(raw: pd.Series, elegivel: pd.Series | None = None) -> pd.Series:
+    """Z-score cross-sectional mês a mês (sempre harness).
 
-    def _z_score(grupo: pd.Series) -> pd.Series:
-        desvio = grupo.std()
-        if desvio == 0 or pd.isna(desvio):
-            return pd.Series(float("nan"), index=grupo.index)
-        return (grupo - grupo.mean()) / desvio
-    
-    return raw.groupby(level="data").transform(_z_score)
+    Média e desvio de cada mês vêm só das linhas `elegivel` (membros do
+    índice naquele mês; None = todas), e a régua é aplicada a TODAS as linhas
+    com dado: o não-membro fica com valor (histórico das sequências do
+    LSTM/GRU) mas nunca influencia a régua. Mês com desvio 0 ou indefinido
+    vira NaN inteiro."""
+    base = raw if elegivel is None else raw.where(elegivel.reindex(raw.index, fill_value=False))
+    media = base.groupby(level="data").transform("mean")
+    desvio = base.groupby(level="data").transform("std")
+    return (raw - media) / desvio.where(desvio != 0)
 
 
 def validar_formato_saida(resultado: pd.Series, panel: pd.DataFrame) -> bool:

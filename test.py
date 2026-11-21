@@ -5,7 +5,7 @@ from modelagem import dados, orquestracao, particao, recorrentes
 from alocacao import covariancia, views, black_litterman, backtest
 
 panel_df = painel.construir_painel()
-retorno_futuro = runner.calcular_retorno_futuro(panel_df)
+retorno_futuro = runner.calcular_alvo(panel_df)
 configs = consolidacao.montar_configuracoes()
 X = dados.montar_matriz_features(configs["dspy"], panel_df)
 

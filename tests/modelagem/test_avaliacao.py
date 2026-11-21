@@ -55,3 +55,22 @@ def test_avaliar_previsoes_so_usa_datas_das_previsoes():
     resultado = avaliacao.avaliar_previsoes(previsoes, retorno)
 
     assert len(resultado.ic_mensal) == 2
+
+
+def test_avaliar_previsoes_ignora_linha_sem_alvo():
+    """5 membros com alvo (mínimo do IC) + 1 não-membro X com previsão
+    extrema e alvo NaN, diferente a cada mês."""
+    datas = pd.date_range("2020-01-01", periods=3, freq="MS")
+    indice = pd.MultiIndex.from_product([["A", "B", "C", "D", "E", "X"], datas], names=["ativo", "data"])
+    rng = np.random.RandomState(0)
+    previsoes = pd.Series(rng.normal(size=18), index=indice)
+    alvo = pd.Series(rng.normal(scale=0.02, size=18), index=indice)
+    previsoes.loc["X"] = [50.0, 1.0, 10.0]
+    alvo.loc["X"] = np.nan
+
+    com_intruso = avaliacao.avaliar_previsoes(previsoes, alvo)
+    sem_intruso = avaliacao.avaliar_previsoes(previsoes.drop("X", level="ativo"), alvo)
+
+    assert not np.isnan(sem_intruso.ic_medio)
+    assert com_intruso.ic_medio == pytest.approx(sem_intruso.ic_medio)
+    assert com_intruso.sharpe == pytest.approx(sem_intruso.sharpe)
