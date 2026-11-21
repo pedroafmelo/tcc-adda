@@ -76,7 +76,7 @@ def calcular_volatilidade_movel(serie: pd.Series, janela: int = 6) -> pd.Series:
     return resultado
 
 
-def extrair_serie_mercado(panel: pd.DataFrame) -> pd.DataFrame:
+def extrair_serie_mercado(panel: pd.DataFrame, excluir: list[str] | tuple = ()) -> pd.DataFrame:
     """Colapsa o painel (ativo, data) pra 1 linha por data (broadcast) +
     fatores próprios. `retorno_ibovespa` é o retorno REALIZADO terminado em
     `data` (ver comentário do shift -- não confundir com
@@ -109,4 +109,5 @@ def extrair_serie_mercado(panel: pd.DataFrame) -> pd.DataFrame:
     )
     # diff/pct_change geram 1 NaN na primeira linha (2010-01); ipca tem 1 na
     # ponta mais recente (ainda não divulgado) -- ambos de borda, sem custo.
-    return serie_mercado.sort_index().dropna()
+    # `excluir`: variáveis tiradas da série (ablação, ex. ["delta_trends_crise"])
+    return serie_mercado.drop(columns=list(excluir)).sort_index().dropna()
