@@ -1,0 +1,4 @@
+[baseline] vencedor: random_forest (nota -0.092); notas: {'random_forest': np.float64(-0.09249837027901438), 'xgboost': np.float64(-0.2223450630775158), 'lstm': np.float64(-0.2020090466214472), 'gru': np.float64(-0.18135323021241181)}
+[structured] vencedor: gru (nota -0.239); notas: {'random_forest': np.float64(-0.7567723260715007), 'xgboost': np.float64(-0.6909585419364763), 'lstm': np.float64(-0.7145343043929239), 'gru': np.float64(-0.23937547006456955)}
+[dspy] vencedor: gru (nota +0.055); notas: {'random_forest': np.float64(-0.5720166204275483), 'xgboost': np.float64(-0.3443129455471207), 'lstm': np.float64(-0.48888044395064245), 'gru': np.float64(0.05496800781294995)}
+[combined] vencedor: xgboost (nota -0.196); notas: {'random_forest': np.float64(-0.6956873586461403), 'xgboost': np.float64(-0.1964326178590873), 'lstm': np.float64(-0.4547618207051242), 'gru': np.float64(-0.3738159459657466)}
