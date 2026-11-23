@@ -116,6 +116,15 @@ uv run python -m adda allocate --config meu.yaml --mes 2026-12
 ```
 
 O `update-data` grava arquivos novos e datados; nada do que o YAML oficial usa é sobrescrito.
+
+O export da Economatica é **conferido** antes de entrar, contra o snapshot do YAML usado
+(`--config`, padrão v6), no período em comum: mesmas colunas na mesma ordem, cobertura de ativos
+e meses, retorno mensal de cada ativo (até 0,1 p.p.), volume (até 1%), Ibovespa (até 0,01 p.p.),
+pesos no índice (até 0,01 p.p.) e fundamentos (até 1%); o último mês do snapshot antigo fica de
+fora, porque pode ter sido exportado incompleto. Se não bater, a importação é recusada e nada fica
+gravado; a mensagem diz o que divergiu, com exemplos. Se a diferença for legítima (dado revisado
+pela Economatica), `--aceitar-divergencias` importa mesmo assim. O relatório fica em
+`conferencia.md`, dentro da pasta do snapshot novo.
 Depois da janela de avaliação a previsão de um mês só exige as features do mês; o modelo usado é
 o do bloco anual (treinado com todos os meses até dezembro do ano anterior).
 
@@ -135,7 +144,7 @@ uv run python -m adda ablate trends_macro --sementes 100       # ablações (só
 
 | Fonte | Incluído no repositório | Para atualizar |
 |---|---|---|
-| Economatica (preço, volume, composição do Ibovespa, fundamentos) | sim, `data/raw/economatica/` | export manual (`--economatica-csv`) ou Datafeed com credencial própria (ainda não integrado) |
+| Economatica (preço, volume, composição do Ibovespa, fundamentos) | sim, `data/raw/economatica/` | export manual (`--economatica-csv`, conferido antes de entrar); Datafeed ainda não integrado |
 | Google Trends | sim, snapshot congelado `trends_2026-11-21` | `SERPAPI_KEY` |
 | BCB / IBGE (CDI, Selic, IPCA, IGP-M, PTAX, PIB) | sim | automático |
 | VIX (yfinance) | sim | automático |

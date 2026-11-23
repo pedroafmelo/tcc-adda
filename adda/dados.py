@@ -11,12 +11,14 @@ Fontes:
 - fatores: fatores próprios, endpoint público do Fatores Brasil (sem chave);
 - economatica: preço, volume, composição do Ibovespa e fundamentos -- sem fonte
   gratuita equivalente. Exporte os CSVs (mesmo layout dos usados no TCC) e passe a
-  pasta em --economatica-csv; o universo de ativos é regerado a partir deles.
-  O Datafeed (URLs com token próprio) ainda não está integrado."""
+  pasta em --economatica-csv; o export é conferido contra o snapshot em uso
+  (adda/conferencia.py) e recusado se não bater; o universo de ativos é regerado a
+  partir dele. O Datafeed (URLs com token próprio) ainda não está integrado."""
 
 from __future__ import annotations
 
 import importlib
+import shutil
 from datetime import date
 from pathlib import Path
 
@@ -48,8 +50,13 @@ def _trends(hoje: date) -> Path:
     return trends.extrair(hoje)
 
 
-def _economatica(pasta_csv: str | None, hoje: date) -> dict[str, str]:
+def _economatica(pasta_csv: str | None, hoje: date, base: Path, universo_base: Path,
+                 aceitar_divergencias: bool = False) -> dict[str, str]:
+    """Converte o export e confere contra o snapshot em uso (`base`, com o universo dele);
+    se não bater, recusa e apaga o que criou, a menos de `aceitar_divergencias`."""
+    from adda import conferencia
     from data_extraction import build_universo, economatica
+    from data_extraction import config as data_config
 
     if not pasta_csv:
         raise ErroConfiguracao("--fontes economatica exige --economatica-csv <pasta com os CSVs exportados>")
@@ -61,14 +68,36 @@ def _economatica(pasta_csv: str | None, hoje: date) -> dict[str, str]:
     if destino.exists():
         raise ErroConfiguracao(f"{_relativo(destino)} já existe (já atualizado hoje?)")
     economatica.converter_snapshots(origem, destino)
+
+    try:
+        testes = conferencia.conferir(base, destino, data_config.carregar_universo(universo_base))
+    except Exception:
+        shutil.rmtree(destino)  # sem conferência, o snapshot novo não fica
+        raise
+    titulo = f"Conferência do export da Economatica ({destino.name} contra {base.name})"
+    (destino / "conferencia.md").write_text(conferencia.relatorio(testes, titulo), encoding="utf-8")
+    if not all(t.aprovado for t in testes):
+        if not aceitar_divergencias:
+            shutil.rmtree(destino)  # recusado: não deixa snapshot pela metade
+            raise ErroConfiguracao(
+                f"export da Economatica recusado: não bate com o snapshot em uso ({base.name}) no período em comum.\n"
+                f"{conferencia.resumo(testes)}\n"
+                "Confira o layout do export (mesmas colunas, na mesma ordem, preço ajustado por proventos). Se a "
+                "diferença for legítima (dado revisado pela Economatica), rode de novo com --aceitar-divergencias.")
+        print(f"aviso: export importado com divergências (--aceitar-divergencias); detalhes em "
+              f"{_relativo(destino / 'conferencia.md')}\n{conferencia.resumo(testes)}")
+    else:
+        print(f"conferência do export: {len(testes)} testes aprovados ({_relativo(destino / 'conferencia.md')})")
     universo = DATA_RAW / "universo" / f"universo_{hoje:%Y-%m-%d}.csv"
     universo.parent.mkdir(parents=True, exist_ok=True)
     build_universo.gerar_universo(destino / "composicao_ibov.parquet", destino / "acoes_completo.parquet", universo)
     return {"economatica": destino.name, "universo": _relativo(universo)}
 
 
-def atualizar(fontes: list[str], economatica_csv: str | None = None, hoje: date | None = None) -> dict[str, str]:
-    """Roda as fontes pedidas e devolve {campo do bloco `dados`: snapshot novo}."""
+def atualizar(fontes: list[str], economatica_csv: str | None = None, hoje: date | None = None, cfg=None,
+              aceitar_divergencias: bool = False) -> dict[str, str]:
+    """Roda as fontes pedidas e devolve {campo do bloco `dados`: snapshot novo}. O export da
+    Economatica é conferido contra o snapshot do `cfg` (padrão: o oficial)."""
     from data_extraction import fatores, macro, vix
 
     load_dotenv()
@@ -88,9 +117,12 @@ def atualizar(fontes: list[str], economatica_csv: str | None = None, hoje: date 
             elif fonte == "fatores":
                 novos["fatores"] = Path(fatores.extrair(hoje)).name
             elif fonte == "economatica":
+                from adda import configuracao
                 from data_extraction import config as data_config
 
-                novos |= _economatica(economatica_csv, hoje)
+                caminhos = configuracao.caminhos_dados((cfg or configuracao.carregar()).dados)
+                novos |= _economatica(economatica_csv, hoje, caminhos["economatica"], caminhos["universo"],
+                                      aceitar_divergencias)
                 data_config.UNIVERSO_CSV = RAIZ / novos["universo"]
         except ErroConfiguracao:
             raise
