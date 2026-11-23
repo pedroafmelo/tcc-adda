@@ -15,8 +15,9 @@ PISO_AUTOVALOR = 1e-4
 JANELA_LEDOIT_WOLF = 60
 
 
-def retorno_realizado(panel: pd.DataFrame) -> pd.Series:
-    """Retorno mensal realizado por ativo (t-1 -> t, sem look ahead)."""
+def retorno_realizado(panel: pd.DataFrame, volume_minimo: float = VOLUME_MINIMO) -> pd.Series:
+    """Retorno mensal realizado por ativo (t-1 -> t, sem look ahead); NaN quando o
+    volume financeiro do mês anterior ficou abaixo de `volume_minimo` (liquidez)."""
 
     ret_real = (
         panel["preco"].groupby(level="ativo").pct_change()
@@ -26,7 +27,7 @@ def retorno_realizado(panel: pd.DataFrame) -> pd.Series:
 
     volume_anterior = panel["volume_financeiro"].groupby(level="ativo").shift(1)
 
-    ret_real[volume_anterior < VOLUME_MINIMO] = float("nan")
+    ret_real[volume_anterior < volume_minimo] = float("nan")
 
     return ret_real
 
@@ -55,12 +56,12 @@ def membros_investiveis(panel: pd.DataFrame, retorno: pd.Series, data_corte: pd.
     return membros.intersection(membros_com_historico)
 
 
-def matriz_covariancia(retorno: pd.Series, panel: pd.DataFrame, data_corte: pd.Timestamp) -> pd.DataFrame:
+def matriz_covariancia(retorno: pd.Series, panel: pd.DataFrame, data_corte: pd.Timestamp, minimo_meses: int = 24) -> pd.DataFrame:
     """Sigma (ativo x ativo), estimada com retorno_realizado de todos os 
     meses < data_corte, restrita aos ativos que sao membros reais do IBOV
     em data_corte (peso_ibov nao-nulo nesse mes)."""
 
-    membros_ibov = membros_investiveis(panel, retorno, data_corte)
+    membros_ibov = membros_investiveis(panel, retorno, data_corte, minimo_meses)
 
     retorno_historico = (
         retorno[
@@ -120,12 +121,12 @@ def projetar_semidefinida(cov: pd.DataFrame, piso: float = PISO_AUTOVALOR) -> pd
     return pd.DataFrame(correlacao * np.outer(desvio, desvio), index=cov.index, columns=cov.columns)
 
 
-def pesos_mercado(panel: pd.DataFrame, data_corte: pd.Timestamp, retorno: pd.Series) -> pd.Series:
+def pesos_mercado(panel: pd.DataFrame, data_corte: pd.Timestamp, retorno: pd.Series, minimo_meses: int = 24) -> pd.Series:
     """w_mkt: peso normalizado do ibov (soma 1) entre os membros reais
     do indice na data de corte"""
 
     fatia = panel.xs(data_corte, level="data")
-    membros = membros_investiveis(panel, retorno, data_corte)
+    membros = membros_investiveis(panel, retorno, data_corte, minimo_meses)
     peso_membros = fatia.loc[membros, "peso_ibov"]
 
     pesos_normalizados = (
@@ -149,18 +150,21 @@ def delta_mercado(retorno_ibov_futuro: pd.Series, panel: pd.DataFrame, data_cort
     da literatura, que é de 2,5
 
     """
+    return delta_mercado_detalhado(retorno_ibov_futuro, panel, data_corte)[0]
 
+
+def delta_mercado_detalhado(retorno_ibov_futuro: pd.Series, panel: pd.DataFrame, data_corte: pd.Timestamp,
+                            contingencia: float = 2.5) -> tuple[float, float, bool]:
+    """(δ usado, δ implícito, usou a contingência?) -- mesmo cálculo de
+    `delta_mercado`, com o δ de contingência parametrizável."""
     retorno_ibov_realizado = retorno_ibov_futuro.shift(1)
-    retorno_hist = retorno_ibov_realizado[
-        retorno_ibov_realizado.index < data_corte
-    ]
-
+    retorno_hist = retorno_ibov_realizado[retorno_ibov_realizado.index < data_corte]
     cdi_mensal = panel["cdi"].groupby(level="data").first()
     cdi_hist = cdi_mensal[cdi_mensal.index < data_corte] / 100
 
     delta = (retorno_hist - cdi_hist).mean() / retorno_hist.var()
 
-    return delta if delta > 0 else 2.5
+    return (delta, delta, False) if delta > 0 else (contingencia, delta, True)
 
 
 def prior_equilibrio(sigma: pd.DataFrame, pesos_mkt: pd.Series, delta: float) -> pd.Series:

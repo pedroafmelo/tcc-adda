@@ -1,0 +1,77 @@
+{
+  "nome": "v6",
+  "modelos": {
+    "criado_em": "2026-11-22T23:50:32",
+    "hash_treino_dados": "9f4103722908343b3625745be431cc7fce003b7a6d963eca84bfb29ebff7269a",
+    "blocos": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "origem_configuracao": "modelagem/resultados/configuracao_final.json",
+    "por_configuracao": {
+      "baseline": "random_forest",
+      "structured": "gru",
+      "dspy": "gru",
+      "combined": "xgboost"
+    }
+  },
+  "treino": {
+    "janela_descoberta": [
+      "2019-01-01",
+      "2021-12-31"
+    ],
+    "janela_selecao": [
+      "2016-01-01",
+      "2021-12-31"
+    ],
+    "janela_avaliacao": [
+      "2022-01-01",
+      "2026-05-31"
+    ],
+    "inicio_holdout": "2025-01-01",
+    "fim_treino_sjm": "2021-12-01"
+  },
+  "dados": {
+    "economatica": "economatica",
+    "trends": "trends_2026-11-21.parquet",
+    "macro": "2026-07-07",
+    "vix": "vix_2026-07-07.parquet",
+    "fatores": "fatores_2026-11-21.parquet",
+    "universo": "data_extraction/universo_ibovespa.csv"
+  },
+  "versoes": {
+    "python": "3.13.16",
+    "plataforma": "macOS-26.3.1-arm64-arm-64bit-Mach-O",
+    "numpy": "2.5.1",
+    "pandas": "3.0.3",
+    "scikit-learn": "1.9.0",
+    "xgboost": "3.3.0",
+    "torch": "2.13.0",
+    "jumpmodels": "0.1.1",
+    "cvxpy": "1.9.2",
+    "riskfolio-lib": "7.3.0"
+  },
+  "regime": {
+    "criado_em": "2026-11-22T23:50:42",
+    "hash_treino_dados": "9f4103722908343b3625745be431cc7fce003b7a6d963eca84bfb29ebff7269a",
+    "hiperparametros": {
+      "n_components": 2,
+      "jump_penalty": 5.0,
+      "max_feats": 4.0
+    },
+    "colunas": [
+      "vix",
+      "ipca",
+      "delta_cdi",
+      "retorno_usd_brl",
+      "delta_trends_crise",
+      "retorno_ibovespa",
+      "vol_mercado",
+      "wml"
+    ],
+    "fim_treino": "2021-12-01"
+  }
+}

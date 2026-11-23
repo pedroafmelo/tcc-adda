@@ -74,3 +74,19 @@ def test_avaliar_previsoes_ignora_linha_sem_alvo():
     assert not np.isnan(sem_intruso.ic_medio)
     assert com_intruso.ic_medio == pytest.approx(sem_intruso.ic_medio)
     assert com_intruso.sharpe == pytest.approx(sem_intruso.sharpe)
+
+
+def test_estatistica_t_do_ic_com_erro_robusto():
+    """Sem autocorrelação, o t robusto (Newey-West) fica perto do t clássico
+    média/(desvio/raiz(n)); com IC persistente ele fica menor (mais honesto)."""
+    rng = np.random.RandomState(0)
+    ic = pd.Series(0.03 + 0.1 * rng.standard_normal(400))
+    t, p, n = avaliacao.estatistica_t_ic(ic)
+    t_classico = ic.mean() / (ic.std() / np.sqrt(len(ic)))
+    assert n == 400
+    assert t == pytest.approx(t_classico, rel=0.15)
+    assert 0 <= p <= 1
+
+    persistente = pd.Series(np.repeat(0.03 + 0.1 * rng.standard_normal(100), 4))  # blocos de 4 meses iguais
+    t_p, _, _ = avaliacao.estatistica_t_ic(persistente)
+    assert t_p < persistente.mean() / (persistente.std() / np.sqrt(len(persistente)))

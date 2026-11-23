@@ -1,11 +1,10 @@
-"""Testes de data_extraction/fatores.py. O banco real (Postgres) é trocado por
-um sqlite em arquivo temporário com o mesmo schema mínimo (`fatores` +
-`series_fatores`) -- o SQL do extrator é ANSI, roda igual nos dois."""
+"""Testes de data_extraction/fatores.py. O endpoint real é trocado por uma resposta
+falsa do `requests.get` com o mesmo layout (data + uma coluna por fator)."""
 
 from __future__ import annotations
 
-import sqlite3
 from datetime import date
+from types import SimpleNamespace
 
 import pandas as pd
 import pytest
@@ -13,30 +12,43 @@ import pytest
 from data_extraction import config, fatores
 
 
-@pytest.fixture
-def url_sqlite(tmp_path):
-    caminho = tmp_path / "fatores.db"
-    con = sqlite3.connect(caminho)
-    con.executescript(
-        """
-        CREATE TABLE fatores (id INTEGER PRIMARY KEY, abreviacao TEXT, source TEXT);
-        CREATE TABLE series_fatores (fator_id INTEGER, data DATE, retorno REAL);
-        INSERT INTO fatores VALUES (1, 'WML', 'propria'), (2, 'WML_NEFIN', 'nefin');
-        INSERT INTO series_fatores VALUES (1, '2020-01-02', 0.01), (2, '2020-01-02', 0.99);
-        """
-    )
-    con.commit()
-    con.close()
-    return f"sqlite:///{caminho}"
+def _servir(monkeypatch, colunas=fatores.FATORES) -> list[dict]:
+    """Faz o `requests.get` devolver um CSV pequeno; devolve os kwargs de cada chamada."""
+    linhas = {"data": ["2020-01-03", "2020-01-02"]} | {f: [0.02, 0.01] for f in colunas}
+    texto = pd.DataFrame(linhas).to_csv(index=False)
+    chamadas = []
+
+    def get(url, **kwargs):
+        chamadas.append(kwargs)
+        return SimpleNamespace(text=texto, raise_for_status=lambda: None)
+
+    monkeypatch.setattr(fatores.requests, "get", get)
+    return chamadas
 
 
-def test_coletar_fatores_so_traz_propria(url_sqlite):
-    df = fatores.coletar_fatores(url_sqlite)
+def test_coletar_fatores_vira_formato_longo_ordenado(monkeypatch):
+    _servir(monkeypatch)
+    df = fatores.coletar_fatores("https://exemplo/fatores")
 
     assert list(df.columns) == ["data", "fator", "retorno"]
-    assert df["fator"].tolist() == ["WML"]
-    assert df["retorno"].tolist() == [0.01]
+    assert len(df) == 2 * len(fatores.FATORES)
+    assert df["data"].is_monotonic_increasing
+    assert df["fator"].head(6).tolist() == sorted(fatores.FATORES)
+    assert df["retorno"].head(6).tolist() == [0.01] * 6  # 2020-01-02 vem primeiro
     assert pd.api.types.is_datetime64_any_dtype(df["data"])
+
+
+def test_download_tem_tempo_limite(monkeypatch):
+    """Sem timeout, um servidor que aceita a conexão e trava deixa o update-data pendurado."""
+    chamadas = _servir(monkeypatch)
+    fatores.coletar_fatores("https://exemplo/fatores")
+    assert chamadas[0].get("timeout")
+
+
+def test_coletar_fatores_recusa_csv_sem_algum_fator(monkeypatch):
+    _servir(monkeypatch, colunas=("BAB", "HML", "IML", "Mkt-Rf", "SMB"))
+    with pytest.raises(RuntimeError, match="WML"):
+        fatores.coletar_fatores("https://exemplo/fatores")
 
 
 def test_extrair_pula_se_ja_existe(tmp_path, monkeypatch):
@@ -44,27 +56,17 @@ def test_extrair_pula_se_ja_existe(tmp_path, monkeypatch):
     destino.parent.mkdir(parents=True)
     pd.DataFrame({"data": [], "fator": [], "retorno": []}).to_parquet(destino)
     monkeypatch.setattr(config, "DATA_RAW", tmp_path)
-    monkeypatch.setattr(config, "DATABASE_URL", "qualquer")
 
     def nao_pode_chamar(url):
-        raise AssertionError("não deveria consultar o banco de novo")
+        raise AssertionError("não deveria baixar de novo")
 
     monkeypatch.setattr(fatores, "coletar_fatores", nao_pode_chamar)
 
     assert fatores.extrair(date(2026, 11, 21)) == destino
 
 
-def test_extrair_sem_database_url_erra(tmp_path, monkeypatch):
+def test_extrair_com_resposta_vazia_erra_e_nao_salva(tmp_path, monkeypatch):
     monkeypatch.setattr(config, "DATA_RAW", tmp_path)
-    monkeypatch.setattr(config, "DATABASE_URL", None)
-
-    with pytest.raises(RuntimeError, match="DATABASE_URL"):
-        fatores.extrair(date(2026, 11, 21))
-
-
-def test_extrair_com_banco_vazio_erra_e_nao_salva(tmp_path, monkeypatch):
-    monkeypatch.setattr(config, "DATA_RAW", tmp_path)
-    monkeypatch.setattr(config, "DATABASE_URL", "qualquer")
     monkeypatch.setattr(
         fatores, "coletar_fatores", lambda url: pd.DataFrame({"data": [], "fator": [], "retorno": []})
     )

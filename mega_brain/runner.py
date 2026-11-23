@@ -43,8 +43,8 @@ BASELINE_FEATURES: list[tuple[Callable[[pd.DataFrame], pd.Series], str]] = [
         "tendem a superar empresas menos rentáveis.",
     ),
     (
-        baseline.atencao_bruta_trends,
-        "Atenção bruta do Google Trends (busca pelo ticker), sem nenhum "
+        baseline.variacao_atencao_ticker,
+        "Variação mensal da atenção do Google Trends pelo ticker, sem mais "
         "processamento -- referência pra medir se a atenção crua já tem poder "
         "preditivo por si só, sem o que Structured/DSPy fazem em cima dela.",
     ),

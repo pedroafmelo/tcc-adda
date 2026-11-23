@@ -30,6 +30,30 @@ Toda feature em `(ativo, t)` só pode usar dado disponível até `t`. Na prátic
 - `groupby('ativo')` antes de qualquer operação de série temporal (rolling,
   ewm, shift) — sem isso, a janela mistura datas de ativos diferentes.
 
+## Invariância à escala do Google Trends
+
+O Google Trends divide cada termo pelo pico de buscas da janela da coleta (por
+isso o valor vai de 0 a 100). Esse pico depende de dados futuros e muda a cada
+coleta: o **nível** do Trends não tem significado próprio, só a variação no tempo
+dentro do mesmo termo. Toda feature que usa colunas `trends_*` precisa dar o mesmo
+resultado se o Trends de cada termo for multiplicado por uma constante positiva.
+
+- Use transformações relativas da série do próprio termo: variação percentual
+  (`pct_change`), log-diferença, razão contra a própria média móvel, z-score
+  temporal do próprio ativo.
+- Não use o nível cru, diferenças absolutas, nem somas, médias, razões ou
+  produtos de níveis de termos diferentes (ticker, empresa, setor, macro): cada
+  termo tem a sua própria constante desconhecida.
+- Zeros: o Trends vale 0 quando o volume de busca é baixo — cerca de metade das
+  linhas de `trends_ticker`, 17% de `trends_empresa` e 26% de `trends_setor`.
+  Transformações relativas sobre zero dão NaN (0/0) ou infinito, e a candidata
+  precisa de pelo menos 50% de valores válidos (ver "Cobertura cross-sectional
+  mínima"). Trate os zeros de forma explícita: 0 → 0 é variação nula (preencha
+  com 0), e "teve busca no mês" (Trends > 0) também é invariante à escala.
+- Checado por `mega_brain.validation.checar_invariancia_escala`: a candidata é
+  recalculada com cada termo multiplicado por constantes aleatórias em [0,5; 2] e
+  rejeitada se a ordem entre ativos mudar (Spearman < 0,9999).
+
 ## Normalização cross-sectional
 
 **Não é responsabilidade da candidata.** `compute_feature` devolve o sinal bruto;

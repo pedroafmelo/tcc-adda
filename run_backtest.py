@@ -9,6 +9,7 @@ from pathlib import Path
 from alocacao import backtest, backtest_alternativos, covariancia, executar_comparacao, previsoes_finais
 from mega_brain import painel, runner
 from modelagem import avaliacao
+from relatorio.tempos import cronometro
 
 ROOT = Path(__file__).resolve().parent
 REGIME_V2 = ROOT / "regime" / "resultados_v2"
@@ -27,15 +28,23 @@ def rodar(views: str = "calibradas", modelos: str = "vencedor", saida: Path = RE
     "nenhuma" (Black-Litterman sem views = referência sem informação do modelo).
     `modelos`: "vencedor" (regra de seleção) ou "arvore" (melhor árvore -- robustez)."""
     panel_df = painel.construir_painel()
-    escolha = json.loads(previsoes_finais.CONFIGURACAO_FINAL.read_text(encoding="utf-8"))["modelos"]
+    configuracao = json.loads(previsoes_finais.CONFIGURACAO_FINAL.read_text(encoding="utf-8"))
+    if views == "cruas" and configuracao.get("protocolo"):
+        raise ValueError("views cruas exigem previsão em unidade de retorno; com o protocolo v6 ela está em z")
+    escolha = configuracao["modelos"]
     if modelos == "arvore":
         escolha = {nome: m["melhor_arvore"] for nome, m in escolha.items()}
     # "nenhuma": IC 0 -> views_calibradas não gera view (BL = prior de equilíbrio)
     ics = {nome: {"calibradas": m["ic_validacao"], "cruas": None, "nenhuma": 0.0}[views] for nome, m in escolha.items()}
-    previsoes = previsoes_finais.gerar_previsoes(panel_df, usar_arvore=(modelos == "arvore"))
+    if views == "nenhuma":  # IC 0 -> nenhuma view: as previsões nem são lidas, não treina os modelos à toa
+        previsoes = {config: None for config in escolha}
+    else:
+        previsoes = previsoes_finais.gerar_previsoes(panel_df, usar_arvore=(modelos == "arvore"))
     alvo = runner.calcular_alvo(panel_df)
     qualidade_previsoes = {}
     for config, prev in previsoes.items():
+        if prev is None:
+            continue
         datas_prev = prev.index.get_level_values("data")
         qualidade_previsoes[config] = {}
         for janela, recorte in (("janela_toda", prev), ("holdout_2025_2026", prev[datas_prev >= INICIO_HOLDOUT])):
@@ -49,10 +58,11 @@ def rodar(views: str = "calibradas", modelos: str = "vencedor", saida: Path = RE
     results_strategy, holdout_strategy = {}, {}
     for config in CONFIGS:
         for com_regime in (True, False):
-            pesos = backtest.run_backtest(
-                previsoes[config], panel_df, com_regime=com_regime, peso_maximo=0.10,
-                regime_resultados_dir=REGIME_V2 if com_regime else None, ic=ics[config],
-            )
+            with cronometro("backtest_bl", config=config, com_regime=com_regime, views=views):
+                pesos = backtest.run_backtest(
+                    previsoes[config], panel_df, com_regime=com_regime, peso_maximo=0.10,
+                    regime_resultados_dir=REGIME_V2 if com_regime else None, ic=ics[config],
+                )
             chave = f"{config}_{'com_regime' if com_regime else 'sem_regime'}"
             results_strategy[chave] = executar_comparacao._metricas(pesos, retorno_futuro, cdi_mensal)
             holdout_strategy[chave] = executar_comparacao._metricas(pesos, retorno_futuro, cdi_mensal, INICIO_HOLDOUT)

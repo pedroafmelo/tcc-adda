@@ -89,3 +89,13 @@ def test_quadro_variacao_mostra_origem_e_top_n_de_cada_rodada():
     assert quadro["rodadas"][2]["ids"] == [1, 2]
     assert quadro["rodadas"][2]["ic_medio"] == 0.25
     assert 0 <= quadro["similaridade_media"] <= 1
+
+
+def test_top_n_descarta_feature_que_depende_do_nivel_do_svi():
+    painel = _painel()
+    painel["trends_ticker"] = np.random.RandomState(1).uniform(5, 100, len(painel))
+    nivel = "def compute_feature(panel):\n    return panel['trends_ticker']\n"
+    relativa = "def compute_feature(panel):\n    return panel['trends_ticker'].groupby(level='ativo').pct_change()\n"
+    registros = [_registro(0, "structured", nivel, 0.9), _registro(1, "structured", relativa, 0.1)]
+
+    assert [r["id"] for r in consolidacao.selecionar_top_n(registros, "structured", painel, n=1)] == [1]

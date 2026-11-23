@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 
 from data_extraction import config as data_config
+from relatorio.tempos import cronometro
 
 RAIZ = Path(__file__).resolve().parent.parent
 DATA_RAW = RAIZ / "data" / "raw"
@@ -69,7 +70,33 @@ def _mes_inicio(datas) -> np.ndarray:
     return pd.DatetimeIndex(datas).values.astype("datetime64[M]")
 
 
+# Snapshots fixados pelo YAML (adda.configuracao): pasta em data/raw/ -> nome do
+# arquivo (ou sufixo de data, para as séries macro). Vazio = comportamento antigo
+# (o arquivo mais recente da pasta), usado por testes e scripts de pesquisa.
+_SNAPSHOTS: dict[str, str] = {}
+UNIVERSO_PADRAO = data_config.UNIVERSO_CSV
+
+
+def fixar_snapshots(dados: dict[str, str] | None = None) -> None:
+    """Fixa os snapshots de dados (bloco `dados` do YAML): um `update-data` grava
+    arquivos novos, mas o painel só os usa quando o YAML apontar para eles.
+    `None` desfaz a fixação."""
+    global PASTA_ECONOMATICA
+    dados = dict(dados or {})
+    PASTA_ECONOMATICA = DATA_RAW / dados.pop("economatica", "economatica")
+    # o universo é lido em data_extraction.config na hora da chamada (todos os callers enxergam)
+    data_config.UNIVERSO_CSV = RAIZ / dados.pop("universo", UNIVERSO_PADRAO.relative_to(RAIZ))
+    _SNAPSHOTS.clear()
+    _SNAPSHOTS.update(dados)
+
+
 def _ultimo_arquivo(pasta: Path, padrao: str) -> Path:
+    fixo = _SNAPSHOTS.get(pasta.name)
+    if fixo is not None:
+        caminho = pasta / (fixo if fixo.endswith(".parquet") else padrao.replace("*", fixo))
+        if not caminho.exists():
+            raise FileNotFoundError(f"snapshot fixado no YAML não existe: {caminho}")
+        return caminho
     arquivos = sorted(pasta.glob(padrao))
     if not arquivos:
         raise FileNotFoundError(f"nenhum arquivo '{padrao}' em {pasta}")
@@ -371,6 +398,7 @@ def filtrar_janela(serie: pd.Series, inicio: str, fim: str) -> pd.Series:
 # --------------------------------------------------------------------------
 
 
+@cronometro("painel")
 def construir_painel() -> pd.DataFrame:
     """Junta tudo no DataFrame único (MultiIndex ativo/data) que
     mega_brain/contract.py espera."""

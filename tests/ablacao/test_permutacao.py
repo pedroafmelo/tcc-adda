@@ -1,11 +1,11 @@
-"""Testes das permutações de atenção usadas nas ablações (ablacao/permutacao.py)."""
+"""Testes das permutações de atenção usadas nas ablações (analises/ablacao/permutacao.py)."""
 
 from __future__ import annotations
 
 import numpy as np
 import pandas as pd
 
-from ablacao import permutacao
+from analises.ablacao import permutacao
 
 POR_ATIVO = ["trends_empresa", "trends_ticker", "trends_setor"]
 MACRO = ["trends_macro_crise", "trends_macro_dolar"]

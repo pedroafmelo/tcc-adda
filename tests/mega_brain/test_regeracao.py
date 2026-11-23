@@ -77,3 +77,31 @@ def test_gerar_candidata_repassa_uso_de_tokens():
     structured_prompting.gerar_candidata(client, [], ao_usar=recebido.append)
 
     assert recebido == [uso]
+
+
+def test_custo_do_mipro_e_registrado_mesmo_se_a_compilacao_cair(tmp_path, monkeypatch):
+    """Regressão: a compilação MIPRO da rodada 2 caiu por falta de crédito e as
+    chamadas já feitas (e cobradas) não foram para o log de custo."""
+    import pytest
+
+    manifest = tmp_path / "m.jsonl"
+    monkeypatch.setattr(regeracao, "CUSTOS_V3", tmp_path / "custos.jsonl")
+    monkeypatch.setattr(regeracao, "_pasta_programa", lambda rodada: tmp_path / f"prog_r{rodada}")
+    fila = iter([(FEATURES[0], "S1")])
+    monkeypatch.setattr(structured_prompting, "gerar_candidata", lambda client, j, ao_usar=None: next(fila))
+    lm = SimpleNamespace(history=[], model="falso")
+    monkeypatch.setattr(dspy_pipeline, "configurar_lm", lambda: lm)
+
+    def otimizar_que_cai(panel, alvo, justificativas, auto="light"):
+        lm.history.append({"usage": {"prompt_tokens": 100, "completion_tokens": 10}, "cost": 0.5})
+        raise RuntimeError("credit balance is too low")
+
+    monkeypatch.setattr(dspy_pipeline, "otimizar_programa", otimizar_que_cai)
+    panel = _painel()
+    alvo = runner.calcular_alvo(panel, pd.Series(0.0, index=panel.index.get_level_values("data").unique()))
+
+    with pytest.raises(RuntimeError, match="credit"):
+        regeracao.rodar_rodada(1, panel, alvo, n_aceitas=1, manifest=manifest, client=object())
+
+    linhas = [json.loads(l) for l in (tmp_path / "custos.jsonl").read_text().splitlines()]
+    assert [l["fase"] for l in linhas if l["rota"] == "dspy"] == ["mipro"]

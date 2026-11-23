@@ -19,7 +19,7 @@ def otimizar_pesos(mu: pd.Series, sigma: pd.DataFrame, delta: float,
     w = cp.Variable(n)
     utilidade = mu.values @ w - (delta / 2) * cp.quad_form(w, cp.psd_wrap(matriz))
     problema = cp.Problem(cp.Maximize(utilidade), [cp.sum(w) == 1, w >= 0, w <= peso_maximo])
-    problema.solve()
+    problema.solve(solver="OSQP")  # explícito: é o que o cvxpy escolhia por padrão na v6
     if problema.status not in ("optimal", "optimal_inaccurate"):
         raise RuntimeError(f"Otimização de Markowitz falhou: status {problema.status}")
     return pd.Series(np.clip(w.value, 0, None), index=mu.index)

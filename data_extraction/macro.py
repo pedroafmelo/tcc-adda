@@ -10,6 +10,7 @@ import pandas as pd
 from bcb import currency, sgs
 
 from data_extraction import config, utils
+from relatorio.tempos import cronometro
 
 logger = utils.setup_logging(__name__)
 
@@ -94,6 +95,7 @@ def coletar_sidra() -> dict[str, pd.DataFrame]:
     return resultados
 
 
+@cronometro("extracao_macro")
 def extrair(data_exec: date | None = None) -> list[Path]:
     """Extrai todas as séries macro; salva um arquivo por série. Idempotente."""
     data_exec = data_exec or date.today()

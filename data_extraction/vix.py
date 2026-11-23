@@ -13,6 +13,7 @@ import pandas as pd
 import yfinance as yf
 
 from data_extraction import config, utils
+from relatorio.tempos import cronometro
 
 logger = utils.setup_logging(__name__)
 
@@ -31,6 +32,7 @@ def coletar_vix(ticker: str = config.VIX_TICKER) -> pd.DataFrame:
     return df
 
 
+@cronometro("extracao_vix")
 def extrair(data_exec: date | None = None) -> Path:
     """Extrai o histórico do VIX e salva em data/raw/vix/. Idempotente."""
     data_exec = data_exec or date.today()
