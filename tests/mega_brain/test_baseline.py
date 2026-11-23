@@ -78,10 +78,22 @@ def test_qualidade_roe_corta_outlier_para_nan():
     assert resultado.iloc[2] == pytest.approx(15.0)
 
 
-def test_atencao_bruta_trends_e_passthrough_sem_transformacao():
-    panel = _painel({"trends_ticker": [10.0, 20.0]}, n_meses=1)
-    resultado = baseline.atencao_bruta_trends(panel)
+def test_variacao_atencao_ticker_e_relativa_e_imune_a_escala():
+    """Substitui a "atenção bruta" (nível do SVI, que depende da normalização do
+    Google pelo pico da janela): variação percentual mensal do Trends do ticker,
+    por ativo. Partir de zero vira NaN, não infinito."""
+    datas = pd.date_range("2020-01-01", periods=3, freq="MS")
+    indice = pd.MultiIndex.from_product([["A", "B"], datas], names=["ativo", "data"])
+    panel = pd.DataFrame({"trends_ticker": [10.0, 20.0, 40.0, 0.0, 5.0, 10.0]}, index=indice)
+    sem_busca = pd.DataFrame({"trends_ticker": [0.0, 0.0, 4.0, 1.0, 1.0, 1.0]}, index=indice)
 
-    assert isinstance(resultado, pd.Series)
+    resultado = baseline.variacao_atencao_ticker(panel)
+    reescalado = baseline.variacao_atencao_ticker(panel.assign(trends_ticker=panel["trends_ticker"] * 3))
+
     assert resultado.index.equals(panel.index)
-    assert list(resultado) == [10.0, 20.0]
+    assert resultado.loc["A"].tolist()[1:] == pytest.approx([1.0, 1.0])
+    assert np.isnan(resultado.loc[("B", datas[1])])  # de 0 para 5: indefinido
+    assert resultado.loc[("B", datas[2])] == pytest.approx(1.0)
+    pd.testing.assert_series_equal(resultado, reescalado)
+    # 0 -> 0 (sem busca medida nos dois meses) é variação nula, não NaN
+    assert baseline.variacao_atencao_ticker(sem_busca).loc[("A", datas[1])] == 0.0

@@ -60,16 +60,18 @@ def qualidade_roe(panel: pd.DataFrame) -> pd.Series:
     return roe.where(roe.abs() <= 100)
 
 
-def atencao_bruta_trends(panel: pd.DataFrame) -> pd.Series:
-    """Atenção bruta do Google Trends, sem nenhuma transformação -- serve de
-    referência pra medir se a atenção crua já tem poder preditivo por si só,
-    sem o processamento que Structured/DSPy fazem.
+def variacao_atencao_ticker(panel: pd.DataFrame) -> pd.Series:
+    """Variação percentual mensal do Google Trends do ticker -- a atenção "sem
+    processamento", como referência para medir se a atenção crua já tem poder
+    preditivo por si só, sem o que Structured/DSPy fazem em cima dela.
 
-    Usa `trends_ticker` (busca pelo código de negociação, ex. "PETR4"), não
-    `trends_empresa` (busca pelo nome, ex. "Petrobras"): segundo o glossário
-    econômico, quem busca o ticker literal já sabe que é uma ação e está
-    checando cotação/home broker -- é o sinal mais próximo de intenção de
-    negociação de varejo, o candidato mais direto pra hipótese central do
-    projeto. `trends_empresa` é mais ruidoso (captura gente só lendo notícia,
-    não necessariamente negociando)."""
-    return panel["trends_ticker"]
+    Substitui (2026-11-21) o nível bruto do Trends, que dependia da normalização
+    do Google pelo pico da janela da coleta (look-ahead): a variação relativa é
+    imune a essa escala. Usa `trends_ticker` (busca pelo código, ex. "PETR4"): o
+    sinal mais próximo de intenção de negociação de varejo. Metade das linhas
+    tem Trends 0 (volume baixo demais): 0 -> 0 é variação nula; 0 -> positivo
+    fica NaN (indefinido)."""
+    atencao = panel["trends_ticker"]
+    anterior = atencao.groupby(level="ativo").shift(1)
+    variacao = atencao.groupby(level="ativo").pct_change(fill_method=None)
+    return variacao.mask((atencao == 0) & (anterior == 0), 0.0).replace([np.inf, -np.inf], np.nan)

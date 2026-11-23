@@ -9,7 +9,9 @@ import numpy as np
 import math
 import statsmodels as sm
 import scipy as sp
+from data_extraction import config as data_config
 from mega_brain import contract
+from mega_brain.painel import JANELA_DESCOBERTA
 
 
 BUILTINS_SEGUROS = {
@@ -103,6 +105,58 @@ def checar_cobertura_minima(resultado: pd.Series, limiar: float = 0.5) -> None:
         )
 
 
+def recorte_redundancia(serie: pd.Series, panel: pd.DataFrame) -> pd.Series:
+    """Recorte usado para medir redundância entre features: só a janela de
+    descoberta (até 2021-12) e só os membros do índice no mês -- a decisão de
+    aceitar/descartar uma feature não pode olhar valores de 2022 em diante."""
+    datas = serie.index.get_level_values("data")
+    elegivel = contract.elegibilidade(panel).reindex(serie.index, fill_value=False)
+    return serie[(datas <= pd.Timestamp(JANELA_DESCOBERTA[1])) & elegivel]
+
+
+LIMIAR_INVARIANCIA = 0.9999
+
+
+def reescalar_trends(panel: pd.DataFrame, semente: int) -> pd.DataFrame:
+    """Multiplica cada termo do Google Trends por uma constante em [0,5; 2]
+    (empresa/ticker por ativo, setor por termo setorial, macro por coluna) --
+    simula outra normalização do Google pelo pico da janela da coleta."""
+    rng = np.random.default_rng(semente)
+    novo = panel.copy()
+    ativos = panel.index.get_level_values("ativo")
+    for coluna in ("trends_empresa", "trends_ticker"):
+        if coluna in panel:
+            fator = pd.Series(rng.uniform(0.5, 2, ativos.nunique()), index=ativos.unique())
+            novo[coluna] = panel[coluna] * ativos.map(fator).to_numpy()
+    if "trends_setor" in panel:
+        setor = {a.ticker: a.termo_setorial for a in data_config.carregar_universo()}
+        termos = sorted({t for t in setor.values() if t})
+        fator_setor = dict(zip(termos, rng.uniform(0.5, 2, len(termos))))
+        novo["trends_setor"] = panel["trends_setor"] * np.array([fator_setor.get(setor.get(a), 1.0) for a in ativos])
+    for coluna in [c for c in panel.columns if c.startswith("trends_macro_")]:
+        novo[coluna] = panel[coluna] * rng.uniform(0.5, 2)
+    return novo
+
+
+def checar_invariancia_escala(code: str, panel: pd.DataFrame, n_reescalas: int = 3) -> None:
+    """A feature não pode depender do NÍVEL do SVI: o Google divide cada termo
+    pelo pico da janela da coleta (constante que depende do futuro). Exige que o
+    valor normalizado não mude quando o Trends de cada termo é multiplicado por
+    uma constante arbitrária (Spearman >= LIMIAR_INVARIANCIA nos membros)."""
+    if "trends_" not in code:
+        return
+    elegivel = contract.elegibilidade(panel)
+    original = contract.normalizar_cross_sectional(executar_candidata(code, panel), elegivel)
+    for semente in range(n_reescalas):
+        novo = contract.normalizar_cross_sectional(executar_candidata(code, reescalar_trends(panel, semente)), elegivel)
+        par = pd.concat([original, novo], axis=1)[elegivel.reindex(original.index, fill_value=False)].dropna()
+        correlacao = par.iloc[:, 0].corr(par.iloc[:, 1], method="spearman") if len(par) > 2 else float("nan")
+        if not correlacao >= LIMIAR_INVARIANCIA:
+            raise ValueError(
+                f"A feature depende da escala (nível) do Google Trends (Spearman {correlacao:.4f} após reescala)."
+            )
+
+
 def checar_redundancia(
     resultado_normalizado: pd.Series, aceitas_normalizadas: list[pd.Series], limiar_corr: float = 0.95
 ) -> None:
@@ -124,6 +178,9 @@ def validar_candidata(
     contract.validar_formato_saida(raw, panel)
     checar_sem_lookahead_empirico(code, panel, raw)
     checar_cobertura_minima(raw)
+    checar_invariancia_escala(code, panel)
     normalizado = contract.normalizar_cross_sectional(raw, contract.elegibilidade(panel))
-    checar_redundancia(normalizado, aceitas_normalizadas)
+    checar_redundancia(
+        recorte_redundancia(normalizado, panel), [recorte_redundancia(a, panel) for a in aceitas_normalizadas]
+    )
     return normalizado
