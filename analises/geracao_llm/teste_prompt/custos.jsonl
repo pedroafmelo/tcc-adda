@@ -1,0 +1,10 @@
+{"rota": "structured", "rodada": 98, "fase": "geracao", "modelo": "claude-sonnet-5", "input_tokens": 16, "output_tokens": 1308, "custo_usd": null}
+{"rota": "structured", "rodada": 98, "fase": "geracao", "modelo": "claude-sonnet-5", "input_tokens": 201, "output_tokens": 1748, "custo_usd": null}
+{"rota": "structured", "rodada": 98, "fase": "geracao", "modelo": "claude-sonnet-5", "input_tokens": 368, "output_tokens": 3125, "custo_usd": null}
+{"rota": "structured", "rodada": 98, "fase": "geracao", "modelo": "claude-sonnet-5", "input_tokens": 368, "output_tokens": 1687, "custo_usd": null}
+{"rota": "structured", "rodada": 98, "fase": "geracao", "modelo": "claude-sonnet-5", "input_tokens": 558, "output_tokens": 1765, "custo_usd": null}
+{"rota": "structured", "rodada": 98, "fase": "geracao", "modelo": "claude-sonnet-5", "input_tokens": 741, "output_tokens": 2652, "custo_usd": null}
+{"rota": "structured", "rodada": 98, "fase": "geracao", "modelo": "claude-sonnet-5", "input_tokens": 930, "output_tokens": 2035, "custo_usd": null}
+{"rota": "structured", "rodada": 98, "fase": "geracao", "modelo": "claude-sonnet-5", "input_tokens": 1143, "output_tokens": 1763, "custo_usd": null}
+{"rota": "structured", "rodada": 98, "fase": "geracao", "modelo": "claude-sonnet-5", "input_tokens": 1310, "output_tokens": 2431, "custo_usd": null}
+{"rota": "structured", "rodada": 98, "fase": "geracao", "modelo": "claude-sonnet-5", "input_tokens": 1490, "output_tokens": 1766, "custo_usd": null}
