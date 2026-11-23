@@ -1,5 +1,5 @@
 """Resumo das ablações para a seção de avaliação: tabela (markdown + JSON) e
-figura da distribuição das métricas nas sementes, com a linha do original (v4).
+figura da distribuição das métricas nas sementes, com a linha do original (versão final).
 
 p-valor empírico = (k + 1) / (n + 1), k = sementes com métrica >= original:
 a chance de uma versão com a atenção embaralhada ir tão bem quanto a original."""
@@ -44,7 +44,7 @@ def _ler(variante: str) -> list[dict]:
 def rodar() -> dict:
     regime = json.loads((trends.RESULTADOS / "regime_sem_crise.json").read_text(encoding="utf-8"))
     original = regime["carteira"]["regime_original"]
-    referencia = json.loads((VERSOES / "v4_sem_views_referencia" / "comparacao_run_backtest.json").read_text())
+    referencia = json.loads((VERSOES / f"{trends.VERSAO}_sem_views_referencia" / "comparacao_run_backtest.json").read_text())
     ref = referencia["estrategias"]["combined_com_regime"]
 
     resumo = {"original": original, "variantes": {}, "regime": regime["carteira"], "meses_que_mudaram": regime["meses_que_mudaram"]}
@@ -75,11 +75,11 @@ def _tabela(resumo: dict, ref: dict) -> None:
     o = resumo["original"]
     cab = "| Versão | " + " | ".join(METRICAS.values()) + " |"
     linhas = [
-        "# Ablações da configuração final (v4, Combined, com regime)", "",
+        f"# Ablações da configuração final ({trends.VERSAO}, Combined, com regime)", "",
         "Janela jan/2022–mai/2026. Permutações: média ± desvio nas sementes e p-valor empírico",
         "((k + 1)/(n + 1), k = sementes com métrica ≥ original). Custo: 20 bps por perna.", "",
         cab, "|" + "---|" * (len(METRICAS) + 1),
-        "| **Original (v4)** | " + " | ".join(
+        f"| **Original ({trends.VERSAO})** | " + " | ".join(
             estilo_tcc.numero(o[m], 4) if m.startswith("ic") else (estilo_tcc.numero(o[m], 2) if m.startswith("sharpe") else _pct(o[m]))
             for m in METRICAS) + " |",
     ]
@@ -111,7 +111,7 @@ def _figura() -> None:
         for cor, (variante, nome) in zip(estilo_tcc.SERIES, VARIANTES.items()):
             valores = [l[m] for l in _ler(variante)]
             eixo.hist(valores, bins=20, color=cor, alpha=0.55, label=nome)
-        eixo.axvline(original[m], color=estilo_tcc.TEXTO, lw=1.4, ls="--", label="Original (v4)")
+        eixo.axvline(original[m], color=estilo_tcc.TEXTO, lw=1.4, ls="--", label=f"Original ({trends.VERSAO})")
         eixo.set_title(METRICAS[m], loc="left")
         eixo.set_ylabel("Sementes")
         eixo.yaxis.set_major_locator(MaxNLocator(integer=True))  # contagem de sementes

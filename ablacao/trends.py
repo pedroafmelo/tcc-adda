@@ -1,8 +1,8 @@
-"""Ablação por permutação do Trends sobre a configuração final (v4), Combined.
+"""Ablação por permutação do Trends sobre a configuração final (ver VERSAO), Combined.
 
 Por semente: permuta a atenção no painel inteiro (variante "por_ativo" ou
 "macro"), recalcula as features congeladas, retreina o modelo congelado em
-walk-forward e avalia exatamente como a v4 -- IC das previsões e carteira
+walk-forward e avalia exatamente como a versão final -- IC das previsões e carteira
 Black-Litterman com regime, com o IC de calibração das views CONGELADO no valor
 original (mede a perda de informação com a mesma régua de confiança).
 Resultados por semente em .jsonl (retomável)."""
@@ -19,8 +19,10 @@ from ablacao import permutacao
 from alocacao import backtest, covariancia, executar_comparacao, previsoes_finais
 from mega_brain import painel, runner
 from modelagem import avaliacao
+from relatorio.tempos import cronometro
 
-RESULTADOS = Path(__file__).resolve().parent / "resultados"
+RESULTADOS = Path(__file__).resolve().parent / "resultados"  # v4 guardada em resultados_v4/
+VERSAO = "v6"  # configuração avaliada (pasta em alocacao/resultados/versoes)
 REGIME_V2 = Path(__file__).resolve().parent.parent / "regime" / "resultados_v2"
 INICIO_HOLDOUT = "2025-01-01"
 CONFIG = "combined"
@@ -36,7 +38,7 @@ def avaliar(
     previsoes: pd.Series, panel_base: pd.DataFrame, alvo: pd.Series,
     regime_dir: Path = REGIME_V2, com_regime: bool = True,
 ) -> dict:
-    """Mesmas métricas da v4 para uma série de previsões da Combined."""
+    """Mesmas métricas da versão final para uma série de previsões da Combined."""
     datas = previsoes.index.get_level_values("data")
     toda = avaliacao.avaliar_previsoes(previsoes, alvo)
     holdout = avaliacao.avaliar_previsoes(previsoes[datas >= INICIO_HOLDOUT], alvo)
@@ -63,9 +65,10 @@ def avaliar(
 
 
 def rodar_semente(panel_base: pd.DataFrame, alvo: pd.Series, variante: str, semente: int) -> dict:
-    permutado = PERMUTAR[variante](panel_base, semente)
-    previsoes = previsoes_finais.gerar_previsoes(permutado, apenas=[CONFIG])[CONFIG]
-    return {"semente": semente, "variante": variante, **avaliar(previsoes, panel_base, alvo)}
+    with cronometro("ablacao_semente", variante=variante):
+        permutado = PERMUTAR[variante](panel_base, semente)
+        previsoes = previsoes_finais.gerar_previsoes(permutado, apenas=[CONFIG])[CONFIG]
+        return {"semente": semente, "variante": variante, **avaliar(previsoes, panel_base, alvo)}
 
 
 def rodar_variante(
@@ -97,7 +100,7 @@ def rodar_variante(
 if __name__ == "__main__":
     import argparse
 
-    parser = argparse.ArgumentParser(description="Ablação por permutação do Trends (v4, Combined).")
+    parser = argparse.ArgumentParser(description=f"Ablação por permutação do Trends ({VERSAO}, Combined).")
     parser.add_argument("variante", choices=sorted(PERMUTAR))
     parser.add_argument("--sementes", type=int, default=50)
     args = parser.parse_args()

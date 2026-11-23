@@ -1,37 +1,37 @@
 {
   "carteira": {
     "regime_original": {
-      "ic_medio": 0.023782846764982463,
-      "ic_holdout": 0.010417229725247142,
-      "sharpe_ls": 0.5741796011938557,
-      "acumulado_bruto": 0.623459904665481,
-      "acumulado_liquido": 0.5012945424633595,
-      "sharpe_liquido": -0.09337088480253176,
-      "max_drawdown": -0.12864787811097,
-      "turnover_medio": 0.37795016461732706,
-      "holdout_bruto": 0.3263982782701873
+      "ic_medio": -0.005417355809445497,
+      "ic_holdout": 0.04239314101467945,
+      "sharpe_ls": -0.2968766655248365,
+      "acumulado_bruto": 0.46515177624273796,
+      "acumulado_liquido": 0.35144532551281626,
+      "sharpe_liquido": -0.19698234098179349,
+      "max_drawdown": -0.18059678045630423,
+      "turnover_medio": 0.3903865485828508,
+      "holdout_bruto": 0.36340444203665556
     },
     "regime_sem_crise": {
-      "ic_medio": 0.023782846764982463,
-      "ic_holdout": 0.010417229725247142,
-      "sharpe_ls": 0.5741796011938557,
-      "acumulado_bruto": 0.623459904665481,
-      "acumulado_liquido": 0.5012945424633595,
-      "sharpe_liquido": -0.09337088480253176,
-      "max_drawdown": -0.12864787811097,
-      "turnover_medio": 0.37795016461732706,
-      "holdout_bruto": 0.3263982782701873
+      "ic_medio": -0.005417355809445497,
+      "ic_holdout": 0.04239314101467945,
+      "sharpe_ls": -0.2968766655248365,
+      "acumulado_bruto": 0.46515177624273796,
+      "acumulado_liquido": 0.35144532551281626,
+      "sharpe_liquido": -0.19698234098179349,
+      "max_drawdown": -0.18059678045630423,
+      "turnover_medio": 0.3903865485828508,
+      "holdout_bruto": 0.36340444203665556
     },
     "sem_regime": {
-      "ic_medio": 0.023782846764982463,
-      "ic_holdout": 0.010417229725247142,
-      "sharpe_ls": 0.5741796011938557,
-      "acumulado_bruto": 0.60449310531226,
-      "acumulado_liquido": 0.4782021694859857,
-      "sharpe_liquido": -0.09777793516065755,
-      "max_drawdown": -0.1479986676273911,
-      "turnover_medio": 0.3959705577082957,
-      "holdout_bruto": 0.3263982782701873
+      "ic_medio": -0.005417355809445497,
+      "ic_holdout": 0.04239314101467945,
+      "sharpe_ls": -0.2968766655248365,
+      "acumulado_bruto": 0.34804740079578766,
+      "acumulado_liquido": 0.23444359393369796,
+      "sharpe_liquido": -0.2905956101264335,
+      "max_drawdown": -0.2435037319992357,
+      "turnover_medio": 0.4245718260101056,
+      "holdout_bruto": 0.36340444203665556
     }
   },
   "meses_em_estresse": {

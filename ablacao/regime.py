@@ -1,6 +1,6 @@
 """Ablação do regime: o SJM reajustado SEM a variação da busca por "crise"
 (delta_trends_crise), com os mesmos hiperparâmetros (2 estados, lambda = 5,
-max_feats = 4). A carteira da Combined (v4) é avaliada com o regime original,
+max_feats = 4). A carteira da Combined (versão final) é avaliada com o regime original,
 com o regime sem atenção e sem regime."""
 
 from __future__ import annotations
