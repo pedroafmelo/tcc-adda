@@ -13,6 +13,7 @@ import pandas as pd
 import sqlalchemy as sa
 
 from data_extraction import config, utils
+from relatorio.tempos import cronometro
 
 logger = utils.setup_logging(__name__)
 
@@ -36,6 +37,7 @@ def coletar_fatores(url: str) -> pd.DataFrame:
     return df
 
 
+@cronometro("extracao_fatores")
 def extrair(data_exec: date | None = None) -> Path:
     """Extrai os fatores e salva em data/raw/fatores/. Idempotente."""
     data_exec = data_exec or date.today()

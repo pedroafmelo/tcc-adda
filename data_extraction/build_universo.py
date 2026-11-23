@@ -19,6 +19,7 @@ from pathlib import Path
 import pandas as pd
 
 from data_extraction import config, utils
+from relatorio.tempos import cronometro
 
 logger = utils.setup_logging(__name__)
 
@@ -112,6 +113,7 @@ _MESES = {"Jan": 1, "Fev": 2, "Mar": 3, "Abr": 4, "Mai": 5, "Jun": 6,
 COLUNA_PESO = "Comp carteira|em %|Ibovespa"
 
 
+@cronometro("universo")
 def gerar_universo(composicao: Path, acoes: Path, destino: Path, inicio: str = "2010-01-01") -> pd.DataFrame:
     """Universo = todo ativo com peso no Ibovespa em algum mês >= ``inicio``
     (composição ponto-no-tempo da Economática), com nome e setor do cadastro
