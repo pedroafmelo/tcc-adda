@@ -13,6 +13,7 @@ import numpy as np
 
 from mega_brain import painel as painel_mod
 from regime import dados, sjm
+from relatorio.tempos import cronometro
 
 RESULTADOS = Path(__file__).resolve().parent / "resultados_v2"  # regime oficial (o que o backtest lê)
 
@@ -24,6 +25,7 @@ JUMP_PENALTY = 5.0
 MAX_FEATS = 4.0
 
 
+@cronometro("regime_sjm")
 def rodar_tudo(resultados_dir: Path = RESULTADOS, excluir: list[str] | tuple = ()) -> dict:
     panel = painel_mod.construir_painel()
     serie = dados.extrair_serie_mercado(panel, excluir)

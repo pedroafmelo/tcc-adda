@@ -17,6 +17,7 @@ import anthropic
 import pandas as pd
 
 from mega_brain import dspy_pipeline, runner, structured_prompting
+from relatorio.tempos import cronometro
 
 MANIFEST_V3 = runner.CANDIDATES_DIR / "manifest_v3.jsonl"
 CUSTOS_V3 = runner.CANDIDATES_DIR / "custos_v3.jsonl"
@@ -68,7 +69,8 @@ def rodar_rodada(
             ),
         )
 
-    runner._rodar_lote_generico(n_aceitas, gerar_structured, "structured", panel, alvo, rodada, manifest, teto)
+    with cronometro("llm_geracao", rota="structured", rodada=rodada, n_aceitas=n_aceitas):
+        runner._rodar_lote_generico(n_aceitas, gerar_structured, "structured", panel, alvo, rodada, manifest, teto)
     justificativas_structured = [
         r["justificativa"] for r in runner._ler_manifest(manifest)
         if r["rota"] == "structured" and r.get("rodada") == rodada
@@ -80,15 +82,21 @@ def rodar_rodada(
         programa = dspy_pipeline.carregar_programa(pasta)
     else:
         inicio = len(lm.history)
-        programa = dspy_pipeline.otimizar_programa(panel, alvo, justificativas_structured)
-        _registrar_historico_dspy(lm, inicio, rodada, "mipro")
+        try:  # registra o que já foi cobrado mesmo se a compilação cair (ex.: sem crédito)
+            with cronometro("llm_mipro", rota="dspy", rodada=rodada):
+                programa = dspy_pipeline.otimizar_programa(panel, alvo, justificativas_structured)
+        finally:
+            _registrar_historico_dspy(lm, inicio, rodada, "mipro")
         dspy_pipeline.salvar_programa(programa, pasta)
 
     inicio = len(lm.history)
-    runner._rodar_lote_generico(
-        n_aceitas, lambda j: dspy_pipeline.gerar_candidata_dspy(programa, j), "dspy", panel, alvo, rodada, manifest, teto
-    )
-    _registrar_historico_dspy(lm, inicio, rodada, "geracao")
+    try:
+        with cronometro("llm_geracao", rota="dspy", rodada=rodada, n_aceitas=n_aceitas):
+            runner._rodar_lote_generico(
+                n_aceitas, lambda j: dspy_pipeline.gerar_candidata_dspy(programa, j), "dspy", panel, alvo, rodada, manifest, teto
+            )
+    finally:
+        _registrar_historico_dspy(lm, inicio, rodada, "geracao")
 
     linhas = [r for r in runner._ler_manifest(manifest) if r.get("rodada") == rodada]
     return {rota: sum(r["rota"] == rota for r in linhas) for rota in ("structured", "dspy")}

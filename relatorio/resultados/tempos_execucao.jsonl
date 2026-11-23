@@ -1,0 +1,494 @@
+{"etapa": "painel", "inicio": "2026-11-21T22:09:43", "segundos": 0.583, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "painel", "inicio": "2026-11-21T22:09:47", "segundos": 0.565, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "baseline", "modelo": "gru", "meses": 5, "inicio": "2026-11-21T22:09:48", "segundos": 68.736, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "structured", "modelo": "lstm", "meses": 5, "inicio": "2026-11-21T22:10:57", "segundos": 3.887, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "dspy", "modelo": "lstm", "meses": 5, "inicio": "2026-11-21T22:11:01", "segundos": 3.511, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "gru", "meses": 5, "inicio": "2026-11-21T22:11:06", "segundos": 3.485, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "backtest_bl", "config": "baseline", "com_regime": true, "views": "calibradas", "inicio": "2026-11-21T22:11:09", "segundos": 1.608, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "backtest_bl", "config": "baseline", "com_regime": false, "views": "calibradas", "inicio": "2026-11-21T22:11:11", "segundos": 1.615, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "backtest_bl", "config": "structured", "com_regime": true, "views": "calibradas", "inicio": "2026-11-21T22:11:13", "segundos": 1.555, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "backtest_bl", "config": "structured", "com_regime": false, "views": "calibradas", "inicio": "2026-11-21T22:11:14", "segundos": 1.558, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "backtest_bl", "config": "dspy", "com_regime": true, "views": "calibradas", "inicio": "2026-11-21T22:11:16", "segundos": 1.516, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "backtest_bl", "config": "dspy", "com_regime": false, "views": "calibradas", "inicio": "2026-11-21T22:11:17", "segundos": 1.528, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "backtest_bl", "config": "combined", "com_regime": true, "views": "calibradas", "inicio": "2026-11-21T22:11:19", "segundos": 1.553, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "backtest_bl", "config": "combined", "com_regime": false, "views": "calibradas", "inicio": "2026-11-21T22:11:20", "segundos": 1.569, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "painel", "inicio": "2026-11-21T22:11:35", "segundos": 0.552, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "painel", "inicio": "2026-11-21T22:11:38", "segundos": 0.578, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "baseline", "modelo": "gru", "meses": 5, "inicio": "2026-11-21T22:11:39", "segundos": 69.379, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "structured", "modelo": "lstm", "meses": 5, "inicio": "2026-11-21T22:12:49", "segundos": 3.874, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "dspy", "modelo": "lstm", "meses": 5, "inicio": "2026-11-21T22:12:53", "segundos": 3.538, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "gru", "meses": 5, "inicio": "2026-11-21T22:12:58", "segundos": 3.471, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "backtest_bl", "config": "baseline", "com_regime": true, "views": "nenhuma", "inicio": "2026-11-21T22:13:01", "segundos": 1.575, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "backtest_bl", "config": "baseline", "com_regime": false, "views": "nenhuma", "inicio": "2026-11-21T22:13:03", "segundos": 1.521, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "backtest_bl", "config": "structured", "com_regime": true, "views": "nenhuma", "inicio": "2026-11-21T22:13:04", "segundos": 1.537, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "backtest_bl", "config": "structured", "com_regime": false, "views": "nenhuma", "inicio": "2026-11-21T22:13:06", "segundos": 1.502, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "backtest_bl", "config": "dspy", "com_regime": true, "views": "nenhuma", "inicio": "2026-11-21T22:13:08", "segundos": 1.531, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "backtest_bl", "config": "dspy", "com_regime": false, "views": "nenhuma", "inicio": "2026-11-21T22:13:09", "segundos": 1.512, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "backtest_bl", "config": "combined", "com_regime": true, "views": "nenhuma", "inicio": "2026-11-21T22:13:11", "segundos": 1.57, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "backtest_bl", "config": "combined", "com_regime": false, "views": "nenhuma", "inicio": "2026-11-21T22:13:12", "segundos": 1.52, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "painel", "inicio": "2026-11-21T22:14:35", "segundos": 0.742, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "painel", "inicio": "2026-11-21T22:19:10", "segundos": 0.684, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "painel", "inicio": "2026-11-22T10:55:56", "segundos": 0.624, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "painel", "inicio": "2026-11-22T10:56:32", "segundos": 0.55, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "painel", "inicio": "2026-11-22T10:59:51", "segundos": 0.57, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "painel", "inicio": "2026-11-22T12:23:00", "segundos": 0.619, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "painel", "inicio": "2026-11-22T14:22:31", "segundos": 0.55, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "painel", "inicio": "2026-11-22T14:28:57", "segundos": 0.603, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "painel", "inicio": "2026-11-22T14:34:23", "segundos": 0.729, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "tuning", "config": "baseline", "modelo": "random_forest", "inicio": "2026-11-22T14:34:23", "segundos": 74.969, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "tuning", "config": "baseline", "modelo": "xgboost", "inicio": "2026-11-22T14:35:38", "segundos": 12.741, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "tuning", "config": "baseline", "modelo": "lstm", "inicio": "2026-11-22T14:35:51", "segundos": 133.057, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "tuning", "config": "baseline", "modelo": "gru", "inicio": "2026-11-22T14:38:04", "segundos": 152.847, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "repontuacao", "config": "baseline", "inicio": "2026-11-22T14:40:37", "segundos": 77.835, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "tuning", "config": "structured", "modelo": "random_forest", "inicio": "2026-11-22T14:41:56", "segundos": 76.087, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "tuning", "config": "structured", "modelo": "xgboost", "inicio": "2026-11-22T14:43:12", "segundos": 15.887, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "tuning", "config": "structured", "modelo": "lstm", "inicio": "2026-11-22T14:43:28", "segundos": 91.017, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "tuning", "config": "structured", "modelo": "gru", "inicio": "2026-11-22T14:44:59", "segundos": 98.773, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "repontuacao", "config": "structured", "inicio": "2026-11-22T14:46:37", "segundos": 49.234, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "tuning", "config": "dspy", "modelo": "random_forest", "inicio": "2026-11-22T14:47:27", "segundos": 81.142, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "tuning", "config": "dspy", "modelo": "xgboost", "inicio": "2026-11-22T14:48:48", "segundos": 16.893, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "tuning", "config": "dspy", "modelo": "lstm", "inicio": "2026-11-22T14:49:05", "segundos": 84.526, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "tuning", "config": "dspy", "modelo": "gru", "inicio": "2026-11-22T14:50:29", "segundos": 95.034, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "repontuacao", "config": "dspy", "inicio": "2026-11-22T14:52:04", "segundos": 43.252, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "tuning", "config": "combined", "modelo": "random_forest", "inicio": "2026-11-22T14:52:49", "segundos": 119.521, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "tuning", "config": "combined", "modelo": "xgboost", "inicio": "2026-11-22T14:54:48", "segundos": 27.39, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "tuning", "config": "combined", "modelo": "lstm", "inicio": "2026-11-22T14:55:15", "segundos": 88.31, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "tuning", "config": "combined", "modelo": "gru", "inicio": "2026-11-22T14:56:44", "segundos": 95.705, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "repontuacao", "config": "combined", "inicio": "2026-11-22T14:58:19", "segundos": 56.216, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "painel", "inicio": "2026-11-22T14:59:19", "segundos": 0.607, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "painel", "inicio": "2026-11-22T14:59:23", "segundos": 0.571, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "baseline", "modelo": "random_forest", "meses": 5, "inicio": "2026-11-22T14:59:23", "segundos": 16.06, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "structured", "modelo": "gru", "meses": 5, "inicio": "2026-11-22T14:59:40", "segundos": 27.492, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "dspy", "modelo": "gru", "meses": 5, "inicio": "2026-11-22T15:00:08", "segundos": 30.013, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T15:00:38", "segundos": 8.561, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "backtest_bl", "config": "baseline", "com_regime": true, "views": "calibradas", "inicio": "2026-11-22T15:00:47", "segundos": 1.703, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "backtest_bl", "config": "baseline", "com_regime": false, "views": "calibradas", "inicio": "2026-11-22T15:00:49", "segundos": 1.54, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "backtest_bl", "config": "structured", "com_regime": true, "views": "calibradas", "inicio": "2026-11-22T15:00:51", "segundos": 1.527, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "backtest_bl", "config": "structured", "com_regime": false, "views": "calibradas", "inicio": "2026-11-22T15:00:52", "segundos": 1.52, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "backtest_bl", "config": "dspy", "com_regime": true, "views": "calibradas", "inicio": "2026-11-22T15:00:54", "segundos": 1.549, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "backtest_bl", "config": "dspy", "com_regime": false, "views": "calibradas", "inicio": "2026-11-22T15:00:55", "segundos": 1.557, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "backtest_bl", "config": "combined", "com_regime": true, "views": "calibradas", "inicio": "2026-11-22T15:00:57", "segundos": 1.548, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "backtest_bl", "config": "combined", "com_regime": false, "views": "calibradas", "inicio": "2026-11-22T15:00:58", "segundos": 1.552, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "painel", "inicio": "2026-11-22T15:01:13", "segundos": 0.573, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "painel", "inicio": "2026-11-22T15:01:16", "segundos": 0.58, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "backtest_bl", "config": "baseline", "com_regime": true, "views": "nenhuma", "inicio": "2026-11-22T15:01:17", "segundos": 1.581, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "backtest_bl", "config": "baseline", "com_regime": false, "views": "nenhuma", "inicio": "2026-11-22T15:01:18", "segundos": 1.583, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "backtest_bl", "config": "structured", "com_regime": true, "views": "nenhuma", "inicio": "2026-11-22T15:01:20", "segundos": 1.591, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "backtest_bl", "config": "structured", "com_regime": false, "views": "nenhuma", "inicio": "2026-11-22T15:01:22", "segundos": 1.521, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "backtest_bl", "config": "dspy", "com_regime": true, "views": "nenhuma", "inicio": "2026-11-22T15:01:23", "segundos": 1.573, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "backtest_bl", "config": "dspy", "com_regime": false, "views": "nenhuma", "inicio": "2026-11-22T15:01:25", "segundos": 1.54, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "backtest_bl", "config": "combined", "com_regime": true, "views": "nenhuma", "inicio": "2026-11-22T15:01:26", "segundos": 1.516, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "backtest_bl", "config": "combined", "com_regime": false, "views": "nenhuma", "inicio": "2026-11-22T15:01:28", "segundos": 1.502, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "painel", "inicio": "2026-11-22T16:04:23", "segundos": 0.74, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T16:04:24", "segundos": 9.407, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T16:04:23", "segundos": 12.118, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T16:04:37", "segundos": 9.391, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T16:04:36", "segundos": 12.096, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T16:04:49", "segundos": 9.235, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T16:04:48", "segundos": 11.766, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T16:05:00", "segundos": 9.511, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T16:04:59", "segundos": 12.169, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T16:05:13", "segundos": 9.441, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T16:05:12", "segundos": 11.966, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T16:05:25", "segundos": 9.3, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T16:05:24", "segundos": 11.889, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T16:05:36", "segundos": 9.246, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T16:05:35", "segundos": 11.881, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T16:05:48", "segundos": 9.239, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T16:05:47", "segundos": 11.751, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T16:06:00", "segundos": 9.826, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T16:05:59", "segundos": 12.619, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T16:12:41", "segundos": 18.428, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T16:12:40", "segundos": 21.912, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T16:13:04", "segundos": 16.203, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T16:13:02", "segundos": 20.751, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T16:13:25", "segundos": 19.969, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T16:13:23", "segundos": 24.41, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T16:28:50", "segundos": 16.438, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T16:28:48", "segundos": 20.305, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T16:29:10", "segundos": 17.078, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T16:29:09", "segundos": 21.275, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T16:44:33", "segundos": 16.257, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T16:44:32", "segundos": 20.088, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T16:44:54", "segundos": 15.76, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T16:44:52", "segundos": 18.863, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T16:55:14", "segundos": 9.27, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T16:55:13", "segundos": 11.826, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T16:55:26", "segundos": 9.468, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T16:55:25", "segundos": 12.305, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T16:55:38", "segundos": 9.423, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T16:55:37", "segundos": 12.015, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T16:55:50", "segundos": 9.33, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T16:55:49", "segundos": 11.873, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T16:56:02", "segundos": 9.383, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T16:56:01", "segundos": 12.331, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T16:56:15", "segundos": 9.984, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T16:56:13", "segundos": 13.085, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T16:56:28", "segundos": 9.414, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T16:56:27", "segundos": 12.167, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T16:56:40", "segundos": 9.234, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T16:56:39", "segundos": 11.754, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T16:56:52", "segundos": 9.906, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T16:56:51", "segundos": 12.69, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T16:57:04", "segundos": 9.452, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T16:57:03", "segundos": 12.046, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T16:57:16", "segundos": 9.286, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T16:57:15", "segundos": 11.883, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T16:57:28", "segundos": 9.684, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T16:57:27", "segundos": 12.306, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T16:57:41", "segundos": 9.383, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T16:57:39", "segundos": 12.137, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T16:57:53", "segundos": 9.372, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T16:57:52", "segundos": 12.012, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T16:58:05", "segundos": 9.349, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T16:58:04", "segundos": 11.963, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T16:58:17", "segundos": 9.414, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T16:58:16", "segundos": 12.117, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T16:58:29", "segundos": 9.301, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T16:58:28", "segundos": 11.845, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T16:58:40", "segundos": 9.323, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T16:58:40", "segundos": 11.865, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T16:58:52", "segundos": 9.254, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T16:58:51", "segundos": 11.792, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T16:59:04", "segundos": 9.389, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T16:59:03", "segundos": 12.102, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T16:59:16", "segundos": 9.224, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T16:59:15", "segundos": 11.811, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T16:59:28", "segundos": 9.433, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T16:59:27", "segundos": 12.041, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T16:59:40", "segundos": 9.484, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T16:59:39", "segundos": 12.053, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T16:59:52", "segundos": 9.264, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T16:59:51", "segundos": 11.959, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:00:04", "segundos": 9.777, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:00:03", "segundos": 12.357, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:00:16", "segundos": 10.368, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:00:15", "segundos": 13.088, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:00:30", "segundos": 9.405, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:00:29", "segundos": 12.161, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:00:42", "segundos": 9.308, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:00:41", "segundos": 11.814, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:00:53", "segundos": 9.253, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:00:53", "segundos": 11.774, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:01:05", "segundos": 9.392, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:01:04", "segundos": 12.031, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:01:18", "segundos": 9.319, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:01:16", "segundos": 12.186, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:01:29", "segundos": 9.287, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:01:29", "segundos": 11.821, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:01:41", "segundos": 9.359, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:01:40", "segundos": 11.913, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:01:53", "segundos": 9.56, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:01:52", "segundos": 12.245, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:02:05", "segundos": 9.263, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:02:05", "segundos": 11.856, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:02:17", "segundos": 9.314, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:02:16", "segundos": 11.864, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:02:29", "segundos": 9.331, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:02:28", "segundos": 11.899, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:02:41", "segundos": 9.384, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:02:40", "segundos": 12.05, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:02:53", "segundos": 9.283, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:02:52", "segundos": 11.852, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:03:05", "segundos": 9.38, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:03:04", "segundos": 11.959, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:03:17", "segundos": 9.395, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:03:16", "segundos": 11.965, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:03:29", "segundos": 9.324, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:03:28", "segundos": 11.967, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:03:41", "segundos": 9.252, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:03:40", "segundos": 11.923, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:03:53", "segundos": 9.251, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:03:52", "segundos": 11.781, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:04:05", "segundos": 9.23, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:04:04", "segundos": 11.878, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:04:16", "segundos": 9.419, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:04:16", "segundos": 12.081, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:04:29", "segundos": 9.503, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:04:28", "segundos": 12.074, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:04:41", "segundos": 9.351, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:04:40", "segundos": 11.993, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:04:53", "segundos": 9.475, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:04:52", "segundos": 12.228, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:05:05", "segundos": 9.34, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:05:04", "segundos": 11.911, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:05:17", "segundos": 9.385, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:05:16", "segundos": 12.019, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:05:29", "segundos": 9.346, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:05:28", "segundos": 12.129, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:05:41", "segundos": 9.199, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:05:40", "segundos": 11.746, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:05:53", "segundos": 9.403, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:05:52", "segundos": 11.971, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:06:05", "segundos": 9.307, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:06:04", "segundos": 11.859, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:06:17", "segundos": 9.362, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:06:16", "segundos": 12.034, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:06:29", "segundos": 9.33, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:06:28", "segundos": 11.937, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:06:40", "segundos": 9.299, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:06:40", "segundos": 11.898, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:06:52", "segundos": 9.435, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:06:51", "segundos": 12.098, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:07:05", "segundos": 9.479, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:07:04", "segundos": 12.246, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:07:17", "segundos": 9.461, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:07:16", "segundos": 12.026, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:07:29", "segundos": 9.475, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:07:28", "segundos": 12.245, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:07:41", "segundos": 9.466, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:07:40", "segundos": 12.18, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:07:53", "segundos": 9.304, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:07:52", "segundos": 11.827, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:08:05", "segundos": 9.324, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:08:04", "segundos": 11.885, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:08:17", "segundos": 9.378, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:08:16", "segundos": 11.973, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:08:29", "segundos": 9.399, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:08:28", "segundos": 12.2, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:08:41", "segundos": 9.361, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:08:40", "segundos": 11.913, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:08:53", "segundos": 9.304, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:08:52", "segundos": 11.876, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:09:05", "segundos": 9.346, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:09:04", "segundos": 11.898, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:09:17", "segundos": 9.406, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:09:16", "segundos": 12.171, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:09:29", "segundos": 9.372, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:09:28", "segundos": 11.906, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:09:41", "segundos": 9.337, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:09:40", "segundos": 11.87, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:09:53", "segundos": 9.592, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:09:52", "segundos": 12.237, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:10:05", "segundos": 9.491, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:10:04", "segundos": 12.247, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:10:17", "segundos": 9.304, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:10:16", "segundos": 11.92, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:10:29", "segundos": 9.346, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:10:28", "segundos": 12.041, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:10:41", "segundos": 9.293, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:10:40", "segundos": 11.958, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:10:53", "segundos": 9.648, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:10:52", "segundos": 12.245, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:11:05", "segundos": 9.416, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:11:04", "segundos": 12.025, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:11:17", "segundos": 9.36, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:11:16", "segundos": 11.956, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:11:30", "segundos": 9.451, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:11:28", "segundos": 12.26, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:11:42", "segundos": 9.532, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:11:41", "segundos": 12.274, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:11:54", "segundos": 9.436, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "por_ativo", "inicio": "2026-11-22T17:11:53", "segundos": 12.016, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "painel", "inicio": "2026-11-22T17:12:11", "segundos": 0.671, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:12:13", "segundos": 8.321, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:12:12", "segundos": 10.797, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:12:23", "segundos": 8.326, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:12:23", "segundos": 10.73, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:12:34", "segundos": 8.415, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:12:33", "segundos": 10.83, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:12:45", "segundos": 8.37, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:12:44", "segundos": 10.938, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:12:56", "segundos": 8.365, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:12:55", "segundos": 10.823, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:13:07", "segundos": 8.47, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:13:06", "segundos": 10.921, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:13:18", "segundos": 8.328, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:13:17", "segundos": 10.779, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:13:29", "segundos": 8.368, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:13:28", "segundos": 10.978, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:13:39", "segundos": 8.35, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:13:39", "segundos": 10.758, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:13:50", "segundos": 8.4, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:13:49", "segundos": 10.824, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:14:01", "segundos": 8.341, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:14:00", "segundos": 10.977, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:14:12", "segundos": 8.339, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:14:11", "segundos": 10.744, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:14:23", "segundos": 8.322, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:14:22", "segundos": 10.752, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:14:33", "segundos": 8.568, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:14:33", "segundos": 10.971, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:14:44", "segundos": 8.272, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:14:44", "segundos": 10.67, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:14:55", "segundos": 8.324, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:14:54", "segundos": 10.741, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:15:06", "segundos": 8.324, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:15:05", "segundos": 10.754, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:15:17", "segundos": 8.35, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:15:16", "segundos": 10.874, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:15:27", "segundos": 8.29, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:15:27", "segundos": 10.714, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:15:38", "segundos": 8.271, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:15:37", "segundos": 10.683, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:15:49", "segundos": 8.345, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:15:48", "segundos": 10.754, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:16:00", "segundos": 8.604, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:15:59", "segundos": 11.455, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:16:11", "segundos": 8.701, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:16:10", "segundos": 11.349, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:16:22", "segundos": 8.53, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:16:22", "segundos": 10.961, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:16:33", "segundos": 8.498, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:16:33", "segundos": 10.923, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:16:44", "segundos": 8.306, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:16:44", "segundos": 10.899, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:16:55", "segundos": 8.831, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:16:54", "segundos": 11.312, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:17:07", "segundos": 8.325, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:17:06", "segundos": 10.788, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:17:18", "segundos": 8.367, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:17:17", "segundos": 11.006, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:17:28", "segundos": 8.473, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:17:28", "segundos": 10.987, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:17:39", "segundos": 8.496, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:17:39", "segundos": 10.937, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:17:50", "segundos": 8.327, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:17:49", "segundos": 10.738, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:18:01", "segundos": 8.424, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:18:00", "segundos": 11.04, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:18:12", "segundos": 8.291, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:18:11", "segundos": 10.706, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:18:23", "segundos": 8.271, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:18:22", "segundos": 10.766, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:18:34", "segundos": 8.403, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:18:33", "segundos": 10.948, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:18:44", "segundos": 8.35, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:18:44", "segundos": 10.836, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:18:55", "segundos": 8.465, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:18:55", "segundos": 10.921, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:19:06", "segundos": 8.293, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:19:05", "segundos": 10.727, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:19:17", "segundos": 8.407, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:19:16", "segundos": 10.942, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:19:28", "segundos": 8.263, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:19:27", "segundos": 10.684, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:19:39", "segundos": 8.668, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:19:38", "segundos": 11.164, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:19:50", "segundos": 8.416, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:19:49", "segundos": 10.89, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:20:01", "segundos": 8.328, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:20:00", "segundos": 11.033, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:20:12", "segundos": 8.319, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:20:11", "segundos": 10.818, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:20:22", "segundos": 8.372, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:20:22", "segundos": 10.861, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:20:33", "segundos": 8.349, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:20:33", "segundos": 10.844, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:20:44", "segundos": 8.384, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:20:43", "segundos": 11.073, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:20:55", "segundos": 8.425, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:20:54", "segundos": 10.934, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:21:06", "segundos": 8.354, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:21:05", "segundos": 10.814, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:21:17", "segundos": 8.44, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:21:16", "segundos": 10.981, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:21:28", "segundos": 8.391, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:21:27", "segundos": 10.873, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:21:39", "segundos": 8.412, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:21:38", "segundos": 10.865, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:21:50", "segundos": 8.473, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:21:49", "segundos": 10.927, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:22:01", "segundos": 8.376, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:22:00", "segundos": 11.034, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:22:12", "segundos": 8.344, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:22:11", "segundos": 10.835, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:22:23", "segundos": 8.366, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:22:22", "segundos": 10.837, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:22:33", "segundos": 8.339, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:22:33", "segundos": 10.837, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:22:44", "segundos": 8.396, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:22:43", "segundos": 10.962, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:22:55", "segundos": 8.922, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:22:54", "segundos": 11.384, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:23:07", "segundos": 8.355, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:23:06", "segundos": 10.795, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:23:17", "segundos": 8.411, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:23:17", "segundos": 10.907, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:23:28", "segundos": 8.482, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:23:27", "segundos": 11.167, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:23:39", "segundos": 8.399, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:23:39", "segundos": 10.858, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:23:50", "segundos": 8.402, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:23:49", "segundos": 10.83, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:24:01", "segundos": 8.366, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:24:00", "segundos": 10.983, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:24:12", "segundos": 8.373, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:24:11", "segundos": 10.776, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:24:23", "segundos": 8.275, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:24:22", "segundos": 10.736, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:24:34", "segundos": 8.296, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:24:33", "segundos": 10.731, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:24:44", "segundos": 8.284, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:24:44", "segundos": 10.803, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:24:55", "segundos": 8.369, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:24:54", "segundos": 10.779, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:25:06", "segundos": 8.309, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:25:05", "segundos": 10.751, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:25:17", "segundos": 8.285, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:25:16", "segundos": 10.887, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:25:28", "segundos": 8.281, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:25:27", "segundos": 10.693, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:25:38", "segundos": 8.276, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:25:37", "segundos": 10.676, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:25:49", "segundos": 8.324, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:25:48", "segundos": 10.76, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:26:00", "segundos": 8.286, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:25:59", "segundos": 10.917, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:26:11", "segundos": 8.396, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:26:10", "segundos": 10.845, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:26:21", "segundos": 8.336, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:26:21", "segundos": 10.733, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:26:32", "segundos": 8.296, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:26:31", "segundos": 10.784, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:26:43", "segundos": 8.343, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:26:42", "segundos": 10.926, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:26:54", "segundos": 8.666, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:26:53", "segundos": 11.089, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:27:05", "segundos": 8.553, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:27:04", "segundos": 11.013, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:27:16", "segundos": 8.439, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:27:15", "segundos": 10.928, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:27:27", "segundos": 8.423, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:27:26", "segundos": 11.087, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:27:38", "segundos": 8.301, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:27:37", "segundos": 10.719, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:27:49", "segundos": 8.332, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:27:48", "segundos": 10.75, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:27:59", "segundos": 8.312, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:27:59", "segundos": 10.839, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:28:10", "segundos": 8.295, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:28:10", "segundos": 10.905, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:28:21", "segundos": 8.385, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:28:20", "segundos": 10.848, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:28:32", "segundos": 8.203, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:28:31", "segundos": 10.672, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:28:43", "segundos": 8.578, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:28:42", "segundos": 11.227, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:28:54", "segundos": 8.48, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:28:53", "segundos": 11.396, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:29:05", "segundos": 8.394, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:29:05", "segundos": 10.916, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:29:16", "segundos": 8.362, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:29:16", "segundos": 10.801, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:29:27", "segundos": 8.338, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:29:26", "segundos": 10.929, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:29:38", "segundos": 8.35, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:29:37", "segundos": 10.758, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:29:49", "segundos": 8.283, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:29:48", "segundos": 10.697, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:29:59", "segundos": 8.305, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:29:59", "segundos": 10.721, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:30:10", "segundos": 8.308, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "ablacao_semente", "variante": "macro", "inicio": "2026-11-22T17:30:09", "segundos": 10.84, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "painel", "inicio": "2026-11-22T17:30:25", "segundos": 0.655, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "regime_sjm", "inicio": "2026-11-22T17:30:25", "segundos": 2.716, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "painel", "inicio": "2026-11-22T17:30:28", "segundos": 0.5, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:30:29", "segundos": 8.381, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "painel", "inicio": "2026-11-22T17:30:52", "segundos": 0.554, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "baseline", "modelo": "random_forest", "meses": 5, "inicio": "2026-11-22T17:34:39", "segundos": 17.218, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "structured", "modelo": "gru", "meses": 5, "inicio": "2026-11-22T17:34:57", "segundos": 26.663, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "dspy", "modelo": "gru", "meses": 5, "inicio": "2026-11-22T17:35:24", "segundos": 29.869, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:35:54", "segundos": 8.321, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "painel", "inicio": "2026-11-22T22:11:18", "segundos": 0.588, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "painel", "inicio": "2026-11-22T22:13:42", "segundos": 0.64, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}

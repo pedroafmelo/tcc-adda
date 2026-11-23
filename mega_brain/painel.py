@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 
 from data_extraction import config as data_config
+from relatorio.tempos import cronometro
 
 RAIZ = Path(__file__).resolve().parent.parent
 DATA_RAW = RAIZ / "data" / "raw"
@@ -371,6 +372,7 @@ def filtrar_janela(serie: pd.Series, inicio: str, fim: str) -> pd.Series:
 # --------------------------------------------------------------------------
 
 
+@cronometro("painel")
 def construir_painel() -> pd.DataFrame:
     """Junta tudo no DataFrame único (MultiIndex ativo/data) que
     mega_brain/contract.py espera."""
