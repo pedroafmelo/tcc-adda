@@ -75,6 +75,21 @@ def rodar_tudo(resultados_dir: Path = RESULTADOS, excluir: list[str] | tuple = (
     return resultado
 
 
+def ajustar_para_artefato(panel) -> dict:
+    """SJM final (mesmos hiperparâmetros e treino de `rodar_tudo`, sem a grade, que
+    é só relatório) com o clipper e o scaler -- o que `adda regime` salva em disco."""
+    serie = dados.extrair_serie_mercado(panel)
+    treino_proc, _, clipper, scaler = sjm.preparar_dados_com_transformadores(serie)
+    retorno_treino = serie.loc[: sjm.FIM_TREINO, "retorno_ibovespa"]
+    modelo = sjm.ajustar_modelo_final(treino_proc, retorno_treino, n_components=N_COMPONENTS,
+                                      jump_penalty=JUMP_PENALTY, max_feats=MAX_FEATS)
+    return {
+        "modelo": modelo, "clipper": clipper, "scaler": scaler, "colunas": list(serie.columns),
+        "hiperparametros": {"n_components": N_COMPONENTS, "jump_penalty": JUMP_PENALTY, "max_feats": MAX_FEATS},
+        "fim_treino": sjm.FIM_TREINO,
+    }
+
+
 if __name__ == "__main__":
     resultado = rodar_tudo()
     print("salvo em", RESULTADOS)
