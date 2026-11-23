@@ -164,7 +164,7 @@ mega_brain/      painel, geração e validação de features com LLM (ciclo de p
 regime/          Sparse Jump Model
 relatorio/       tabelas, figuras e PDF mensal
 data_extraction/ coleta de dados
-ablacao/, analises/  ablações e análises do artigo
+analises/        análises e ablações do artigo (ablações em analises/ablacao/)
 data/raw/        dados congelados
 tests/           testes (`uv run pytest`; os lentos: `-m reproducao`)
 ```

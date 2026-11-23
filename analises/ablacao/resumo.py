@@ -15,10 +15,10 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.ticker import FuncFormatter, MaxNLocator
 
-from ablacao import trends
+from analises.ablacao import trends
 from relatorio import estilo_tcc
 
-VERSOES = trends.RESULTADOS.parent.parent / "alocacao" / "resultados" / "versoes"
+VERSOES = trends.RAIZ / "alocacao" / "resultados" / "versoes"
 # métricas em que "maior é melhor" (drawdown é negativo: maior = queda menor)
 METRICAS = {
     "ic_medio": "IC médio",

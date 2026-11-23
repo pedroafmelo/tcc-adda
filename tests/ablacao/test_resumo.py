@@ -1,10 +1,10 @@
-"""Testes do resumo das ablações (ablacao/resumo.py)."""
+"""Testes do resumo das ablações (analises/ablacao/resumo.py)."""
 
 from __future__ import annotations
 
 import pytest
 
-from ablacao import resumo
+from analises.ablacao import resumo
 
 
 def test_p_valor_empirico_conta_quem_empata_ou_supera_o_original():

@@ -15,15 +15,16 @@ from typing import Callable
 
 import pandas as pd
 
-from ablacao import permutacao
+from analises.ablacao import permutacao
 from alocacao import backtest, covariancia, executar_comparacao, previsoes_finais
 from mega_brain import painel, runner
 from modelagem import avaliacao
 from relatorio.tempos import cronometro
 
+RAIZ = Path(__file__).resolve().parents[2]  # raiz do repositório (este arquivo: analises/ablacao/trends.py)
 RESULTADOS = Path(__file__).resolve().parent / "resultados"  # v4 guardada em resultados_v4/
 VERSAO = "v6"  # configuração avaliada (pasta em alocacao/resultados/versoes)
-REGIME_V2 = Path(__file__).resolve().parent.parent / "regime" / "resultados_v2"
+REGIME_V2 = RAIZ / "regime" / "resultados_v2"
 INICIO_HOLDOUT = "2025-01-01"
 CONFIG = "combined"
 PERMUTAR = {"por_ativo": permutacao.permutar_atencao_por_ativo, "macro": permutacao.permutar_atencao_macro}

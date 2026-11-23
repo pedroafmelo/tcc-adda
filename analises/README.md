@@ -1,7 +1,7 @@
 # Análises de reprodução e diagnóstico
 
 Scripts que geram números citados no TCC e que não fazem parte da esteira (a esteira fica em
-`mega_brain/`, `modelagem/`, `regime/`, `alocacao/` e `ablacao/`). Cada pasta tem o script e a saída
+`mega_brain/`, `modelagem/`, `regime/` e `alocacao/`; as ablações ficam em `ablacao/`, aqui dentro). Cada pasta tem o script e a saída
 que ele gera. Rodar da raiz: `uv run python -m analises.<pasta>.rodar`. Logs ficam fora do git.
 
 | Pasta | O que mede | Onde entra no TCC | Resultado |

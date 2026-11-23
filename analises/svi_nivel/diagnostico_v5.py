@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from ablacao import trends
+from analises.ablacao import trends
 from alocacao import previsoes_finais
 from mega_brain import painel, runner
 from relatorio import tempos
