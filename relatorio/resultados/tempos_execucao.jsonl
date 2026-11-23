@@ -492,3 +492,11 @@
 {"etapa": "previsoes_walk_forward", "config": "combined", "modelo": "xgboost", "meses": 5, "inicio": "2026-11-22T17:35:54", "segundos": 8.321, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
 {"etapa": "painel", "inicio": "2026-11-22T22:11:18", "segundos": 0.588, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
 {"etapa": "painel", "inicio": "2026-11-22T22:13:42", "segundos": 0.64, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "painel", "inicio": "2026-11-22T23:00:34", "segundos": 0.622, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "painel", "inicio": "2026-11-22T23:02:32", "segundos": 0.557, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "painel", "inicio": "2026-11-23T12:40:06", "segundos": 0.621, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "llm_geracao", "rota": "structured", "rodada": 99, "n_aceitas": 30, "inicio": "2026-11-23T12:40:07", "segundos": 1292.626, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "llm_mipro", "rota": "dspy", "rodada": 99, "inicio": "2026-11-23T13:01:40", "segundos": 961.605, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "painel", "inicio": "2026-11-23T13:58:06", "segundos": 0.571, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "painel", "inicio": "2026-11-23T14:04:56", "segundos": 0.561, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "painel", "inicio": "2026-11-23T14:07:47", "segundos": 0.647, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
