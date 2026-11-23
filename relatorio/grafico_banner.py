@@ -106,11 +106,14 @@ def grafico(estrategias: pd.DataFrame, ibov: pd.Series) -> plt.Figure:
     ax.tick_params(axis="both", length=0, pad=12, labelsize=24)
     ax.set_xlim(destaque.index[0], fim + pd.Timedelta(days=10))
 
-    anos = pd.date_range("2022-01-01", "2024-01-01", freq="YS")
+    inicio = destaque.index[0]
+    anos = pd.date_range(f"{inicio.year}-01-01", f"{fim.year}-01-01", freq="YS")
     ax.set_xticks(anos)
     ax.set_xticklabels([a.year for a in anos])
 
-    fig.text(0.10, 0.93, "Retorno acumulado (bruto), jan/2022 – dez/2024",
+    meses = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
+    periodo = f"{meses[inicio.month - 1]}/{inicio.year} – {meses[fim.month - 1]}/{fim.year}"
+    fig.text(0.10, 0.93, f"Retorno acumulado (bruto), {periodo}",
              fontsize=28, fontweight="bold", color=TINTA, va="center")
 
     return fig

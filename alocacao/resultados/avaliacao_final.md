@@ -1,18 +1,18 @@
-# Avaliação final — configuração congelada (v4)
+# Avaliação final — configuração congelada (v6)
 
 Janela de avaliação: jan/2022–mai/2026 (53 meses). Holdout reportado à parte: jan/2025–mai/2026.
 Nenhuma escolha de features, modelo, g ou teto usou essas janelas; as correções de método
-(calibração das views, correções do Black-Litterman) vieram depois de ver a v1 — ver
+(calibração das views, correções do Black-Litterman) vieram depois de ver a v1 e a regra de invariância à escala do SVI depois de ver a v4 e o método de treino e seleção dos modelos (v6) depois de ver a v5 — ver
 `alocacao/resultados/versoes/` e as limitações abaixo. Custo: 20 bps por perna.
 
 ## Configuração congelada
 
 | Config | Modelo | Hiperparâmetros | IC de validação (2016–2021) |
 |---|---|---|---|
-| baseline | lstm | {'hidden_size': 16, 'taxa_aprendizado': 0.001, 'epocas': 100, 'tamanho_lote': 256} | +0,0036 |
-| structured | gru | {'hidden_size': 8, 'taxa_aprendizado': 0.001, 'epocas': 10, 'tamanho_lote': 256} | +0,0251 |
-| dspy | lstm | {'hidden_size': 32, 'taxa_aprendizado': 0.003, 'epocas': 100, 'tamanho_lote': 64} | +0,0005 |
-| combined | lstm | {'hidden_size': 8, 'taxa_aprendizado': 0.001, 'epocas': 10, 'tamanho_lote': 256} | +0,0153 |
+| baseline | random_forest | {'n_estimators': 300, 'max_depth': 3, 'min_samples_leaf': 10} | +0,0132 |
+| structured | gru | {'hidden_size': 16, 'taxa_aprendizado': 0.003, 'tamanho_lote': 64} | -0,0046 (≤ 0: sem views) |
+| dspy | gru | {'hidden_size': 8, 'taxa_aprendizado': 0.003, 'tamanho_lote': 64} | +0,0024 |
+| combined | xgboost | {'max_depth': 4, 'learning_rate': 0.1, 'n_estimators': 300} | +0,0129 |
 
 Features (Top-10 por rota): `mega_brain/candidates/consolidacao_v3.md`.
 
@@ -20,19 +20,19 @@ Features (Top-10 por rota): `mega_brain/candidates/consolidacao_v3.md`.
 
 | Config | Janela toda | Holdout 2025–26 |
 |---|---|---|
-| baseline | -0,0214 | -0,0588 |
-| structured | -0,0099 | +0,0103 |
-| dspy | +0,0061 | +0,0265 |
-| combined | +0,0238 | +0,0104 |
+| baseline | +0,0447 | +0,0084 |
+| structured | +0,0209 | +0,0666 |
+| dspy | -0,0068 | +0,0158 |
+| combined | -0,0054 | +0,0424 |
 
 ## Carteiras (com regime)
 
 | Estratégia | Acum. bruto | Acum. líquido | Sharpe líq. | Máx. drawdown | Turnover | Holdout bruto |
 |---|---|---|---|---|---|---|
-| BL baseline | +49,5% | +46,1% | -0,12 | -17,1% | 0,11 | +29,0% |
-| BL structured | +41,9% | +31,3% | -0,25 | -19,1% | 0,38 | +37,7% |
-| BL dspy | +61,5% | +58,5% | -0,01 | -17,0% | 0,09 | +37,7% |
-| BL combined | +62,3% | +50,1% | -0,09 | -12,9% | 0,38 | +32,6% |
+| BL baseline | +65,1% | +57,5% | -0,03 | -14,4% | 0,23 | +36,3% |
+| BL structured | +61,3% | +58,8% | -0,01 | -17,0% | 0,07 | +37,1% |
+| BL dspy | +63,4% | +59,4% | -0,00 | -17,2% | 0,12 | +37,9% |
+| BL combined | +46,5% | +35,1% | -0,20 | -18,1% | 0,39 | +36,3% |
 | **BL sem views (referência)** | +61,3% | +58,8% | -0,01 | -17,0% | 0,07 | +37,1% |
 | Ibovespa | +53,4% | — | — | -17,9% | — | +36,4% |
 
@@ -43,12 +43,15 @@ Features (Top-10 por rota): `mega_brain/candidates/consolidacao_v3.md`.
 | v1 | redes sem treino efetivo, views cruas | -33,2% | -40,8% |
 | v2 | treino corrigido, views cruas | +9,8% | -4,6% |
 | v3 | + views calibradas | +52,7% | +35,9% |
-| v4 | + Black-Litterman corrigido (final) | +62,3% | +50,1% |
+| v4 | + Black-Litterman corrigido | +62,3% | +50,1% |
+| v5 | + só features invariantes à escala do SVI | +34,5% | +24,8% |
+| v6 | + alvo z, early stopping, seleção com sementes, ensemble de 10 (final) | +46,5% | +35,1% |
 
 ## Limitações a declarar
 
 - A janela de avaliação (inclusive o holdout) foi vista na v1, antes da calibração das views e das correções do BL; as correções foram escolhidas por propriedades teóricas ("sem views = mercado", rede supera chutar a média), não por retorno, e todas as versões são reportadas.
-- Seleção de modelo: grades de tamanhos diferentes (árvores 18, redes 36) e nota dominada pelo Sharpe; o IC que calibra as views é o máximo da grade e, nas configs da LLM, sobrepõe a janela de descoberta (2019–2021).
-- Variância da LLM entre rodadas (similaridade 0,25 / 0,10 entre os Top-10 das rodadas).
-- Escala do Trends normalizada pela janela inteira da coleta (look-ahead em features de nível) e ruído entre coletas (correlação 0,94–0,998).
+- Seleção de modelo: árvores 18 pontos de grade, redes 12 (épocas pelo early stopping); nota dominada pelo Sharpe; o IC que calibra as views é o do ensemble de 10 sementes na validação 2016–2021, onde o modelo foi escolhido, e nas configs da LLM sobrepõe a janela de descoberta (2019–2021).
+- O método da v6 (alvo z do mês, early stopping, seleção com 3 sementes, ensemble de 10) foi decidido depois de ver a v5 em 2022+, com diagnóstico que também olhou 2022+ (`analises/estabilidade_modelos/`); a v6 é a oficial qualquer que fosse o resultado e a v5 é reportada como configuração inicial.
+- Variância da LLM entre rodadas (similaridade 0,24 (Structured) / 0,13 (DSPy) entre os Top-10 das rodadas).
+- Escala do Trends: só entram features invariantes à normalização do Google (regra adotada depois de ver a v4, decidida antes de rodar a v5; Top-10 refeito do mesmo pool); o ruído entre coletas (correlação 0,94–0,998) permanece.
 - Ação que sai da bolsa enquanto membro perde o último retorno; custo do 1º mês não cobrado; giro calculado sobre pesos-alvo (sem drift).
