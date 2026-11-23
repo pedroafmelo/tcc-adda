@@ -23,14 +23,15 @@ def _serie_por_data(serie: pd.Series) -> dict:
 
 
 def _metricas(
-    pesos: pd.DataFrame, retorno_futuro: pd.Series, cdi_mensal: pd.Series, inicio: str | None = None
+    pesos: pd.DataFrame, retorno_futuro: pd.Series, cdi_mensal: pd.Series, inicio: str | None = None,
+    custo_bps: float = CUSTO_BPS,
 ) -> dict:
     """Métricas da carteira; com `inicio`, só a partir desse mês -- o giro é
     calculado na série inteira antes do recorte (o 1º mês do recorte paga o
     giro vindo do mês anterior)."""
     retorno_bruto = backtest.retorno_carteira(pesos, retorno_futuro)
     turnover = backtest.turnover_mensal(pesos)
-    retorno_liquido = backtest.retorno_liquido_de_custo(retorno_bruto, turnover, CUSTO_BPS)
+    retorno_liquido = backtest.retorno_liquido_de_custo(retorno_bruto, turnover, custo_bps)
     if inicio is not None:
         retorno_bruto, turnover, retorno_liquido = (
             serie.loc[inicio:] for serie in (retorno_bruto, turnover, retorno_liquido)
@@ -50,9 +51,11 @@ def _metricas(
     }
 
 
-def _metricas_ibovespa(panel_df: pd.DataFrame, cdi_mensal: pd.Series, inicio: str | None = None) -> dict:
+def _metricas_ibovespa(panel_df: pd.DataFrame, cdi_mensal: pd.Series, inicio: str | None = None,
+                       janela: tuple[str, str] | None = None) -> dict:
     ibov_futuro = painel.carregar_ibovespa()
-    datas = pd.date_range(inicio or painel.JANELA_AVALIACAO[0], painel.JANELA_AVALIACAO[1], freq="MS")
+    janela = janela or painel.JANELA_AVALIACAO
+    datas = pd.date_range(inicio or janela[0], janela[1], freq="MS")
     ret = ibov_futuro.reindex(datas)
 
     return {
