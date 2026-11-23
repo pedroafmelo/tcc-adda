@@ -35,7 +35,7 @@ tasks_reta_final/
 # logs das análises de reprodução
 analises/**/logs/
 analises/**/*.log
-ablacao/resultados/*.log
+analises/ablacao/resultados/*.log
 
 # saídas geradas pela CLI (backtest, carteiras e PDFs mensais)
 saidas/

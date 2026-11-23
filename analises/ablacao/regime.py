@@ -8,12 +8,12 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from ablacao import trends
+from analises.ablacao import trends
 from alocacao import previsoes_finais
 from mega_brain import painel, runner
 from regime import executar
 
-REGIME_SEM_CRISE = Path(__file__).resolve().parent.parent / "regime" / "resultados_sem_crise"
+REGIME_SEM_CRISE = trends.RAIZ / "regime" / "resultados_sem_crise"
 SAIDA = trends.RESULTADOS / "regime_sem_crise.json"
 
 

@@ -19,7 +19,7 @@ OFICIAIS = {
     "calibradas": RAIZ / "alocacao/resultados/versoes/v6_rede_calibrada/comparacao_run_backtest.json",
     "sem_views": RAIZ / "alocacao/resultados/versoes/v6_sem_views_referencia/comparacao_run_backtest.json",
 }
-ABLACOES = RAIZ / "ablacao/resultados"
+ABLACOES = RAIZ / "analises/ablacao/resultados"
 NOMES = {"baseline": "Baseline", "structured": "Structured", "dspy": "DSPy", "combined": "Combined"}
 NOMES_MV = {"min_risk": "Markowitz mínimo risco", "max_ret": "Markowitz máximo retorno", "max_sharpe": "Markowitz máximo Sharpe"}
 COLUNAS = ["Estratégia", "Acum. bruto", "Acum. líquido", "Sharpe líq.", "Máx. drawdown", "Giro"]
@@ -58,7 +58,7 @@ def documentos(cfg: Configuracao, ctx: backtest.Contexto | None) -> dict:
 
 
 def ablacoes(cfg: Configuracao) -> dict | None:
-    """Ablações só existem para a configuração oficial (ablacao/resultados)."""
+    """Ablações só existem para a configuração oficial (analises/ablacao/resultados)."""
     if not cfg.oficial:
         return None
     resumo = json.loads((ABLACOES / "resumo.json").read_text(encoding="utf-8"))

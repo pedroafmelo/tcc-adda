@@ -88,7 +88,7 @@ def gerar_features(cfg: Configuracao, panel: pd.DataFrame, rodadas: int = 2, con
 def ablar(cfg: Configuracao, tipo: str, sementes: int) -> None:
     """`adda ablate`: as ablações da v6 (permutação do Trends e regime sem atenção).
     Só para a configuração oficial: os scripts estão presos à v6."""
-    from ablacao import regime as ablacao_regime, resumo, trends
+    from analises.ablacao import regime as ablacao_regime, resumo, trends
 
     if not cfg.oficial:
         raise ErroConfiguracao("as ablações estão implementadas só para a configuração oficial (config/v6.yaml)")
