@@ -91,3 +91,14 @@ def test_tunar_recorrente_gru_usa_prever_gru_com_a_grade(monkeypatch):
     tuning.tunar_recorrente(X, y, panel=None, tipo="gru", restringir_membros_ibov=False, grade=grade)
 
     assert {c["hidden_size"] for c in chamadas} == {8, 16}
+
+
+def test_grade_sem_nenhuma_nota_devolve_o_primeiro_ponto(monkeypatch):
+    """Regressão: com a grade toda -inf os params vinham None e a seleção quebrava no meio."""
+    X, y = _painel_com_sinal()
+    monkeypatch.setattr(tuning, "_score", lambda *a, **k: float("-inf"))
+    grade = {"max_depth": [2, 4], "learning_rate": [0.1], "n_estimators": [20]}
+
+    params, score = tuning.tunar_xgboost(X, y, panel=None, restringir_membros_ibov=False, grade=grade)
+
+    assert params == {"max_depth": 2, "learning_rate": 0.1, "n_estimators": 20} and score == float("-inf")
