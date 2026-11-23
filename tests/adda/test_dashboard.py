@@ -212,12 +212,59 @@ def test_dashboard_nao_grava_cronometro(monkeypatch):
     from relatorio import tempos
 
     monkeypatch.setattr(app, "criar_app", lambda cfg: SimpleNamespace(run=lambda **kw: None, server="servidor"))
+    monkeypatch.setattr(app, "proteger", lambda server, senha: None)
+    monkeypatch.setenv("ADDA_SENHA", "segredo")
     assert cli.main(["dashboard"]) == 0
     assert tempos.ARQUIVO == Path(os.devnull)
     monkeypatch.setattr(tempos, "ARQUIVO", Path("outro"))
     monkeypatch.delitem(sys.modules, "adda.dashboard.wsgi", raising=False)
     assert importlib.import_module("adda.dashboard.wsgi").server == "servidor"
     assert tempos.ARQUIVO == Path(os.devnull)
+
+
+def _servidor_ok():
+    from flask import Flask
+
+    servidor = Flask(__name__)
+    servidor.add_url_rule("/", "raiz", lambda: "ok")
+    return servidor
+
+
+def test_proteger_exige_usuario_e_senha():
+    from adda.dashboard import app
+
+    servidor = _servidor_ok()
+    app.proteger(servidor, "çenha longa")
+    cliente = servidor.test_client()
+    sem = cliente.get("/")
+    assert sem.status_code == 401 and sem.headers["WWW-Authenticate"].startswith("Basic")
+    assert cliente.get("/", auth=("adda", "errada")).status_code == 401
+    assert cliente.get("/", auth=("outro", "çenha longa")).status_code == 401
+    assert cliente.get("/", auth=("adda", "çenha longa")).get_data(as_text=True) == "ok"
+
+
+def test_wsgi_nao_sobe_sem_senha_e_protege_o_servidor(monkeypatch):
+    import importlib
+    import sys
+    from types import SimpleNamespace
+
+    from adda import configuracao
+    from adda.dashboard import app
+
+    carregou = []
+    monkeypatch.setattr(configuracao, "carregar", lambda caminho: carregou.append(caminho))
+    monkeypatch.setattr(app, "criar_app", lambda cfg: SimpleNamespace(server=_servidor_ok()))
+    monkeypatch.delenv("ADDA_SENHA", raising=False)
+    monkeypatch.delitem(sys.modules, "adda.dashboard.wsgi", raising=False)
+    with pytest.raises(RuntimeError, match="ADDA_SENHA"):
+        importlib.import_module("adda.dashboard.wsgi")
+    assert carregou == []  # falha antes de carregar o painel
+
+    monkeypatch.setenv("ADDA_SENHA", "segredo")
+    monkeypatch.delitem(sys.modules, "adda.dashboard.wsgi", raising=False)
+    cliente = importlib.import_module("adda.dashboard.wsgi").server.test_client()
+    assert cliente.get("/").status_code == 401
+    assert cliente.get("/", auth=("adda", "segredo")).status_code == 200
 
 
 def test_porta_invalida_no_ambiente_so_afeta_o_dashboard(monkeypatch):
