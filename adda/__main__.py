@@ -73,7 +73,8 @@ def cmd_ablate(cfg, args):
 def cmd_update_data(cfg, args):
     from adda import dados
 
-    dados.atualizar(args.fontes, economatica_csv=args.economatica_csv)
+    dados.atualizar(args.fontes, economatica_csv=args.economatica_csv, cfg=cfg,
+                    aceitar_divergencias=args.aceitar_divergencias)
 
 
 def cmd_dashboard(cfg, args):
@@ -128,6 +129,8 @@ def montar_parser() -> argparse.ArgumentParser:
     p.add_argument("--fontes", nargs="+", default=["macro", "vix", "trends", "fatores"],
                    choices=["macro", "vix", "trends", "fatores", "economatica"])
     p.add_argument("--economatica-csv", help="pasta com os CSVs exportados da Economatica (para --fontes economatica)")
+    p.add_argument("--aceitar-divergencias", action="store_true",
+                   help="importa o export da Economatica mesmo que não bata com o snapshot em uso (registra em conferencia.md)")
     p.set_defaults(fn=cmd_update_data)
 
     p = sub.add_parser("dashboard", help="resultados, carteira do mês e simulação de g, teto e custo no navegador")
