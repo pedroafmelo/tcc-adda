@@ -1,0 +1,415 @@
+{
+  "baseline": [
+    {
+      "id": 0,
+      "rota": "baseline",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    \"\"\"Momentum 12m-1m (Jegadeesh-Titman): retorno acumulado dos últimos \n    12 meses, excluindo o mais recente (evitando efeito de reversão de curto prazo)\"\"\"\n\n\n    momentum_preco = (\n        panel.assign(\n            momentum_12_1 = lambda x: x.groupby(level=\"ativo\", as_index=False)[\n                \"preco\"\n            ].transform(lambda y: y.shift(1)/y.shift(12) - 1)\n        )\n    )\n\n    return momentum_preco[\"momentum_12_1\"]\n",
+      "justificativa": "Momentum de preço 12m-1m (Jegadeesh-Titman): ações que subiram mais nos últimos 12 meses (excluindo o mês mais recente) tendem a continuar subindo no curto prazo.",
+      "ic_medio": 0.07594579311147949,
+      "sharpe": 0.672207100812836,
+      "rodada": 0
+    },
+    {
+      "id": 1,
+      "rota": "baseline",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    \"\"\"Earnings yield: inverso do P/L. |EY| > 1 (P/L < 1 em módulo) vira NaN\n    -- mesmo raciocínio do corte de outlier do DL/PL em painel.py: P/L perto\n    de zero faz o inverso explodir, contaminando o z-score cross-sectional\n    do mês inteiro.\"\"\"\n\n    earnings_yield = 1 / panel[\"p_l\"]\n\n    earnings_yield = earnings_yield.where(earnings_yield.abs() <= 1)\n\n    return earnings_yield\n",
+      "justificativa": "Value (earnings yield = 1/P_L): ações mais baratas em relação ao lucro que geram tendem a ter retorno esperado maior.",
+      "ic_medio": 0.0016851692996948534,
+      "sharpe": -0.6185264365403501,
+      "rodada": 0
+    },
+    {
+      "id": 2,
+      "rota": "baseline",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    \"\"\"Size (efeito tamanho / small-cap premium): log do valor de mercado,\n    invertido -- empresas menores tendem a ter retorno esperado maior, então\n    o sinal precisa ser MAIOR pra empresas menores (`-log`, não `log` puro).\n    `valor_mercado` nunca é zero ou negativo nos dados reais (é sempre o\n    valor de mercado de uma empresa listada), então `log()` não corre risco\n    de `-inf`/erro por log de zero -- não precisa do mesmo tratamento de\n    outlier do value/ROE.\"\"\"\n    return -np.log(panel[\"valor_mercado\"])\n",
+      "justificativa": "Size: empresas menores tendem a ter retorno esperado maior que empresas grandes (small-cap premium).",
+      "ic_medio": 0.012747515178624633,
+      "sharpe": 0.7445401372605828,
+      "rodada": 0
+    },
+    {
+      "id": 3,
+      "rota": "baseline",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    \"\"\"Qualidade: ROE (retorno sobre patrimônio líquido). |ROE| > 100 vira\n    NaN -- mesmo raciocínio do corte de DL/PL e do earnings yield: ROE é\n    lucro líquido dividido por patrimônio líquido, então patrimônio perto de\n    zero faz a razão explodir (99% dos valores reais ficam abaixo de ~88;\n    acima de 100 é artefato de patrimônio quase nulo, não sinal econômico).\"\"\"\n    roe = panel[\"roe\"]\n    return roe.where(roe.abs() <= 100)\n",
+      "justificativa": "Qualidade (ROE): empresas mais rentáveis sobre o patrimônio líquido tendem a superar empresas menos rentáveis.",
+      "ic_medio": 0.010491681551159822,
+      "sharpe": -0.22155660826092008,
+      "rodada": 0
+    },
+    {
+      "id": 125,
+      "rota": "baseline",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    \"\"\"Variação percentual mensal do Google Trends do ticker -- a atenção \"sem\n    processamento\", como referência para medir se a atenção crua já tem poder\n    preditivo por si só, sem o que Structured/DSPy fazem em cima dela.\n\n    Substitui (2026-11-21) o nível bruto do Trends, que dependia da normalização\n    do Google pelo pico da janela da coleta (look-ahead): a variação relativa é\n    imune a essa escala. Usa `trends_ticker` (busca pelo código, ex. \"PETR4\"): o\n    sinal mais próximo de intenção de negociação de varejo. Metade das linhas\n    tem Trends 0 (volume baixo demais): 0 -> 0 é variação nula; 0 -> positivo\n    fica NaN (indefinido).\"\"\"\n    atencao = panel[\"trends_ticker\"]\n    anterior = atencao.groupby(level=\"ativo\").shift(1)\n    variacao = atencao.groupby(level=\"ativo\").pct_change(fill_method=None)\n    return variacao.mask((atencao == 0) & (anterior == 0), 0.0).replace([np.inf, -np.inf], np.nan)\n",
+      "justificativa": "Variação mensal da atenção do Google Trends pelo ticker, sem mais processamento -- referência pra medir se a atenção crua já tem poder preditivo por si só, sem o que Structured/DSPy fazem em cima dela.",
+      "ic_medio": -0.026714950128415724,
+      "sharpe": -1.5021982485373078,
+      "rodada": 0
+    }
+  ],
+  "structured": [
+    {
+      "id": 78,
+      "rota": "structured",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    df = panel.copy()\n    g = df.groupby('ativo')\n\n    # retorno mensal do ativo e da ptax (variável de câmbio, broadcast)\n    ret_ativo = g['preco'].pct_change()\n    ret_ptax = g['usd_brl_ptax'].pct_change()\n\n    tmp = pd.DataFrame({'ret_ativo': ret_ativo, 'ret_ptax': ret_ptax}, index=df.index)\n\n    # sensibilidade histórica (beta) do ativo ao câmbio: correlação móvel de 12 meses\n    fx_beta = tmp.groupby('ativo').apply(\n        lambda x: x['ret_ativo'].rolling(12, min_periods=6).corr(x['ret_ptax'])\n    )\n    fx_beta.index = fx_beta.index.droplevel(0) if isinstance(fx_beta.index, pd.MultiIndex) and fx_beta.index.nlevels > 2 else fx_beta.index\n    fx_beta = fx_beta.reindex(df.index)\n\n    # surpresa de atenção macro ao dólar: z-score temporal (janela passada, sem centralização)\n    dolar = df['trends_macro_dolar']\n    dolar_g = dolar.groupby('ativo')\n    dolar_mean = dolar_g.transform(lambda x: x.rolling(12, min_periods=6).mean().shift(1))\n    dolar_std = dolar_g.transform(lambda x: x.rolling(12, min_periods=6).std().shift(1))\n    dolar_z = (dolar - dolar_mean) / dolar_std.replace(0, np.nan)\n\n    feature = fx_beta * dolar_z\n    feature = feature.reindex(df.index)\n    feature.name = None\n    return feature\n",
+      "justificativa": "Quando a atenção macro ao dólar (trends_macro_dolar) dispara acima do seu próprio histórico — um sinal de regime de aversão/volatilidade cambial, não de intenção de negociar de um ativo específico — espera-se que o reposicionamento de investidores seja diferenciado conforme a sensibilidade histórica de cada ação ao câmbio (beta cambial via correlação móvel entre retorno do ativo e variação da PTAX): exportadoras e empresas endividadas em dólar com alta correlação histórica devem reagir mais fortemente a esse pico de atenção do que ativos domésticos, capturando uma migração de atenção macro-wide em fluxo idiossincrático diferenciado por exposição cambial.",
+      "ic_medio": 0.05273441316559709,
+      "sharpe": 1.2071273170903247,
+      "rodada": 2
+    },
+    {
+      "id": 75,
+      "rota": "structured",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    g = panel.groupby('ativo')\n\n    ticker = panel['trends_ticker']\n    mean_t = g['trends_ticker'].transform(lambda x: x.rolling(12, min_periods=6).mean())\n    std_t = g['trends_ticker'].transform(lambda x: x.rolling(12, min_periods=6).std())\n    z_ticker = (ticker - mean_t) / std_t.replace(0, np.nan)\n\n    receita = panel['receita_liquida']\n    receita_yoy = g['receita_liquida'].transform(lambda x: x / x.shift(12) - 1)\n    receita_yoy = receita_yoy.replace([np.inf, -np.inf], np.nan)\n\n    feature = z_ticker * receita_yoy\n\n    feature = feature.reindex(panel.index)\n    return feature\n",
+      "justificativa": "Interage a surpresa de atenção de intenção de negociar (z-score temporal de trends_ticker) com o crescimento real de receita líquida ano contra ano: um pico de busca pelo ticker que coincide com aceleração fundamentalista de receita sinaliza fluxo de compra de varejo apoiado em melhora de resultados (atenção 'confirmada' pelo fundamento), enquanto a mesma atenção sem suporte de receita (crescimento nulo ou negativo) indica especulação desancorada, distinguindo intenção de negociar sustentável de ruído especulativo.",
+      "ic_medio": 0.02039397412351112,
+      "sharpe": 1.0538190942027206,
+      "rodada": 2
+    },
+    {
+      "id": 85,
+      "rota": "structured",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    df = panel.sort_index()\n\n    selic = df['selic_meta']\n    ipca = df['ipca']\n\n    # proxy de taxa de juros real mensal: taxa de juros nominal mensalizada menos inflacao do mes\n    taxa_real = (selic / 12.0) - ipca\n\n    # choque de taxa real: variacao mes a mes (mesma leitura macro pra todos os ativos,\n    # mas calculada via groupby por seguranca de ordenacao temporal dentro de cada ativo)\n    choque_taxa_real = taxa_real.groupby(level='ativo').diff(1)\n\n    # surpresa de alavancagem propria do ativo: z-score temporal (janela movel de 12 meses,\n    # minimo 6 observacoes) da divida liquida sobre patrimonio, relativo ao proprio historico\n    lev = df['divida_liquida_patrimonio']\n\n    def _zscore(x):\n        media = x.rolling(12, min_periods=6).mean()\n        desvio = x.rolling(12, min_periods=6).std()\n        return (x - media) / desvio\n\n    lev_z = lev.groupby(level='ativo').apply(_zscore)\n    lev_z.index = lev_z.index.droplevel(0) if lev_z.index.nlevels > 2 else lev_z.index\n\n    # realinhar indices (groupby.apply pode duplicar o nivel 'ativo')\n    lev_z = lev_z.reindex(df.index)\n    choque_taxa_real = choque_taxa_real.reindex(df.index)\n\n    # sinal: quando a taxa de juros real sobe (choque positivo) justamente para empresas\n    # anormalmente endividadas frente ao proprio historico, espera-se penalizacao relativa\n    # (maior custo de servico da divida) -> sinal negativo; invertido quando a taxa real cai\n    feature = -1.0 * choque_taxa_real * lev_z\n\n    feature = feature.reindex(panel.index)\n    feature.name = 'juros_real_leverage_shock'\n    return feature\n",
+      "justificativa": "Um choque positivo na taxa de juros real (nivel nominal de politica monetaria mensalizado menos inflacao corrente, um sinal macro-wide de regime, nao de atencao de busca) deveria penalizar desproporcionalmente empresas que estao anormalmente endividadas frente ao proprio historico, pois o custo de servico da divida sobe relativamente mais para quem ja carrega alavancagem elevada; a interacao isola esse canal fundamentalista de fragilidade financeira amplificada por choque de taxa real, distinto de qualquer sinal baseado em atencao de busca ou em VIX.",
+      "ic_medio": 0.03246966812701787,
+      "sharpe": 1.0178442951445068,
+      "rodada": 2
+    },
+    {
+      "id": 34,
+      "rota": "structured",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    s = panel['trends_ticker']\n\n    def _streak(x):\n        x = x.sort_index()\n        mediana = x.rolling(12, min_periods=6).median()\n        acima = x > mediana\n        valido = mediana.notna()\n        grupo = (acima != acima.shift()).cumsum()\n        contagem = acima.groupby(grupo).cumcount() + 1\n        contagem = contagem.where(acima, 0)\n        contagem = contagem.where(valido, np.nan)\n        return contagem.astype(float)\n\n    out = s.groupby(level='ativo', group_keys=False).apply(_streak)\n    out = out.reindex(panel.index)\n    return -out\n",
+      "justificativa": "Mede a duração (em meses consecutivos) em que a intenção de negociação via checagem de cotação/home broker (trends_ticker) permanece acima da sua própria mediana recente de 12 meses — uma proxy de quanto tempo dura a fase de herding de varejo em curso, distinta de medir apenas o quão perto do pico a atenção está; quanto mais longa a sequência, mais avançado e potencialmente exaurido está o movimento de entrada de varejo, então o sinal é invertido para antecipar reversão de curto prazo no retorno de excesso quando o herding já se arrasta há muitos meses, e sugerir continuidade/acumulação de fluxo quando a sequência é curta.",
+      "ic_medio": 0.010032407598803958,
+      "sharpe": 0.8234015995943621,
+      "rodada": 1
+    },
+    {
+      "id": 71,
+      "rota": "structured",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    df = panel[['trends_ticker', 'vix']].copy()\n\n    def rolling_z(s, window=12, minp=6):\n        g = s.groupby(level='ativo')\n        m = g.transform(lambda x: x.rolling(window, min_periods=minp).mean())\n        sd = g.transform(lambda x: x.rolling(window, min_periods=minp).std())\n        return (s - m) / sd.replace(0, np.nan)\n\n    attn_z = rolling_z(df['trends_ticker'])\n    vix_z = rolling_z(df['vix'])\n\n    # regime de risco: vix_z negativo = apetite a risco (vix abaixo da propria historia)\n    # quando atencao sobe junto com apetite a risco (vix_z negativo), sinal positivo (fluxo comprador provavel)\n    # quando atencao sobe com vix_z positivo (aversao a risco), sinal negativo (provavel venda/panico)\n    feature = attn_z * (-vix_z)\n\n    feature = feature.reindex(panel.index)\n    return feature.astype(float)\n",
+      "justificativa": "Interage a surpresa de atenção própria do ticker (z-score temporal de trends_ticker) com o regime de aversão a risco medido pelo desvio do VIX em relação à sua própria história: picos de busca por intenção de negociar que ocorrem em regime de apetite a risco (VIX abaixo do normal) tendem a se converter em fluxo comprador de varejo, enquanto a mesma atenção sob VIX elevado reflete pânico/venda — a interação separa esses dois regimes que uma leitura isolada de atenção não capturaria.",
+      "ic_medio": 0.028404901447762858,
+      "sharpe": 0.6755509223866797,
+      "rodada": 2
+    },
+    {
+      "id": 12,
+      "rota": "structured",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    df = panel.sort_index()\n    # Choque de atenção setorial: variação mensal do termo setorial (contágio, não idiossincrático)\n    setor_shock = df['trends_setor'].groupby(level='ativo').pct_change(periods=1)\n    setor_shock = setor_shock.replace([np.inf, -np.inf], np.nan)\n    # Rank de qualidade fundamentalista (ROE) dentro de cada mês, centrado em zero\n    roe_rank = df['roe'].groupby(level='data').rank(pct=True) - 0.5\n    # Interação: choque de atenção setorial amplificado nos nomes de maior qualidade relativa\n    feature = setor_shock * roe_rank\n    feature = feature.reindex(panel.index)\n    return feature\n",
+      "justificativa": "Um choque de atenção setorial (variação de trends_setor) reflete contágio de busca que não diferencia ativos dentro do setor — pode vir de preço de commodity, notícia macro do subsetor, etc; ao interagir esse choque com o rank cross-sectional de ROE, a feature captura uma rotação de 'flight-to-quality' dentro do setor em alta de atenção, em que o fluxo de investidores de varejo atraídos pelo burburinho setorial tende a se concentrar desproporcionalmente nos nomes fundamentalmente mais sólidos, antecipando retorno de excesso idiossincrático nesses papéis.",
+      "ic_medio": 0.044385843641939676,
+      "sharpe": 0.49836163187671434,
+      "rodada": 1
+    },
+    {
+      "id": 73,
+      "rota": "structured",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    df = panel.copy()\n    g = df.groupby('ativo')\n\n    trend = g['trends_ticker']\n    roll_mean = trend.transform(lambda s: s.rolling(12, min_periods=6).mean())\n    roll_std = trend.transform(lambda s: s.rolling(12, min_periods=6).std())\n    attn_z = (df['trends_ticker'] - roll_mean) / roll_std.replace(0, np.nan)\n\n    turnover = df['volume_financeiro'] / df['valor_mercado'].replace(0, np.nan)\n    turnover = turnover.replace([np.inf, -np.inf], np.nan)\n\n    turn_g = turnover.groupby(df.index.get_level_values('ativo'))\n    turn_roll_mean = turn_g.transform(lambda s: s.rolling(12, min_periods=6).mean())\n    turn_roll_std = turn_g.transform(lambda s: s.rolling(12, min_periods=6).std())\n    turn_z = (turnover - turn_roll_mean) / turn_roll_std.replace(0, np.nan)\n\n    illiquidity = -turn_z\n\n    feature = attn_z * np.log1p(illiquidity.clip(lower=-2).fillna(0) + 2.01)\n\n    feature = feature.replace([np.inf, -np.inf], np.nan)\n    feature = feature.reindex(panel.index)\n    return feature\n",
+      "justificativa": "Captura a hipótese de difusão lenta de informação (Hong & Stein): uma surpresa de atenção de intenção de negociar (z-score temporal de trends_ticker) tem efeito preditivo amplificado quando o ativo está anormalmente ilíquido (turnover financeiro abaixo do seu próprio histórico), pois nesses casos a atenção de varejo leva mais tempo para se converter em volume e preço, sinalizando fluxo represado com maior potencial de deslocamento futuro do que em ativos líquidos onde a atenção já é rapidamente absorvida pelo mercado.",
+      "ic_medio": 0.014817067294035178,
+      "sharpe": 0.4677947454246259,
+      "rodada": 2
+    },
+    {
+      "id": 79,
+      "rota": "structured",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    juros = panel['trends_macro_juros']\n    pl = panel['p_l']\n\n    def _roll_mean(x):\n        return x.rolling(12, min_periods=6).mean()\n\n    def _roll_std(x):\n        return x.rolling(12, min_periods=6).std()\n\n    juros_mean = juros.groupby(level='ativo').transform(_roll_mean)\n    juros_std = juros.groupby(level='ativo').transform(_roll_std)\n\n    juros_z = (juros - juros_mean) / juros_std.replace(0, np.nan)\n\n    feature = -juros_z * pl\n    feature = feature.replace([np.inf, -np.inf], np.nan)\n    feature = feature.reindex(panel.index)\n    return feature",
+      "justificativa": "Quando a atenção macro a 'juros' dispara acima do seu próprio histórico — sinal de humor geral do mercado em relação à política monetária, não de intenção de negociar de um ativo específico — a sensibilidade de cada ação a esse choque de taxa de desconto deveria ser proporcional à sua 'duration' de equity, aproximada pelo P/L: ações de alto P/L (fluxos de caixa mais longos/growth) tendem a sofrer mais com expectativa de juros altos do que ações de baixo P/L (value), um efeito de duração amplificado pela atenção de varejo ao tema que nenhuma das duas variáveis isoladas capturaria.",
+      "ic_medio": 0.02343011011543558,
+      "sharpe": 0.431133192992876,
+      "rodada": 2
+    },
+    {
+      "id": 81,
+      "rota": "structured",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    panel = panel.sort_index()\n    grp = panel.groupby('ativo')\n\n    ipca = panel['ipca']\n    roll_mean = grp['ipca'].transform(lambda s: s.rolling(24, min_periods=12).mean())\n    roll_std = grp['ipca'].transform(lambda s: s.rolling(24, min_periods=12).std())\n    roll_std = roll_std.replace(0, np.nan)\n\n    ipca_surprise = (ipca - roll_mean) / roll_std\n\n    margem = panel['margem_liquida']\n\n    feature = ipca_surprise * margem\n\n    feature = feature.reindex(panel.index)\n    return feature\n",
+      "justificativa": "Uma surpresa inflacionária (IPCA acima do seu próprio histórico recente) deveria beneficiar relativamente empresas com maior poder de precificação, aproximado pela margem líquida — firmas de alta margem conseguem repassar custos e preservar rentabilidade, enquanto firmas de baixa margem sofrem compressão; a interação captura esse efeito de resiliência fundamentalista a choques macro de inflação que nem a surpresa de IPCA isolada (puramente macro, broadcast) nem a margem líquida isolada (estática) conseguiriam sinalizar sozinhas.",
+      "ic_medio": 0.055622402413411084,
+      "sharpe": 0.3514016100278471,
+      "rodada": 2
+    },
+    {
+      "id": 69,
+      "rota": "structured",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    g = panel.groupby('ativo')\n\n    trends_emp = panel['trends_empresa']\n    roll_mean = g['trends_empresa'].transform(lambda s: s.rolling(6, min_periods=3).mean())\n    roll_std = g['trends_empresa'].transform(lambda s: s.rolling(6, min_periods=3).std())\n\n    surprise = (trends_emp - roll_mean) / roll_std.replace(0, np.nan)\n\n    ret_3m = g['preco'].transform(lambda s: s.pct_change(3))\n\n    feature = surprise * (-ret_3m)\n\n    feature = feature.reindex(panel.index)\n    feature.name = 'news_attention_reversal'\n    return feature\n",
+      "justificativa": "Captura picos anormais de busca pelo nome da empresa (atenção de notícia, não necessariamente de intenção de negociar) que ocorrem justamente durante quedas recentes de preço — um padrão consistente com sobre-reação do investidor de varejo a más notícias, que tende a reverter nos meses seguintes; quando a atenção acompanha alta de preço, o sinal se torna negativo, indicando perseguição de momentum em vez de reversão.",
+      "ic_medio": 0.012385063302178298,
+      "sharpe": 0.2716081554845508,
+      "rodada": 2
+    }
+  ],
+  "dspy": [
+    {
+      "id": 41,
+      "rota": "dspy",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    def _zscore_temporal(x):\n        # z-score temporal por ativo (nunca cross-sectional), janela fixa e positiva,\n        # usa apenas dados até t (inclusive), sem look-ahead\n        roll_mean = x.rolling(12, min_periods=12).mean()\n        roll_std = x.rolling(12, min_periods=12).std()\n        z = (x - roll_mean) / roll_std\n        return z\n\n    infl_attention = panel['trends_macro_inflacao']\n    infl_zscore = (\n        infl_attention\n        .groupby(level='ativo', group_keys=False)\n        .apply(_zscore_temporal)\n    )\n\n    margem = panel['margem_liquida']\n\n    feature = infl_zscore * margem\n    feature = feature.replace([np.inf, -np.inf], np.nan)\n    feature = feature.reindex(panel.index)\n    feature.name = 'inflacao_anxiety_x_margem_liquida'\n    return feature",
+      "justificativa": "Um pico de atenção de busca por \"inflação\" acima do padrão histórico funciona como sinal de regime de ansiedade inflacionária do investidor de varejo; empresas com margem líquida elevada têm maior poder de repasse de custos (pricing power) e tendem a sofrer menos esse choque, enquanto empresas de margem baixa são penalizadas de forma desproporcional, antecipando diferenciação no retorno em excesso do mês seguinte dentro do mesmo regime macro.",
+      "ic_medio": 0.05429362271795457,
+      "sharpe": 1.597659435656441,
+      "rodada": 1
+    },
+    {
+      "id": 64,
+      "rota": "dspy",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    def _pct_change(s):\n        return s.pct_change()\n\n    def _roll_std(s, w):\n        return s.rolling(w, min_periods=w).std(ddof=0)\n\n    def _roll_mean(s, w):\n        return s.rolling(w, min_periods=w).mean()\n\n    preco = panel['preco']\n    crise = panel['trends_macro_crise']\n\n    # retorno mensal por ativo (sem look-ahead: pct_change só olha para trás)\n    ret = preco.groupby(level='ativo', group_keys=False).apply(_pct_change)\n\n    # volatilidade idiossincrática realizada: desvio-padrão móvel de 6 meses do retorno, por ativo\n    idio_vol = ret.groupby(level='ativo', group_keys=False).apply(lambda s: _roll_std(s, 6))\n\n    # anomalia (z-score temporal, por ativo) de atenção de pânico/aversão a risco do varejo\n    crise_mean = crise.groupby(level='ativo', group_keys=False).apply(lambda s: _roll_mean(s, 12))\n    crise_std = crise.groupby(level='ativo', group_keys=False).apply(lambda s: _roll_std(s, 12))\n    crise_z = (crise - crise_mean) / crise_std\n\n    feature = idio_vol * crise_z\n    feature = feature.replace([np.inf, -np.inf], np.nan)\n    feature = feature.reindex(panel.index)\n    feature.name = 'idio_vol_x_crise_attention'\n    return feature",
+      "justificativa": "Quando a atenção de busca por \"crise\"/\"recessão\" dispara acima do próprio padrão histórico — sinal de regime de pânico do investidor de varejo —, ativos com maior volatilidade idiossincrática realizada (risco próprio, não alavancagem nem liquidez) tendem a sofrer fuga de fluxo desproporcional nesse rotation para qualidade, antecipando retorno em excesso negativo no mês seguinte; na ausência desse choque de aversão a risco, a volatilidade idiossincrática isolada não deveria carregar o mesmo sinal direcional.",
+      "ic_medio": 0.07599232742658563,
+      "sharpe": 1.064424133823594,
+      "rodada": 1
+    },
+    {
+      "id": 59,
+      "rota": "dspy",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    def _pct_change_12(s):\n        # crescimento YoY (12 meses), sempre olhando só pro passado dentro do grupo\n        return s.pct_change(periods=12)\n\n    def _diff_12(s):\n        # variação em pontos percentuais da margem líquida vs. 12 meses atrás\n        return s.diff(periods=12)\n\n    receita_growth = (\n        panel['receita_liquida']\n        .groupby(level='ativo', group_keys=False)\n        .apply(_pct_change_12)\n    )\n\n    margem_change = (\n        panel['margem_liquida']\n        .groupby(level='ativo', group_keys=False)\n        .apply(_diff_12)\n    )\n\n    # sinal de alavancagem operacional: crescimento de receita amplificado\n    # (ou atenuado/invertido) pela expansão (ou contração) de margem no mesmo período\n    feature = receita_growth * margem_change\n\n    feature = feature.replace([np.inf, -np.inf], np.nan)\n    feature = feature.reindex(panel.index)\n    feature.name = 'alavancagem_operacional_receita_margem'\n    return feature",
+      "justificativa": "Crescimento de receita líquida acompanhado de expansão simultânea de margem líquida sinaliza alavancagem operacional genuína — o lucro tende a acelerar mais do que a soma dos dois efeitos isolados sugere, e esse ganho de eficiência ainda não totalmente precificado deveria antecipar retorno em excesso positivo; quando receita cresce mas a margem se deteriora (ou vice-versa), a divergência indica fragilidade fundamentalista e atenua ou reverte o sinal.",
+      "ic_medio": 0.01622701777712301,
+      "sharpe": 0.9851300137533441,
+      "rodada": 1
+    },
+    {
+      "id": 55,
+      "rota": "dspy",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    # crescimento de 12 meses da receita líquida (fluxo fundamentalista),\n    # sempre dentro do grupo por ativo antes de qualquer operação temporal\n    receita_growth = (\n        panel['receita_liquida']\n        .groupby(level='ativo')\n        .pct_change(periods=12)\n    )\n\n    # crescimento de 12 meses da capitalização de mercado (nível de precificação),\n    # mesma regra: groupby antes do pct_change, janela positiva e explícita\n    mktcap_growth = (\n        panel['valor_mercado']\n        .groupby(level='ativo')\n        .pct_change(periods=12)\n    )\n\n    # divergência: receita crescendo mais rápido que a precificação de mercado\n    # sugere crescimento fundamentalista ainda não reconhecido pelo mercado\n    feature = receita_growth - mktcap_growth\n\n    # tratar explosões numéricas (base perto de zero/negativa) como ausência de sinal\n    feature = feature.replace([np.inf, -np.inf], np.nan)\n\n    # garantir cobertura exata do índice do painel, com NaN onde não houver dado suficiente\n    feature = feature.reindex(panel.index)\n    feature.name = 'divergencia_crescimento_receita_vs_valor_mercado'\n    return feature",
+      "justificativa": "Quando a receita líquida cresce mais rápido do que a capitalização de mercado em uma janela de 12 meses, a empresa está entregando crescimento fundamentalista genuíno que o mercado ainda não precificou totalmente (múltiplo implícito em compressão), antecipando retorno em excesso positivo por reprecificação; quando a capitalização cresce mais rápido que a receita, o mercado está pagando por otimismo acima da entrega fundamentalista, sinalizando risco de correção negativa no retorno do mês seguinte.",
+      "ic_medio": 0.02276586515641732,
+      "sharpe": 0.921840476159773,
+      "rodada": 1
+    },
+    {
+      "id": 45,
+      "rota": "dspy",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    def _zscore_temporal(s):\n        media = s.rolling(12, min_periods=6).mean()\n        desvio = s.rolling(12, min_periods=6).std()\n        z = (s - media) / desvio\n        return z\n\n    ticker_z = (\n        panel['trends_ticker']\n        .groupby(level='ativo', group_keys=False)\n        .apply(_zscore_temporal)\n    )\n\n    pvpa = panel['p_vpa']\n\n    # produto invertido: atenção idiossincrática alta + valuation alto -> sinal muito negativo\n    # (hype especulativo em ativo caro, esperando reversão no retorno em excesso)\n    feature = -(ticker_z * pvpa)\n\n    feature = feature.replace([np.inf, -np.inf], np.nan)\n    feature = feature.reindex(panel.index)\n    feature.name = 'hype_ticker_valuation_reversao'\n    return feature",
+      "justificativa": "Quando a busca idiossincrática pelo ticker (intenção de negociar, não contágio setorial) sobe acima do seu próprio padrão histórico justamente em ativos já caros (alto P/VPA), isso é consistente com atenção especulativa de varejo \"perseguindo hype\" em uma ação sobrevalorizada, sinalizando maior probabilidade de reversão e retorno em excesso negativo no mês seguinte; a ausência dessa confirmação de atenção mantém o sinal neutro.",
+      "ic_medio": -0.013088211207625445,
+      "sharpe": 0.7850082667215471,
+      "rodada": 1
+    },
+    {
+      "id": 35,
+      "rota": "dspy",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    def _growth_3m(s):\n        # média móvel de 3 meses para suavizar ruído mensal\n        roll = s.rolling(3, min_periods=3).mean()\n        # crescimento vs. a mesma média 3 meses atrás (olhando só para o passado)\n        return roll / roll.shift(3) - 1\n\n    attn_growth = (\n        panel['trends_empresa']\n        .groupby(level='ativo', group_keys=False)\n        .apply(_growth_3m)\n    )\n    vol_growth = (\n        panel['volume_financeiro']\n        .groupby(level='ativo', group_keys=False)\n        .apply(_growth_3m)\n    )\n\n    feature = attn_growth - vol_growth\n    feature = feature.replace([np.inf, -np.inf], np.nan)\n    feature = feature.reindex(panel.index)\n    feature.name = 'atencao_notica_vs_volume_financeiro'\n    return feature",
+      "justificativa": "Quando o crescimento da atenção por notícia/evento (`trends_empresa`) supera o crescimento do volume financeiro efetivamente negociado, isso indica um represamento de interesse do investidor de varejo que ainda não se converteu em ordens de compra/venda — um sinal antecipatório de que o fluxo de negociação (e o retorno associado) deve se ajustar nos meses seguintes para \"alcançar\" a atenção já manifestada.",
+      "ic_medio": 0.009966580836264137,
+      "sharpe": 0.6452954998060604,
+      "rodada": 1
+    },
+    {
+      "id": 50,
+      "rota": "dspy",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    def _cum_inflation(s):\n        # inflação acumulada em 12 meses: produto de (1 + ipca/100) - 1,\n        # janela positiva e explícita, sem center, sem olhar pro futuro\n        factor = 1 + (s / 100.0)\n        rolled_prod = factor.rolling(12, min_periods=12).apply(\n            lambda x: np.prod(x), raw=True\n        )\n        return rolled_prod - 1\n\n    # crescimento nominal de receita em 12 meses, agrupado por ativo antes\n    # de qualquer operação temporal (pct_change usa shift internamente)\n    receita_growth = (\n        panel.groupby(level='ativo')['receita_liquida'].pct_change(12)\n    )\n\n    # inflação acumulada em 12 meses, também agrupada por ativo antes do rolling\n    ipca_cum12 = (\n        panel.groupby(level='ativo', group_keys=False)['ipca']\n        .apply(_cum_inflation)\n    )\n\n    # crescimento real de receita = desconta a inflação acumulada do período\n    real_growth = (1 + receita_growth) / (1 + ipca_cum12) - 1\n    real_growth = real_growth.replace([np.inf, -np.inf], np.nan)\n\n    # earnings yield (inverso do P/L) como proxy de valuation barato/caro\n    earning_yield = 1 / panel['p_l']\n    earning_yield = earning_yield.replace([np.inf, -np.inf], np.nan)\n\n    # interação GARP: crescimento real genuíno ponderado por valuation barato\n    feature = real_growth * earning_yield\n\n    feature = feature.reindex(panel.index)\n    feature.name = 'garp_crescimento_real_x_earning_yield'\n    return feature",
+      "justificativa": "Crescimento real de receita (deflacionado pela inflação acumulada em 12 meses) combinado com earnings yield elevado captura um sinal fundamentalista clássico de \"growth at a reasonable price\": empresas que entregam crescimento genuíno acima da inflação e ainda negociam baratas tendem a ser re-precificadas para cima, um canal distinto de qualquer atenção de busca, regime macro-humor ou aversão a risco já explorado nesta rodada.",
+      "ic_medio": 0.017909808978523664,
+      "sharpe": 0.5892254927018339,
+      "rodada": 1
+    },
+    {
+      "id": 44,
+      "rota": "dspy",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    # Crescimento YoY de receita líquida (fluxo fundamentalista), point-in-time\n    receita = panel['receita_liquida']\n    growth = receita.groupby(level='ativo').pct_change(12)\n    growth = growth.replace([np.inf, -np.inf], np.nan)\n\n    # Z-score temporal (por ativo, nunca cross-sectional) da atenção por notícia/evento\n    trends_empresa = panel['trends_empresa']\n    g = trends_empresa.groupby(level='ativo')\n    roll_mean = g.transform(lambda x: x.rolling(12, min_periods=6).mean())\n    roll_std = g.transform(lambda x: x.rolling(12, min_periods=6).std())\n    zscore_attention = (trends_empresa - roll_mean) / roll_std\n    zscore_attention = zscore_attention.replace([np.inf, -np.inf], np.nan)\n\n    # Interação: confirmação midiática do earnings momentum\n    feature = growth * zscore_attention\n    feature = feature.replace([np.inf, -np.inf], np.nan)\n    feature = feature.reindex(panel.index)\n    feature.name = 'earnings_momentum_confirmado_por_atencao_noticia'\n    return feature",
+      "justificativa": "Crescimento de receita líquida acompanhado por um pico anormal de atenção de busca por notícia/evento (`trends_empresa`, não intenção de negociar) sinaliza que uma mudança fundamentalista genuína está sendo digerida pelo mercado via cobertura midiática, antecipando retorno em excesso positivo; quando fundamentos e atenção divergem, a confirmação é mais fraca, reduzindo o poder preditivo do sinal isolado de earnings.",
+      "ic_medio": -0.011800426106740439,
+      "sharpe": 0.6098467732888462,
+      "rodada": 1
+    },
+    {
+      "id": 116,
+      "rota": "dspy",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    eps = 1e-6\n    window_corr = 12\n    min_periods_corr = 6\n    window_shock = 6\n    min_periods_shock = 3\n\n    df = panel[['preco', 'usd_brl_ptax', 'trends_macro_dolar']].copy()\n    df = df.sort_index(level=['ativo', 'data'])\n\n    # Retorno mensal do ativo e variação do câmbio, sempre agrupados por ativo\n    # antes de qualquer operação temporal (point-in-time, sem look-ahead).\n    ret = df.groupby(level='ativo')['preco'].pct_change()\n    usd_change = df.groupby(level='ativo')['usd_brl_ptax'].pct_change()\n\n    tmp = pd.DataFrame({'ret': ret, 'usd_change': usd_change})\n\n    # Sensibilidade cambial \"revelada\": correlação rolling, por ativo, entre\n    # retorno do papel e variação do dólar. Positiva = historicamente se\n    # beneficia de dólar alto (ex.: exportador/commodity); negativa = sofre.\n    fx_sensitivity = tmp.groupby(level='ativo', group_keys=False).apply(\n        lambda g: g['ret'].rolling(window_corr, min_periods=min_periods_corr).corr(g['usd_change'])\n    )\n\n    # Choque de atenção macro ao dólar: desvio padronizado da busca atual em\n    # relação à própria média/desvio recentes (ASVI cambial), por ativo\n    # (embora a coluna seja broadcast, respeita-se o padrão de agrupar antes\n    # do rolling). Suaviza divisão por desvio quase-zero com +eps.\n    roll_mean = df.groupby(level='ativo')['trends_macro_dolar'].transform(\n        lambda s: s.rolling(window_shock, min_periods=min_periods_shock).mean()\n    )\n    roll_std = df.groupby(level='ativo')['trends_macro_dolar'].transform(\n        lambda s: s.rolling(window_shock, min_periods=min_periods_shock).std()\n    )\n    shock = (df['trends_macro_dolar'] - roll_mean) / (roll_std + eps)\n\n    feature = fx_sensitivity * shock\n\n    out = feature.reindex(panel.index)\n    out.name = 'fx_sensitivity_x_dolar_attention_shock'\n\n    return out",
+      "justificativa": "Um choque anormal de atenção de varejo a \"dólar\" funciona como sinal de regime cambial, e cruzá-lo com a sensibilidade cambial revelada de cada ativo (correlação histórica entre seu retorno e a variação do USD/BRL) diferencia beneficiários de desvalorização (exportadores/commodities) de prejudicados (importadores/consumo doméstico), capturando um canal de transmissão de humor macro para retorno diferenciado por exposição cambial que nenhuma das duas variáveis isoladamente revelaria — distinto do canal de iliquidez/fuga-para-liquidez já explorado com `trends_macro_dolar` no pool.",
+      "ic_medio": 0.021242514880275704,
+      "sharpe": 0.5676472105019605,
+      "rodada": 2
+    },
+    {
+      "id": 36,
+      "rota": "dspy",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    # Média simples dos termos macro no mesmo mês (combinação de colunas na mesma linha,\n    # não é normalização cross-sectional entre ativos).\n    macro_cols = [c for c in panel.columns if c.startswith('trends_macro_')]\n    macro_media = panel[macro_cols].mean(axis=1)\n\n    window = 12\n    min_periods = 6\n\n    def _zscore_temporal(s):\n        roll_mean = s.rolling(window, min_periods=min_periods).mean()\n        roll_std = s.rolling(window, min_periods=min_periods).std()\n        z = (s - roll_mean) / roll_std\n        return z\n\n    setor_z = (\n        panel['trends_setor']\n        .groupby(level='ativo', group_keys=False)\n        .apply(_zscore_temporal)\n    )\n\n    macro_z = (\n        macro_media\n        .groupby(level='ativo', group_keys=False)\n        .apply(_zscore_temporal)\n    )\n\n    feature = setor_z - macro_z\n    feature = feature.replace([np.inf, -np.inf], np.nan)\n    feature = feature.reindex(panel.index)\n    feature.name = 'atencao_setorial_liquida_de_humor_macro'\n    return feature",
+      "justificativa": "Isola o contágio setorial genuíno de atenção (pico idiossincrático em `trends_setor` acima do seu próprio padrão histórico) do efeito de humor geral do mercado medido pelos termos macro (aversão a risco/regime), evitando que o sinal setorial esteja apenas recapturando um movimento macro-wide; atenção setorial anormal líquida de regime deveria antecipar movimento correlacionado dentro do subsetor que ainda não se refletiu no preço.",
+      "ic_medio": 0.02696593934068213,
+      "sharpe": 0.500197958423431,
+      "rodada": 1
+    }
+  ],
+  "combined": [
+    {
+      "id": 78,
+      "rota": "structured",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    df = panel.copy()\n    g = df.groupby('ativo')\n\n    # retorno mensal do ativo e da ptax (variável de câmbio, broadcast)\n    ret_ativo = g['preco'].pct_change()\n    ret_ptax = g['usd_brl_ptax'].pct_change()\n\n    tmp = pd.DataFrame({'ret_ativo': ret_ativo, 'ret_ptax': ret_ptax}, index=df.index)\n\n    # sensibilidade histórica (beta) do ativo ao câmbio: correlação móvel de 12 meses\n    fx_beta = tmp.groupby('ativo').apply(\n        lambda x: x['ret_ativo'].rolling(12, min_periods=6).corr(x['ret_ptax'])\n    )\n    fx_beta.index = fx_beta.index.droplevel(0) if isinstance(fx_beta.index, pd.MultiIndex) and fx_beta.index.nlevels > 2 else fx_beta.index\n    fx_beta = fx_beta.reindex(df.index)\n\n    # surpresa de atenção macro ao dólar: z-score temporal (janela passada, sem centralização)\n    dolar = df['trends_macro_dolar']\n    dolar_g = dolar.groupby('ativo')\n    dolar_mean = dolar_g.transform(lambda x: x.rolling(12, min_periods=6).mean().shift(1))\n    dolar_std = dolar_g.transform(lambda x: x.rolling(12, min_periods=6).std().shift(1))\n    dolar_z = (dolar - dolar_mean) / dolar_std.replace(0, np.nan)\n\n    feature = fx_beta * dolar_z\n    feature = feature.reindex(df.index)\n    feature.name = None\n    return feature\n",
+      "justificativa": "Quando a atenção macro ao dólar (trends_macro_dolar) dispara acima do seu próprio histórico — um sinal de regime de aversão/volatilidade cambial, não de intenção de negociar de um ativo específico — espera-se que o reposicionamento de investidores seja diferenciado conforme a sensibilidade histórica de cada ação ao câmbio (beta cambial via correlação móvel entre retorno do ativo e variação da PTAX): exportadoras e empresas endividadas em dólar com alta correlação histórica devem reagir mais fortemente a esse pico de atenção do que ativos domésticos, capturando uma migração de atenção macro-wide em fluxo idiossincrático diferenciado por exposição cambial.",
+      "ic_medio": 0.05273441316559709,
+      "sharpe": 1.2071273170903247,
+      "rodada": 2
+    },
+    {
+      "id": 75,
+      "rota": "structured",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    g = panel.groupby('ativo')\n\n    ticker = panel['trends_ticker']\n    mean_t = g['trends_ticker'].transform(lambda x: x.rolling(12, min_periods=6).mean())\n    std_t = g['trends_ticker'].transform(lambda x: x.rolling(12, min_periods=6).std())\n    z_ticker = (ticker - mean_t) / std_t.replace(0, np.nan)\n\n    receita = panel['receita_liquida']\n    receita_yoy = g['receita_liquida'].transform(lambda x: x / x.shift(12) - 1)\n    receita_yoy = receita_yoy.replace([np.inf, -np.inf], np.nan)\n\n    feature = z_ticker * receita_yoy\n\n    feature = feature.reindex(panel.index)\n    return feature\n",
+      "justificativa": "Interage a surpresa de atenção de intenção de negociar (z-score temporal de trends_ticker) com o crescimento real de receita líquida ano contra ano: um pico de busca pelo ticker que coincide com aceleração fundamentalista de receita sinaliza fluxo de compra de varejo apoiado em melhora de resultados (atenção 'confirmada' pelo fundamento), enquanto a mesma atenção sem suporte de receita (crescimento nulo ou negativo) indica especulação desancorada, distinguindo intenção de negociar sustentável de ruído especulativo.",
+      "ic_medio": 0.02039397412351112,
+      "sharpe": 1.0538190942027206,
+      "rodada": 2
+    },
+    {
+      "id": 85,
+      "rota": "structured",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    df = panel.sort_index()\n\n    selic = df['selic_meta']\n    ipca = df['ipca']\n\n    # proxy de taxa de juros real mensal: taxa de juros nominal mensalizada menos inflacao do mes\n    taxa_real = (selic / 12.0) - ipca\n\n    # choque de taxa real: variacao mes a mes (mesma leitura macro pra todos os ativos,\n    # mas calculada via groupby por seguranca de ordenacao temporal dentro de cada ativo)\n    choque_taxa_real = taxa_real.groupby(level='ativo').diff(1)\n\n    # surpresa de alavancagem propria do ativo: z-score temporal (janela movel de 12 meses,\n    # minimo 6 observacoes) da divida liquida sobre patrimonio, relativo ao proprio historico\n    lev = df['divida_liquida_patrimonio']\n\n    def _zscore(x):\n        media = x.rolling(12, min_periods=6).mean()\n        desvio = x.rolling(12, min_periods=6).std()\n        return (x - media) / desvio\n\n    lev_z = lev.groupby(level='ativo').apply(_zscore)\n    lev_z.index = lev_z.index.droplevel(0) if lev_z.index.nlevels > 2 else lev_z.index\n\n    # realinhar indices (groupby.apply pode duplicar o nivel 'ativo')\n    lev_z = lev_z.reindex(df.index)\n    choque_taxa_real = choque_taxa_real.reindex(df.index)\n\n    # sinal: quando a taxa de juros real sobe (choque positivo) justamente para empresas\n    # anormalmente endividadas frente ao proprio historico, espera-se penalizacao relativa\n    # (maior custo de servico da divida) -> sinal negativo; invertido quando a taxa real cai\n    feature = -1.0 * choque_taxa_real * lev_z\n\n    feature = feature.reindex(panel.index)\n    feature.name = 'juros_real_leverage_shock'\n    return feature\n",
+      "justificativa": "Um choque positivo na taxa de juros real (nivel nominal de politica monetaria mensalizado menos inflacao corrente, um sinal macro-wide de regime, nao de atencao de busca) deveria penalizar desproporcionalmente empresas que estao anormalmente endividadas frente ao proprio historico, pois o custo de servico da divida sobe relativamente mais para quem ja carrega alavancagem elevada; a interacao isola esse canal fundamentalista de fragilidade financeira amplificada por choque de taxa real, distinto de qualquer sinal baseado em atencao de busca ou em VIX.",
+      "ic_medio": 0.03246966812701787,
+      "sharpe": 1.0178442951445068,
+      "rodada": 2
+    },
+    {
+      "id": 34,
+      "rota": "structured",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    s = panel['trends_ticker']\n\n    def _streak(x):\n        x = x.sort_index()\n        mediana = x.rolling(12, min_periods=6).median()\n        acima = x > mediana\n        valido = mediana.notna()\n        grupo = (acima != acima.shift()).cumsum()\n        contagem = acima.groupby(grupo).cumcount() + 1\n        contagem = contagem.where(acima, 0)\n        contagem = contagem.where(valido, np.nan)\n        return contagem.astype(float)\n\n    out = s.groupby(level='ativo', group_keys=False).apply(_streak)\n    out = out.reindex(panel.index)\n    return -out\n",
+      "justificativa": "Mede a duração (em meses consecutivos) em que a intenção de negociação via checagem de cotação/home broker (trends_ticker) permanece acima da sua própria mediana recente de 12 meses — uma proxy de quanto tempo dura a fase de herding de varejo em curso, distinta de medir apenas o quão perto do pico a atenção está; quanto mais longa a sequência, mais avançado e potencialmente exaurido está o movimento de entrada de varejo, então o sinal é invertido para antecipar reversão de curto prazo no retorno de excesso quando o herding já se arrasta há muitos meses, e sugerir continuidade/acumulação de fluxo quando a sequência é curta.",
+      "ic_medio": 0.010032407598803958,
+      "sharpe": 0.8234015995943621,
+      "rodada": 1
+    },
+    {
+      "id": 71,
+      "rota": "structured",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    df = panel[['trends_ticker', 'vix']].copy()\n\n    def rolling_z(s, window=12, minp=6):\n        g = s.groupby(level='ativo')\n        m = g.transform(lambda x: x.rolling(window, min_periods=minp).mean())\n        sd = g.transform(lambda x: x.rolling(window, min_periods=minp).std())\n        return (s - m) / sd.replace(0, np.nan)\n\n    attn_z = rolling_z(df['trends_ticker'])\n    vix_z = rolling_z(df['vix'])\n\n    # regime de risco: vix_z negativo = apetite a risco (vix abaixo da propria historia)\n    # quando atencao sobe junto com apetite a risco (vix_z negativo), sinal positivo (fluxo comprador provavel)\n    # quando atencao sobe com vix_z positivo (aversao a risco), sinal negativo (provavel venda/panico)\n    feature = attn_z * (-vix_z)\n\n    feature = feature.reindex(panel.index)\n    return feature.astype(float)\n",
+      "justificativa": "Interage a surpresa de atenção própria do ticker (z-score temporal de trends_ticker) com o regime de aversão a risco medido pelo desvio do VIX em relação à sua própria história: picos de busca por intenção de negociar que ocorrem em regime de apetite a risco (VIX abaixo do normal) tendem a se converter em fluxo comprador de varejo, enquanto a mesma atenção sob VIX elevado reflete pânico/venda — a interação separa esses dois regimes que uma leitura isolada de atenção não capturaria.",
+      "ic_medio": 0.028404901447762858,
+      "sharpe": 0.6755509223866797,
+      "rodada": 2
+    },
+    {
+      "id": 12,
+      "rota": "structured",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    df = panel.sort_index()\n    # Choque de atenção setorial: variação mensal do termo setorial (contágio, não idiossincrático)\n    setor_shock = df['trends_setor'].groupby(level='ativo').pct_change(periods=1)\n    setor_shock = setor_shock.replace([np.inf, -np.inf], np.nan)\n    # Rank de qualidade fundamentalista (ROE) dentro de cada mês, centrado em zero\n    roe_rank = df['roe'].groupby(level='data').rank(pct=True) - 0.5\n    # Interação: choque de atenção setorial amplificado nos nomes de maior qualidade relativa\n    feature = setor_shock * roe_rank\n    feature = feature.reindex(panel.index)\n    return feature\n",
+      "justificativa": "Um choque de atenção setorial (variação de trends_setor) reflete contágio de busca que não diferencia ativos dentro do setor — pode vir de preço de commodity, notícia macro do subsetor, etc; ao interagir esse choque com o rank cross-sectional de ROE, a feature captura uma rotação de 'flight-to-quality' dentro do setor em alta de atenção, em que o fluxo de investidores de varejo atraídos pelo burburinho setorial tende a se concentrar desproporcionalmente nos nomes fundamentalmente mais sólidos, antecipando retorno de excesso idiossincrático nesses papéis.",
+      "ic_medio": 0.044385843641939676,
+      "sharpe": 0.49836163187671434,
+      "rodada": 1
+    },
+    {
+      "id": 73,
+      "rota": "structured",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    df = panel.copy()\n    g = df.groupby('ativo')\n\n    trend = g['trends_ticker']\n    roll_mean = trend.transform(lambda s: s.rolling(12, min_periods=6).mean())\n    roll_std = trend.transform(lambda s: s.rolling(12, min_periods=6).std())\n    attn_z = (df['trends_ticker'] - roll_mean) / roll_std.replace(0, np.nan)\n\n    turnover = df['volume_financeiro'] / df['valor_mercado'].replace(0, np.nan)\n    turnover = turnover.replace([np.inf, -np.inf], np.nan)\n\n    turn_g = turnover.groupby(df.index.get_level_values('ativo'))\n    turn_roll_mean = turn_g.transform(lambda s: s.rolling(12, min_periods=6).mean())\n    turn_roll_std = turn_g.transform(lambda s: s.rolling(12, min_periods=6).std())\n    turn_z = (turnover - turn_roll_mean) / turn_roll_std.replace(0, np.nan)\n\n    illiquidity = -turn_z\n\n    feature = attn_z * np.log1p(illiquidity.clip(lower=-2).fillna(0) + 2.01)\n\n    feature = feature.replace([np.inf, -np.inf], np.nan)\n    feature = feature.reindex(panel.index)\n    return feature\n",
+      "justificativa": "Captura a hipótese de difusão lenta de informação (Hong & Stein): uma surpresa de atenção de intenção de negociar (z-score temporal de trends_ticker) tem efeito preditivo amplificado quando o ativo está anormalmente ilíquido (turnover financeiro abaixo do seu próprio histórico), pois nesses casos a atenção de varejo leva mais tempo para se converter em volume e preço, sinalizando fluxo represado com maior potencial de deslocamento futuro do que em ativos líquidos onde a atenção já é rapidamente absorvida pelo mercado.",
+      "ic_medio": 0.014817067294035178,
+      "sharpe": 0.4677947454246259,
+      "rodada": 2
+    },
+    {
+      "id": 79,
+      "rota": "structured",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    juros = panel['trends_macro_juros']\n    pl = panel['p_l']\n\n    def _roll_mean(x):\n        return x.rolling(12, min_periods=6).mean()\n\n    def _roll_std(x):\n        return x.rolling(12, min_periods=6).std()\n\n    juros_mean = juros.groupby(level='ativo').transform(_roll_mean)\n    juros_std = juros.groupby(level='ativo').transform(_roll_std)\n\n    juros_z = (juros - juros_mean) / juros_std.replace(0, np.nan)\n\n    feature = -juros_z * pl\n    feature = feature.replace([np.inf, -np.inf], np.nan)\n    feature = feature.reindex(panel.index)\n    return feature",
+      "justificativa": "Quando a atenção macro a 'juros' dispara acima do seu próprio histórico — sinal de humor geral do mercado em relação à política monetária, não de intenção de negociar de um ativo específico — a sensibilidade de cada ação a esse choque de taxa de desconto deveria ser proporcional à sua 'duration' de equity, aproximada pelo P/L: ações de alto P/L (fluxos de caixa mais longos/growth) tendem a sofrer mais com expectativa de juros altos do que ações de baixo P/L (value), um efeito de duração amplificado pela atenção de varejo ao tema que nenhuma das duas variáveis isoladas capturaria.",
+      "ic_medio": 0.02343011011543558,
+      "sharpe": 0.431133192992876,
+      "rodada": 2
+    },
+    {
+      "id": 81,
+      "rota": "structured",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    panel = panel.sort_index()\n    grp = panel.groupby('ativo')\n\n    ipca = panel['ipca']\n    roll_mean = grp['ipca'].transform(lambda s: s.rolling(24, min_periods=12).mean())\n    roll_std = grp['ipca'].transform(lambda s: s.rolling(24, min_periods=12).std())\n    roll_std = roll_std.replace(0, np.nan)\n\n    ipca_surprise = (ipca - roll_mean) / roll_std\n\n    margem = panel['margem_liquida']\n\n    feature = ipca_surprise * margem\n\n    feature = feature.reindex(panel.index)\n    return feature\n",
+      "justificativa": "Uma surpresa inflacionária (IPCA acima do seu próprio histórico recente) deveria beneficiar relativamente empresas com maior poder de precificação, aproximado pela margem líquida — firmas de alta margem conseguem repassar custos e preservar rentabilidade, enquanto firmas de baixa margem sofrem compressão; a interação captura esse efeito de resiliência fundamentalista a choques macro de inflação que nem a surpresa de IPCA isolada (puramente macro, broadcast) nem a margem líquida isolada (estática) conseguiriam sinalizar sozinhas.",
+      "ic_medio": 0.055622402413411084,
+      "sharpe": 0.3514016100278471,
+      "rodada": 2
+    },
+    {
+      "id": 69,
+      "rota": "structured",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    g = panel.groupby('ativo')\n\n    trends_emp = panel['trends_empresa']\n    roll_mean = g['trends_empresa'].transform(lambda s: s.rolling(6, min_periods=3).mean())\n    roll_std = g['trends_empresa'].transform(lambda s: s.rolling(6, min_periods=3).std())\n\n    surprise = (trends_emp - roll_mean) / roll_std.replace(0, np.nan)\n\n    ret_3m = g['preco'].transform(lambda s: s.pct_change(3))\n\n    feature = surprise * (-ret_3m)\n\n    feature = feature.reindex(panel.index)\n    feature.name = 'news_attention_reversal'\n    return feature\n",
+      "justificativa": "Captura picos anormais de busca pelo nome da empresa (atenção de notícia, não necessariamente de intenção de negociar) que ocorrem justamente durante quedas recentes de preço — um padrão consistente com sobre-reação do investidor de varejo a más notícias, que tende a reverter nos meses seguintes; quando a atenção acompanha alta de preço, o sinal se torna negativo, indicando perseguição de momentum em vez de reversão.",
+      "ic_medio": 0.012385063302178298,
+      "sharpe": 0.2716081554845508,
+      "rodada": 2
+    },
+    {
+      "id": 41,
+      "rota": "dspy",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    def _zscore_temporal(x):\n        # z-score temporal por ativo (nunca cross-sectional), janela fixa e positiva,\n        # usa apenas dados até t (inclusive), sem look-ahead\n        roll_mean = x.rolling(12, min_periods=12).mean()\n        roll_std = x.rolling(12, min_periods=12).std()\n        z = (x - roll_mean) / roll_std\n        return z\n\n    infl_attention = panel['trends_macro_inflacao']\n    infl_zscore = (\n        infl_attention\n        .groupby(level='ativo', group_keys=False)\n        .apply(_zscore_temporal)\n    )\n\n    margem = panel['margem_liquida']\n\n    feature = infl_zscore * margem\n    feature = feature.replace([np.inf, -np.inf], np.nan)\n    feature = feature.reindex(panel.index)\n    feature.name = 'inflacao_anxiety_x_margem_liquida'\n    return feature",
+      "justificativa": "Um pico de atenção de busca por \"inflação\" acima do padrão histórico funciona como sinal de regime de ansiedade inflacionária do investidor de varejo; empresas com margem líquida elevada têm maior poder de repasse de custos (pricing power) e tendem a sofrer menos esse choque, enquanto empresas de margem baixa são penalizadas de forma desproporcional, antecipando diferenciação no retorno em excesso do mês seguinte dentro do mesmo regime macro.",
+      "ic_medio": 0.05429362271795457,
+      "sharpe": 1.597659435656441,
+      "rodada": 1
+    },
+    {
+      "id": 64,
+      "rota": "dspy",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    def _pct_change(s):\n        return s.pct_change()\n\n    def _roll_std(s, w):\n        return s.rolling(w, min_periods=w).std(ddof=0)\n\n    def _roll_mean(s, w):\n        return s.rolling(w, min_periods=w).mean()\n\n    preco = panel['preco']\n    crise = panel['trends_macro_crise']\n\n    # retorno mensal por ativo (sem look-ahead: pct_change só olha para trás)\n    ret = preco.groupby(level='ativo', group_keys=False).apply(_pct_change)\n\n    # volatilidade idiossincrática realizada: desvio-padrão móvel de 6 meses do retorno, por ativo\n    idio_vol = ret.groupby(level='ativo', group_keys=False).apply(lambda s: _roll_std(s, 6))\n\n    # anomalia (z-score temporal, por ativo) de atenção de pânico/aversão a risco do varejo\n    crise_mean = crise.groupby(level='ativo', group_keys=False).apply(lambda s: _roll_mean(s, 12))\n    crise_std = crise.groupby(level='ativo', group_keys=False).apply(lambda s: _roll_std(s, 12))\n    crise_z = (crise - crise_mean) / crise_std\n\n    feature = idio_vol * crise_z\n    feature = feature.replace([np.inf, -np.inf], np.nan)\n    feature = feature.reindex(panel.index)\n    feature.name = 'idio_vol_x_crise_attention'\n    return feature",
+      "justificativa": "Quando a atenção de busca por \"crise\"/\"recessão\" dispara acima do próprio padrão histórico — sinal de regime de pânico do investidor de varejo —, ativos com maior volatilidade idiossincrática realizada (risco próprio, não alavancagem nem liquidez) tendem a sofrer fuga de fluxo desproporcional nesse rotation para qualidade, antecipando retorno em excesso negativo no mês seguinte; na ausência desse choque de aversão a risco, a volatilidade idiossincrática isolada não deveria carregar o mesmo sinal direcional.",
+      "ic_medio": 0.07599232742658563,
+      "sharpe": 1.064424133823594,
+      "rodada": 1
+    },
+    {
+      "id": 59,
+      "rota": "dspy",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    def _pct_change_12(s):\n        # crescimento YoY (12 meses), sempre olhando só pro passado dentro do grupo\n        return s.pct_change(periods=12)\n\n    def _diff_12(s):\n        # variação em pontos percentuais da margem líquida vs. 12 meses atrás\n        return s.diff(periods=12)\n\n    receita_growth = (\n        panel['receita_liquida']\n        .groupby(level='ativo', group_keys=False)\n        .apply(_pct_change_12)\n    )\n\n    margem_change = (\n        panel['margem_liquida']\n        .groupby(level='ativo', group_keys=False)\n        .apply(_diff_12)\n    )\n\n    # sinal de alavancagem operacional: crescimento de receita amplificado\n    # (ou atenuado/invertido) pela expansão (ou contração) de margem no mesmo período\n    feature = receita_growth * margem_change\n\n    feature = feature.replace([np.inf, -np.inf], np.nan)\n    feature = feature.reindex(panel.index)\n    feature.name = 'alavancagem_operacional_receita_margem'\n    return feature",
+      "justificativa": "Crescimento de receita líquida acompanhado de expansão simultânea de margem líquida sinaliza alavancagem operacional genuína — o lucro tende a acelerar mais do que a soma dos dois efeitos isolados sugere, e esse ganho de eficiência ainda não totalmente precificado deveria antecipar retorno em excesso positivo; quando receita cresce mas a margem se deteriora (ou vice-versa), a divergência indica fragilidade fundamentalista e atenua ou reverte o sinal.",
+      "ic_medio": 0.01622701777712301,
+      "sharpe": 0.9851300137533441,
+      "rodada": 1
+    },
+    {
+      "id": 55,
+      "rota": "dspy",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    # crescimento de 12 meses da receita líquida (fluxo fundamentalista),\n    # sempre dentro do grupo por ativo antes de qualquer operação temporal\n    receita_growth = (\n        panel['receita_liquida']\n        .groupby(level='ativo')\n        .pct_change(periods=12)\n    )\n\n    # crescimento de 12 meses da capitalização de mercado (nível de precificação),\n    # mesma regra: groupby antes do pct_change, janela positiva e explícita\n    mktcap_growth = (\n        panel['valor_mercado']\n        .groupby(level='ativo')\n        .pct_change(periods=12)\n    )\n\n    # divergência: receita crescendo mais rápido que a precificação de mercado\n    # sugere crescimento fundamentalista ainda não reconhecido pelo mercado\n    feature = receita_growth - mktcap_growth\n\n    # tratar explosões numéricas (base perto de zero/negativa) como ausência de sinal\n    feature = feature.replace([np.inf, -np.inf], np.nan)\n\n    # garantir cobertura exata do índice do painel, com NaN onde não houver dado suficiente\n    feature = feature.reindex(panel.index)\n    feature.name = 'divergencia_crescimento_receita_vs_valor_mercado'\n    return feature",
+      "justificativa": "Quando a receita líquida cresce mais rápido do que a capitalização de mercado em uma janela de 12 meses, a empresa está entregando crescimento fundamentalista genuíno que o mercado ainda não precificou totalmente (múltiplo implícito em compressão), antecipando retorno em excesso positivo por reprecificação; quando a capitalização cresce mais rápido que a receita, o mercado está pagando por otimismo acima da entrega fundamentalista, sinalizando risco de correção negativa no retorno do mês seguinte.",
+      "ic_medio": 0.02276586515641732,
+      "sharpe": 0.921840476159773,
+      "rodada": 1
+    },
+    {
+      "id": 45,
+      "rota": "dspy",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    def _zscore_temporal(s):\n        media = s.rolling(12, min_periods=6).mean()\n        desvio = s.rolling(12, min_periods=6).std()\n        z = (s - media) / desvio\n        return z\n\n    ticker_z = (\n        panel['trends_ticker']\n        .groupby(level='ativo', group_keys=False)\n        .apply(_zscore_temporal)\n    )\n\n    pvpa = panel['p_vpa']\n\n    # produto invertido: atenção idiossincrática alta + valuation alto -> sinal muito negativo\n    # (hype especulativo em ativo caro, esperando reversão no retorno em excesso)\n    feature = -(ticker_z * pvpa)\n\n    feature = feature.replace([np.inf, -np.inf], np.nan)\n    feature = feature.reindex(panel.index)\n    feature.name = 'hype_ticker_valuation_reversao'\n    return feature",
+      "justificativa": "Quando a busca idiossincrática pelo ticker (intenção de negociar, não contágio setorial) sobe acima do seu próprio padrão histórico justamente em ativos já caros (alto P/VPA), isso é consistente com atenção especulativa de varejo \"perseguindo hype\" em uma ação sobrevalorizada, sinalizando maior probabilidade de reversão e retorno em excesso negativo no mês seguinte; a ausência dessa confirmação de atenção mantém o sinal neutro.",
+      "ic_medio": -0.013088211207625445,
+      "sharpe": 0.7850082667215471,
+      "rodada": 1
+    },
+    {
+      "id": 35,
+      "rota": "dspy",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    def _growth_3m(s):\n        # média móvel de 3 meses para suavizar ruído mensal\n        roll = s.rolling(3, min_periods=3).mean()\n        # crescimento vs. a mesma média 3 meses atrás (olhando só para o passado)\n        return roll / roll.shift(3) - 1\n\n    attn_growth = (\n        panel['trends_empresa']\n        .groupby(level='ativo', group_keys=False)\n        .apply(_growth_3m)\n    )\n    vol_growth = (\n        panel['volume_financeiro']\n        .groupby(level='ativo', group_keys=False)\n        .apply(_growth_3m)\n    )\n\n    feature = attn_growth - vol_growth\n    feature = feature.replace([np.inf, -np.inf], np.nan)\n    feature = feature.reindex(panel.index)\n    feature.name = 'atencao_notica_vs_volume_financeiro'\n    return feature",
+      "justificativa": "Quando o crescimento da atenção por notícia/evento (`trends_empresa`) supera o crescimento do volume financeiro efetivamente negociado, isso indica um represamento de interesse do investidor de varejo que ainda não se converteu em ordens de compra/venda — um sinal antecipatório de que o fluxo de negociação (e o retorno associado) deve se ajustar nos meses seguintes para \"alcançar\" a atenção já manifestada.",
+      "ic_medio": 0.009966580836264137,
+      "sharpe": 0.6452954998060604,
+      "rodada": 1
+    },
+    {
+      "id": 50,
+      "rota": "dspy",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    def _cum_inflation(s):\n        # inflação acumulada em 12 meses: produto de (1 + ipca/100) - 1,\n        # janela positiva e explícita, sem center, sem olhar pro futuro\n        factor = 1 + (s / 100.0)\n        rolled_prod = factor.rolling(12, min_periods=12).apply(\n            lambda x: np.prod(x), raw=True\n        )\n        return rolled_prod - 1\n\n    # crescimento nominal de receita em 12 meses, agrupado por ativo antes\n    # de qualquer operação temporal (pct_change usa shift internamente)\n    receita_growth = (\n        panel.groupby(level='ativo')['receita_liquida'].pct_change(12)\n    )\n\n    # inflação acumulada em 12 meses, também agrupada por ativo antes do rolling\n    ipca_cum12 = (\n        panel.groupby(level='ativo', group_keys=False)['ipca']\n        .apply(_cum_inflation)\n    )\n\n    # crescimento real de receita = desconta a inflação acumulada do período\n    real_growth = (1 + receita_growth) / (1 + ipca_cum12) - 1\n    real_growth = real_growth.replace([np.inf, -np.inf], np.nan)\n\n    # earnings yield (inverso do P/L) como proxy de valuation barato/caro\n    earning_yield = 1 / panel['p_l']\n    earning_yield = earning_yield.replace([np.inf, -np.inf], np.nan)\n\n    # interação GARP: crescimento real genuíno ponderado por valuation barato\n    feature = real_growth * earning_yield\n\n    feature = feature.reindex(panel.index)\n    feature.name = 'garp_crescimento_real_x_earning_yield'\n    return feature",
+      "justificativa": "Crescimento real de receita (deflacionado pela inflação acumulada em 12 meses) combinado com earnings yield elevado captura um sinal fundamentalista clássico de \"growth at a reasonable price\": empresas que entregam crescimento genuíno acima da inflação e ainda negociam baratas tendem a ser re-precificadas para cima, um canal distinto de qualquer atenção de busca, regime macro-humor ou aversão a risco já explorado nesta rodada.",
+      "ic_medio": 0.017909808978523664,
+      "sharpe": 0.5892254927018339,
+      "rodada": 1
+    },
+    {
+      "id": 44,
+      "rota": "dspy",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    # Crescimento YoY de receita líquida (fluxo fundamentalista), point-in-time\n    receita = panel['receita_liquida']\n    growth = receita.groupby(level='ativo').pct_change(12)\n    growth = growth.replace([np.inf, -np.inf], np.nan)\n\n    # Z-score temporal (por ativo, nunca cross-sectional) da atenção por notícia/evento\n    trends_empresa = panel['trends_empresa']\n    g = trends_empresa.groupby(level='ativo')\n    roll_mean = g.transform(lambda x: x.rolling(12, min_periods=6).mean())\n    roll_std = g.transform(lambda x: x.rolling(12, min_periods=6).std())\n    zscore_attention = (trends_empresa - roll_mean) / roll_std\n    zscore_attention = zscore_attention.replace([np.inf, -np.inf], np.nan)\n\n    # Interação: confirmação midiática do earnings momentum\n    feature = growth * zscore_attention\n    feature = feature.replace([np.inf, -np.inf], np.nan)\n    feature = feature.reindex(panel.index)\n    feature.name = 'earnings_momentum_confirmado_por_atencao_noticia'\n    return feature",
+      "justificativa": "Crescimento de receita líquida acompanhado por um pico anormal de atenção de busca por notícia/evento (`trends_empresa`, não intenção de negociar) sinaliza que uma mudança fundamentalista genuína está sendo digerida pelo mercado via cobertura midiática, antecipando retorno em excesso positivo; quando fundamentos e atenção divergem, a confirmação é mais fraca, reduzindo o poder preditivo do sinal isolado de earnings.",
+      "ic_medio": -0.011800426106740439,
+      "sharpe": 0.6098467732888462,
+      "rodada": 1
+    },
+    {
+      "id": 116,
+      "rota": "dspy",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    eps = 1e-6\n    window_corr = 12\n    min_periods_corr = 6\n    window_shock = 6\n    min_periods_shock = 3\n\n    df = panel[['preco', 'usd_brl_ptax', 'trends_macro_dolar']].copy()\n    df = df.sort_index(level=['ativo', 'data'])\n\n    # Retorno mensal do ativo e variação do câmbio, sempre agrupados por ativo\n    # antes de qualquer operação temporal (point-in-time, sem look-ahead).\n    ret = df.groupby(level='ativo')['preco'].pct_change()\n    usd_change = df.groupby(level='ativo')['usd_brl_ptax'].pct_change()\n\n    tmp = pd.DataFrame({'ret': ret, 'usd_change': usd_change})\n\n    # Sensibilidade cambial \"revelada\": correlação rolling, por ativo, entre\n    # retorno do papel e variação do dólar. Positiva = historicamente se\n    # beneficia de dólar alto (ex.: exportador/commodity); negativa = sofre.\n    fx_sensitivity = tmp.groupby(level='ativo', group_keys=False).apply(\n        lambda g: g['ret'].rolling(window_corr, min_periods=min_periods_corr).corr(g['usd_change'])\n    )\n\n    # Choque de atenção macro ao dólar: desvio padronizado da busca atual em\n    # relação à própria média/desvio recentes (ASVI cambial), por ativo\n    # (embora a coluna seja broadcast, respeita-se o padrão de agrupar antes\n    # do rolling). Suaviza divisão por desvio quase-zero com +eps.\n    roll_mean = df.groupby(level='ativo')['trends_macro_dolar'].transform(\n        lambda s: s.rolling(window_shock, min_periods=min_periods_shock).mean()\n    )\n    roll_std = df.groupby(level='ativo')['trends_macro_dolar'].transform(\n        lambda s: s.rolling(window_shock, min_periods=min_periods_shock).std()\n    )\n    shock = (df['trends_macro_dolar'] - roll_mean) / (roll_std + eps)\n\n    feature = fx_sensitivity * shock\n\n    out = feature.reindex(panel.index)\n    out.name = 'fx_sensitivity_x_dolar_attention_shock'\n\n    return out",
+      "justificativa": "Um choque anormal de atenção de varejo a \"dólar\" funciona como sinal de regime cambial, e cruzá-lo com a sensibilidade cambial revelada de cada ativo (correlação histórica entre seu retorno e a variação do USD/BRL) diferencia beneficiários de desvalorização (exportadores/commodities) de prejudicados (importadores/consumo doméstico), capturando um canal de transmissão de humor macro para retorno diferenciado por exposição cambial que nenhuma das duas variáveis isoladamente revelaria — distinto do canal de iliquidez/fuga-para-liquidez já explorado com `trends_macro_dolar` no pool.",
+      "ic_medio": 0.021242514880275704,
+      "sharpe": 0.5676472105019605,
+      "rodada": 2
+    },
+    {
+      "id": 36,
+      "rota": "dspy",
+      "code": "def compute_feature(panel: pd.DataFrame) -> pd.Series:\n    # Média simples dos termos macro no mesmo mês (combinação de colunas na mesma linha,\n    # não é normalização cross-sectional entre ativos).\n    macro_cols = [c for c in panel.columns if c.startswith('trends_macro_')]\n    macro_media = panel[macro_cols].mean(axis=1)\n\n    window = 12\n    min_periods = 6\n\n    def _zscore_temporal(s):\n        roll_mean = s.rolling(window, min_periods=min_periods).mean()\n        roll_std = s.rolling(window, min_periods=min_periods).std()\n        z = (s - roll_mean) / roll_std\n        return z\n\n    setor_z = (\n        panel['trends_setor']\n        .groupby(level='ativo', group_keys=False)\n        .apply(_zscore_temporal)\n    )\n\n    macro_z = (\n        macro_media\n        .groupby(level='ativo', group_keys=False)\n        .apply(_zscore_temporal)\n    )\n\n    feature = setor_z - macro_z\n    feature = feature.replace([np.inf, -np.inf], np.nan)\n    feature = feature.reindex(panel.index)\n    feature.name = 'atencao_setorial_liquida_de_humor_macro'\n    return feature",
+      "justificativa": "Isola o contágio setorial genuíno de atenção (pico idiossincrático em `trends_setor` acima do seu próprio padrão histórico) do efeito de humor geral do mercado medido pelos termos macro (aversão a risco/regime), evitando que o sinal setorial esteja apenas recapturando um movimento macro-wide; atenção setorial anormal líquida de regime deveria antecipar movimento correlacionado dentro do subsetor que ainda não se refletiu no preço.",
+      "ic_medio": 0.02696593934068213,
+      "sharpe": 0.500197958423431,
+      "rodada": 1
+    }
+  ]
+}
