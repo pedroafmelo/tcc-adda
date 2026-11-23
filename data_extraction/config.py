@@ -92,8 +92,9 @@ TRENDS_CATEGORIAS: tuple[str, ...] = ("empresa", "ticker", "setor", "macro")
 # aviso; o cache retoma numa próxima execução (troque a SERPAPI_KEY p/ +quota).
 TRENDS_MAX_FALHAS_CONSECUTIVAS = 3
 SERPAPI_KEY = os.getenv("SERPAPI_KEY")
-# Postgres do projeto fatores_brasil (fatores de elaboração própria, metodologia NEFIN).
-DATABASE_URL = os.getenv("DATABASE_URL")
+# Endpoint público do Fatores Brasil (fatores de elaboração própria, metodologia NEFIN):
+# CSV largo (data + 6 fatores), série inteira, atualizado toda semana. Sem chave.
+FATORES_URL = "https://fatoresbrasil-production.up.railway.app/fatores/download"
 SERPAPI_URL = "https://serpapi.com/search.json"
 # 429 do SerpApi costuma ser quota (não recupera esperando) -> retry curto.
 SERPAPI_RETRY_TENTATIVAS = 2

@@ -22,13 +22,14 @@ pip install -r data_extraction/requirements.txt
 Copie o exemplo e preencha:
 
 ```bash
-cp data_extraction/.env.example .env
+cp .env.example .env
 ```
 
 | Variável                   | Usada por  | Como obter                                            |
 |----------------------------|------------|-------------------------------------------------------|
 | `SERPAPI_KEY`              | `trends.py` | Conta em `serpapi.com` (com `TRENDS_PROVIDER=serpapi`) |
-| `DATABASE_URL`             | `fatores.py` | URL do Postgres do projeto fatores_brasil              |
+
+`fatores.py` não precisa de chave: lê o endpoint público do Fatores Brasil (`config.FATORES_URL`).
 
 ## Como rodar cada script
 
