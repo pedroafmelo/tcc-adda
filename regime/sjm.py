@@ -31,6 +31,12 @@ def preparar_dados(serie_mercado: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFr
     serie_completa_padronizada) -- clipping (3 desvios) e padronização
     ajustados SÓ no treino, aplicados depois na série inteira (pro
     predict_online continuar a partir de 2022 sem descontinuidade)."""
+    return preparar_dados_com_transformadores(serie_mercado)[:2]
+
+
+def preparar_dados_com_transformadores(serie_mercado: pd.DataFrame):
+    """Igual a `preparar_dados`, devolvendo também o clipper e o scaler ajustados
+    (persistidos nos artefatos para decodificar meses novos)."""
     treino = serie_mercado.loc[:FIM_TREINO]
 
     clipper = DataClipperStd(mul=3.0)
@@ -38,7 +44,15 @@ def preparar_dados(serie_mercado: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFr
     treino_proc = scaler.fit_transform(clipper.fit_transform(treino))
     completo_proc = scaler.transform(clipper.transform(serie_mercado))
 
-    return treino_proc, completo_proc
+    return treino_proc, completo_proc, clipper, scaler
+
+
+def regime_online(artefato: dict, serie_mercado: pd.DataFrame) -> pd.Series:
+    """Regime (0 calmo, 1 estresse) de cada mês da série, decodificado online
+    (causal) pelo SJM persistido -- cada mês usa só os dados até ele."""
+    serie = serie_mercado[artefato["colunas"]]
+    proc = artefato["scaler"].transform(artefato["clipper"].transform(serie))
+    return artefato["modelo"].predict_online(proc)
 
 
 def _persistencia_media(labels: np.ndarray) -> float:
