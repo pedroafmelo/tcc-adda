@@ -5,20 +5,15 @@ com a mesma infraestrutura de walk-forward da Etapa 3."""
 from __future__ import annotations
 
 import json
-from functools import partial
 from pathlib import Path
 
 import pandas as pd
 
 from mega_brain import consolidacao, painel, runner
-from modelagem import arvores, dados, orquestracao, particao, recorrentes
+from modelagem import dados, orquestracao, particao
+from relatorio.tempos import cronometro
 
-
-LOOKBACK = 12
 CONFIGURACAO_FINAL = Path(__file__).resolve().parent.parent / "modelagem" / "resultados" / "configuracao_final.json"
-
-TABULARES = {"random_forest": arvores.prever_random_forest, "xgboost": arvores.prever_xgboost}
-RECORRENTES = {"lstm": recorrentes.prever_lstm, "gru": recorrentes.prever_gru}
 
 
 def gerar_previsoes(
@@ -32,8 +27,11 @@ def gerar_previsoes(
     hiperparâmetros de cada config vêm de `configuracao_final.json`, escolhidos
     só com dados <= 2021 (modelagem/selecao.py) -- nada é decidido aqui.
     `usar_arvore=True` usa a melhor árvore de cada configuração (robustez);
-    `apenas` restringe às configurações listadas (ablações)."""
-    escolha = json.loads(caminho.read_text(encoding="utf-8"))["modelos"]
+    `apenas` restringe às configurações listadas (ablações). O bloco
+    `protocolo` do JSON (v6: alvo z, ensemble de 10, early stopping) vale para
+    todas; sem ele, v5."""
+    configuracao = json.loads(caminho.read_text(encoding="utf-8"))
+    escolha, protocolo = configuracao["modelos"], configuracao.get("protocolo")
     if apenas is not None:
         escolha = {nome: escolha[nome] for nome in apenas}
     if usar_arvore:
@@ -46,10 +44,6 @@ def gerar_previsoes(
     previsoes = {}
     for nome, modelo in escolha.items():
         X = dados.montar_matriz_features(configs[nome], panel_df)
-        if modelo["modelo"] in RECORRENTES:
-            fn = partial(RECORRENTES[modelo["modelo"]], **modelo["params"])
-            previsoes[nome] = orquestracao.rodar_walk_forward_sequencial(fn, X, alvo, janelas, lookback=LOOKBACK)
-        else:
-            fn = partial(TABULARES[modelo["modelo"]], **modelo["params"])
-            previsoes[nome] = orquestracao.rodar_walk_forward(fn, X, alvo, janelas)
+        with cronometro("previsoes_walk_forward", config=nome, modelo=modelo["modelo"], meses=len(janelas)):
+            previsoes[nome] = orquestracao.prever_walk_forward(modelo["modelo"], modelo["params"], X, alvo, janelas, protocolo)
     return previsoes
