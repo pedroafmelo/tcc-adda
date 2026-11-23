@@ -5,8 +5,8 @@
 Regra (registrada antes de rodar): por rota, ranquear o pool UNIDO das
 rodadas por `ic_medio + sharpe` da janela de descoberta (2019–2021, só
 membros do índice) e percorrer o ranking pulando a candidata redundante
-(correlação > 0,95 com alguma já escolhida -- mesmo filtro da validação, que
-antes só valia dentro de cada rodada). Para em 10. Baseline entra inteiro (5
+(correlação > 0,95 com alguma já escolhida, medida até 2021 nos membros) e a
+que depende da escala do SVI (regra de 2026-11-21). Para em 10. Baseline entra inteiro (5
 features manuais); Combined = Top-10 Structured + Top-10 DSPy."""
 
 from __future__ import annotations
@@ -47,7 +47,12 @@ def selecionar_top_n(
     for registro in sorted(da_rota, key=_score, reverse=True):
         if len(escolhidas) == n:
             break
+        try:  # regra de 2026-11-21: só features invariantes à escala do SVI
+            validation.checar_invariancia_escala(registro["code"], panel)
+        except ValueError:
+            continue
         normalizada = contract.normalizar_cross_sectional(validation.executar_candidata(registro["code"], panel), elegivel)
+        normalizada = validation.recorte_redundancia(normalizada, panel)
         try:
             validation.checar_redundancia(normalizada, normalizadas, limiar)
         except ValueError:
@@ -98,6 +103,14 @@ def quadro_variacao(registros: list[dict], rota: str, panel: pd.DataFrame, n: in
     return {"final_por_rodada": contagem, "rodadas": por_rodada, "similaridade_media": similaridade}
 
 
+def _invariante(registro: dict, panel: pd.DataFrame) -> bool:
+    try:
+        validation.checar_invariancia_escala(registro["code"], panel)
+    except ValueError:
+        return False
+    return True
+
+
 def gerar_configuracao(manifest: Path, panel: pd.DataFrame, destino: Path = CONFIGURACAO_FINAL) -> dict:
     """Escolhe as features das 4 configurações e grava em `destino` (mantém a
     seção `modelos`, se já existir)."""
@@ -108,7 +121,7 @@ def gerar_configuracao(manifest: Path, panel: pd.DataFrame, destino: Path = CONF
     manifest = Path(manifest).resolve()
     configuracao["manifest"] = str(manifest.relative_to(RAIZ)) if manifest.is_relative_to(RAIZ) else str(manifest)
     configuracao["features"] = {
-        "baseline": [r["id"] for r in registros if r["rota"] == "baseline"],
+        "baseline": [r["id"] for r in registros if r["rota"] == "baseline" and _invariante(r, panel)],
         "structured": structured,
         "dspy": dspy,
         "combined": structured + dspy,

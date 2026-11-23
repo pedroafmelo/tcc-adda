@@ -222,3 +222,52 @@ def test_validar_candidata_rejeita_redundante():
 
     with pytest.raises(ValueError, match="correlação"):
         validation.validar_candidata(CODE_VALIDO, panel, aceitas_normalizadas=[normalizado])
+
+
+def test_redundancia_e_medida_so_na_descoberta_e_nos_membros():
+    """Duas features idênticas até 2021 (e entre membros) são redundantes, mesmo
+    que divirjam depois: o filtro não pode olhar dado de 2022 em diante nem
+    linhas de quem não era membro do índice."""
+    ativos = [f"A{i}" for i in range(6)]
+    datas = pd.date_range("2020-01-01", "2023-12-01", freq="MS")
+    index = pd.MultiIndex.from_product([ativos, datas], names=["ativo", "data"])
+    rng = np.random.RandomState(0)
+    panel = pd.DataFrame({"preco": 1.0, "peso_ibov": 1.0}, index=index)
+    panel.loc[("A5", slice(None)), "peso_ibov"] = np.nan  # A5 nunca é membro
+    a = pd.Series(rng.standard_normal(len(index)), index=index)
+    b = a.copy()
+    depois = index.get_level_values("data") >= "2022-01-01"
+    b[depois] = rng.standard_normal(depois.sum())  # diverge na avaliação
+    b.loc["A5"] = rng.standard_normal(len(datas))  # e no não-membro
+
+    assert abs(a.corr(b, method="spearman")) < 0.95  # no período todo, "não redundante"
+    with pytest.raises(ValueError, match="correlação"):
+        validation.checar_redundancia(
+            validation.recorte_redundancia(b, panel), [validation.recorte_redundancia(a, panel)]
+        )
+
+
+def _painel_trends():
+    ativos = [f"A{i}" for i in range(8)]
+    datas = pd.date_range("2018-01-01", periods=36, freq="MS")
+    index = pd.MultiIndex.from_product([ativos, datas], names=["ativo", "data"])
+    rng = np.random.RandomState(0)
+    base = rng.uniform(5, 100, len(index))
+    return pd.DataFrame({
+        "preco": rng.uniform(10, 50, len(index)), "peso_ibov": 1.0,
+        "trends_ticker": base, "trends_empresa": base * 1.1, "trends_setor": 50.0,
+    }, index=index)
+
+
+def test_checar_invariancia_rejeita_nivel_do_svi_e_aceita_variacao_relativa():
+    panel = _painel_trends()
+    nivel = "def compute_feature(panel):\n    return panel['trends_ticker']\n"
+    pontos = "def compute_feature(panel):\n    return panel['trends_ticker'].groupby(level='ativo').diff(3)\n"
+    relativa = "def compute_feature(panel):\n    return panel['trends_ticker'].groupby(level='ativo').pct_change(3)\n"
+    sem_trends = "def compute_feature(panel):\n    return panel['preco'].groupby(level='ativo').pct_change()\n"
+
+    for code in (nivel, pontos):
+        with pytest.raises(ValueError, match="escala"):
+            validation.checar_invariancia_escala(code, panel)
+    validation.checar_invariancia_escala(relativa, panel)  # não levanta
+    validation.checar_invariancia_escala(sem_trends, panel)  # não usa Trends

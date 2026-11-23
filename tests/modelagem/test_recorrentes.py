@@ -6,6 +6,7 @@ pontuação) de ponta a ponta."""
 from __future__ import annotations
 
 import numpy as np
+import pytest
 import pandas as pd
 import torch
 
@@ -94,3 +95,37 @@ def test_treino_supera_chute_da_media_e_acerta_o_nivel():
 
         assert ((previsao - y) ** 2).mean() < 0.5 * ((y - y.mean()) ** 2).mean()
         assert abs(previsao.mean() - y.mean()) < 0.01
+
+
+def test_passos_max_corta_o_treino_no_passo_exato():
+    rng = np.random.RandomState(0)
+    seq, y = rng.standard_normal((100, 12, 3)).astype("float32"), rng.standard_normal(100).astype("float32")
+    # 100 linhas em lotes de 50 = 2 passos por época: 4 passos = 2 épocas inteiras
+    cortado = recorrentes.treinar_recorrente("gru", seq, y, seed=1, epocas=10, tamanho_lote=50, passos_max=4)
+    inteiro = recorrentes.treinar_recorrente("gru", seq, y, seed=1, epocas=2, tamanho_lote=50)
+    for a, b in zip(cortado.parameters(), inteiro.parameters()):
+        assert torch.equal(a, b)
+
+
+def test_early_stopping_retreina_com_os_mesmos_passos_do_treino_interno(monkeypatch):
+    rng = np.random.RandomState(0)
+    datas = pd.Index(np.repeat(pd.date_range("2015-01-01", periods=60, freq="MS"), 10))
+    seq, y = rng.standard_normal((600, 12, 3)).astype("float32"), rng.standard_normal(600).astype("float32")
+    chamadas = []
+    original = recorrentes.treinar_recorrente
+    monkeypatch.setattr(recorrentes, "treinar_recorrente", lambda *a, **k: chamadas.append(k) or original(*a, **k))
+
+    recorrentes.treinar_com_parada("gru", seq, y, datas, seed=0, epocas_max=8, paciencia=2, meses_validacao=24,
+                                   hidden_size=4, tamanho_lote=64)
+
+    n_interno = 36 * 10  # 60 meses - 24 de validação interna
+    e_otima = recorrentes.EPOCAS_ESCOLHIDAS[-1]["epoca_otima"]
+    assert chamadas[1]["passos_max"] == e_otima * int(np.ceil(n_interno / 64))
+    assert 1 <= e_otima <= 8
+
+
+def test_early_stopping_sem_validacao_interna_e_erro():
+    datas = pd.Index(np.repeat(pd.date_range("2020-01-01", periods=12, freq="MS"), 5))
+    seq, y = np.zeros((60, 12, 2), dtype="float32"), np.zeros(60, dtype="float32")
+    with pytest.raises(ValueError):
+        recorrentes.treinar_com_parada("gru", seq, y, datas, meses_validacao=24)

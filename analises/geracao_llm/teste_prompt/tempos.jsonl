@@ -1,0 +1,2 @@
+{"etapa": "painel", "inicio": "2026-11-23T13:59:05", "segundos": 0.724, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "llm_geracao", "rota": "structured", "rodada": 98, "n_aceitas": 10, "inicio": "2026-11-23T13:59:06", "segundos": 226.908, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}

@@ -1,0 +1,975 @@
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 1 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 2 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 3 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 4 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 5 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 6 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 7 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 8 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 9 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 10 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 11 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 12 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 13 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 14 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 15 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 16 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 17 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 18 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 19 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 20 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 21 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 22 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 23 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 24 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 25 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 26 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 27 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 28 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 29 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 30 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 31 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 32 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 33 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 34 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 35 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 36 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 37 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 38 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 39 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 40 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 41 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 42 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 43 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 44 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 45 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 46 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 47 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 48 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 49 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 50 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 51 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 52 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 53 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 54 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 55 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 56 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 57 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 58 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 59 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 60 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 61 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 62 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 63 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 64 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 65 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 66 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 67 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 68 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 69 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 70 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 71 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 72 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 73 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 74 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 75 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 76 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 77 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 78 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 79 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 80 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 81 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 82 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 83 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 84 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 85 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 86 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 87 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 88 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 89 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 90 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 91 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 92 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 93 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 94 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 95 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 96 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 97 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 98 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 99 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 100 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 101 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 102 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 103 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 104 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 105 times so far.
+
+  warnings.warn(msg, UserWarning)
+/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+This use of ``*`` has resulted in matrix multiplication.
+Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
+    Use ``*`` for matrix-scalar and vector-scalar multiplication.
+    Use ``@`` for matrix-matrix and matrix-vector multiplication.
+    Use ``multiply`` for elementwise multiplication.
+This code path has been hit 106 times so far.
+
+  warnings.warn(msg, UserWarning)
+[previsoes] baseline: {'janela_toda': {'ic_medio': 0.0075488175975089505, 'ic_std': 0.11769608839357941, 'sharpe_ls': -0.13362985671060898}, 'holdout_2025_2026': {'ic_medio': 0.04639910518381077, 'ic_std': 0.10168861197034149, 'sharpe_ls': 0.6734737678654212}}
+[previsoes] structured: {'janela_toda': {'ic_medio': 0.01761980327638002, 'ic_std': 0.144562211851073, 'sharpe_ls': 0.29714902938127047}, 'holdout_2025_2026': {'ic_medio': 0.05029545776050203, 'ic_std': 0.07568117500937988, 'sharpe_ls': 0.7180046176317673}}
+[previsoes] dspy: {'janela_toda': {'ic_medio': 0.01190039898296081, 'ic_std': 0.14274112428053293, 'sharpe_ls': 0.196894555999127}, 'holdout_2025_2026': {'ic_medio': 0.01964005604745788, 'ic_std': 0.13072732058417133, 'sharpe_ls': -0.35988714864101057}}
+[previsoes] combined: {'janela_toda': {'ic_medio': -0.0054450492798984295, 'ic_std': 0.1469058572551571, 'sharpe_ls': -0.12852169896988405}, 'holdout_2025_2026': {'ic_medio': 0.027305077951986337, 'ic_std': 0.10260646646482177, 'sharpe_ls': 1.3985463187918044}}
+[estrategia] baseline_com_regime: sharpe=+0.01 acum=+61.26% turnover=0.07
+[estrategia] baseline_sem_regime: sharpe=+0.00 acum=+60.07% turnover=0.04
+[estrategia] structured_com_regime: sharpe=+0.01 acum=+61.26% turnover=0.07
+[estrategia] structured_sem_regime: sharpe=+0.00 acum=+60.07% turnover=0.04
+[estrategia] dspy_com_regime: sharpe=+0.01 acum=+61.26% turnover=0.07
+[estrategia] dspy_sem_regime: sharpe=+0.00 acum=+60.07% turnover=0.04
+[estrategia] combined_com_regime: sharpe=+0.01 acum=+61.26% turnover=0.07
+[estrategia] combined_sem_regime: sharpe=+0.00 acum=+60.07% turnover=0.04
+[ibovespa] sharpe=-0.06 acum=+53.40%
+[mv] min_risk: sharpe=-0.05 acum=+58.79% turnover=0.05
+[mv] max_ret: sharpe=-0.46 acum=+3.80% turnover=0.08
+[mv] max_sharpe: sharpe=-0.38 acum=+21.35% turnover=0.07
+[equal_weighted] sharpe=-0.41 acum=+6.02% turnover=0.01
+
+Melhor estrategia (maior sharpe bruto): baseline_com_regime
+
+Salvo em alocacao/resultados/versoes/v5_sem_views_referencia/comparacao_run_backtest.json

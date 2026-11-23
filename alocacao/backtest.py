@@ -1,22 +1,69 @@
-"""Alocacoes finais mes a mes para a definicao 
+"""Alocacoes finais mes a mes para a definicao
 do portfolio em cada mes"""
+
+from dataclasses import dataclass, field, replace
+from typing import Callable
 
 import pandas as pd
 import numpy as np
 
 from alocacao import covariancia, views, black_litterman, markowitz, regime as regime_mod
+from alocacao.parametros import ParametrosAlocacao
 from regime import consulta
 from mega_brain import painel
 
 
-def pesos_do_mes(previsoes, panel_df, retorno_realizado,
-                 ibov_futuro, data_corte, com_regime, peso_maximo,
-                 regime_resultados_dir=None, ic=None):
+@dataclass
+class ResultadoMes:
+    """Tudo o que a alocação de um mês decidiu -- usado pelo allocate, pelo PDF e
+    pelo dashboard. `pesos` é o que o backtest guarda."""
+    data: pd.Timestamp
+    pesos: pd.Series
+    pesos_mercado: pd.Series  # benchmark: Ibov renormalizado entre os investíveis
+    regime: int | None  # None = sem modulação por regime
+    fator: float
+    views: pd.Series  # Q (retorno esperado das views); vazia = sem views
+    previsoes: pd.Series  # score do modelo no mês, entre os investíveis
+    pi: pd.Series
+    delta: float  # δ usado
+    delta_implicito: float
+    contingencia: bool  # True se o δ implícito saiu <= 0 e entrou o de contingência
+    ic: float | None
+    excluidos_liquidez: list[str] = field(default_factory=list)
+    excluidos_historico: list[str] = field(default_factory=list)
 
-    membros = covariancia.membros_investiveis(panel_df, retorno_realizado, data_corte)
-    sigma = covariancia.matriz_covariancia(retorno_realizado, panel_df, data_corte)
-    pesos_mkt = covariancia.pesos_mercado(panel_df, data_corte, retorno_realizado)
-    delta = covariancia.delta_mercado(ibov_futuro, panel_df, data_corte)
+
+def _excluidos(panel_df, retorno_realizado, data_corte, membros, minimo_meses) -> tuple[list[str], list[str]]:
+    """Membros do Ibov no mês que ficaram de fora: por liquidez (teriam histórico
+    suficiente sem o filtro de volume) ou por histórico curto."""
+    no_indice = panel_df.xs(data_corte, level="data")["peso_ibov"].dropna().index
+    fora = no_indice.difference(membros)
+    if fora.empty:
+        return [], []
+    bruto = panel_df["preco"].groupby(level="ativo").pct_change()
+    antes = bruto.index.get_level_values("data") < data_corte
+    n_sem_filtro = bruto[antes].groupby(level="ativo").count().reindex(fora, fill_value=0)
+    liquidez = sorted(n_sem_filtro[n_sem_filtro >= minimo_meses].index)
+    return liquidez, sorted(fora.difference(liquidez))
+
+
+def detalhar_mes(previsoes, panel_df, retorno_realizado, ibov_futuro, data_corte,
+                 regime: int | None, ic, params: ParametrosAlocacao | None = None) -> ResultadoMes:
+    """Black-Litterman + Markowitz de um mês. `regime`: 0 calmo, 1 estresse,
+    None sem modulação. `ic`: None = previsão crua como view; número = views
+    calibradas (Grinold & Kahn; IC <= 0 -> sem views)."""
+    params = params or ParametrosAlocacao()
+    minimo = params.historico_minimo_meses
+    membros = covariancia.membros_investiveis(panel_df, retorno_realizado, data_corte, minimo)
+    if len(membros) * params.teto_por_ativo < 1 - 1e-12:
+        raise ValueError(
+            f"{data_corte:%Y-%m}: teto por ativo de {params.teto_por_ativo:.2%} com {len(membros)} ativos "
+            f"investíveis não permite investir 100% (precisa de teto >= {1 / max(len(membros), 1):.2%})"
+        )
+    sigma = covariancia.matriz_covariancia(retorno_realizado, panel_df, data_corte, minimo)
+    pesos_mkt = covariancia.pesos_mercado(panel_df, data_corte, retorno_realizado, minimo)
+    delta, delta_implicito, contingencia = covariancia.delta_mercado_detalhado(
+        ibov_futuro, panel_df, data_corte, params.delta_contingencia)
     pi = covariancia.prior_equilibrio(sigma, pesos_mkt, delta)
 
     # ic=None: previsão crua como view; com ic: views calibradas (Grinold & Kahn)
@@ -24,40 +71,64 @@ def pesos_do_mes(previsoes, panel_df, retorno_realizado,
         q = views.views_do_mes(previsoes, data_corte, membros)
     else:
         q = views.views_calibradas(previsoes, data_corte, membros, sigma, pi, ic)
-    omega = views.omega_das_views(sigma, q)
+    omega = views.omega_das_views(sigma, q, params.tau)
 
-    if com_regime == False:
-        fator = 1
-    else:
-        regime = consulta.regime_em(data_corte, resultados_dir=regime_resultados_dir)
-        fator = regime_mod.fator_regime(regime)
+    fator = 1 if regime is None else regime_mod.fator_regime(regime, params.g_regime)
 
-    posterior, _ = black_litterman.posterior_black_litterman(sigma, pi, q, omega * fator, tau=views.TAU)
+    posterior, _ = black_litterman.posterior_black_litterman(sigma, pi, q, omega * fator, tau=params.tau)
 
     # otimiza com Sigma, não Sigma+M (Idzorek, 2005): sem views o ótimo é
     # exatamente a carteira de mercado; com Sigma+M ele soma 1/(1+tau) e a
     # restrição de 100% investido completa o resto de forma distorcida
-    pesos = markowitz.otimizar_pesos(posterior, sigma, delta * fator, peso_maximo)
+    pesos = markowitz.otimizar_pesos(posterior, sigma, delta * fator, params.teto_por_ativo)
 
-    return pesos
+    if previsoes is None:
+        scores = pd.Series(dtype=float)
+    else:
+        mes = previsoes[previsoes.index.get_level_values("data") == data_corte].droplevel("data")
+        scores = mes[mes.index.intersection(membros)]
+    liquidez, historico = _excluidos(panel_df, retorno_realizado, data_corte, membros, minimo)
+    return ResultadoMes(data_corte, pesos, pesos_mkt, regime, float(fator), q, scores, pi, float(delta),
+                        float(delta_implicito), contingencia, ic, liquidez, historico)
 
 
-def run_backtest(previsoes, panel_df, com_regime, peso_maximo, regime_resultados_dir=None, ic=None):
-    """Roda pesos_do_mes de forma iterativa, entre 2022-mai/2026, devolvendo
+def pesos_do_mes(previsoes, panel_df, retorno_realizado,
+                 ibov_futuro, data_corte, com_regime, peso_maximo,
+                 regime_resultados_dir=None, ic=None, params: ParametrosAlocacao | None = None):
+    """Pesos de um mês (atalho de `detalhar_mes`, com o regime lido do JSON oficial).
+    `peso_maximo` tem precedência sobre `params.teto_por_ativo` (compatibilidade)."""
+    params = replace(params or ParametrosAlocacao(), teto_por_ativo=peso_maximo)
+    regime = consulta.regime_em(data_corte, resultados_dir=regime_resultados_dir) if com_regime else None
+    return detalhar_mes(previsoes, panel_df, retorno_realizado, ibov_futuro, data_corte, regime, ic, params).pesos
+
+
+def run_backtest(previsoes, panel_df, com_regime, peso_maximo=None, regime_resultados_dir=None, ic=None,
+                 params: ParametrosAlocacao | None = None,
+                 regime_fn: Callable[[pd.Timestamp], int] | None = None,
+                 datas=None):
+    """Roda a alocação mês a mês (padrão: painel.JANELA_AVALIACAO), devolvendo
     um DataFrame (data x ativo) com o peso de cada ativo do mes (0 onde nao
     tem peso). `regime_resultados_dir` permite apontar pra uma versão
-    alternativa do regime (ex: regime/resultados_v2/, com IPCA defasado)."""
+    alternativa do regime (ex: regime/resultados_v2/, com IPCA defasado);
+    `regime_fn(data) -> 0|1` substitui a leitura do JSON (ex.: SJM persistido).
+    `peso_maximo`, se dado, tem precedência sobre `params.teto_por_ativo`."""
+    params = params or ParametrosAlocacao()
+    if peso_maximo is not None:
+        params = replace(params, teto_por_ativo=peso_maximo)
+    if regime_fn is None:
+        regime_fn = lambda data: consulta.regime_em(data, resultados_dir=regime_resultados_dir)
 
-    retorno_realizado = covariancia.retorno_realizado(panel_df)
+    retorno_realizado = covariancia.retorno_realizado(panel_df, params.volume_minimo)
     ibov_futuro = painel.carregar_ibovespa()
 
-    datas = pd.date_range(*painel.JANELA_AVALIACAO, freq="MS")
+    if datas is None:
+        datas = pd.date_range(*painel.JANELA_AVALIACAO, freq="MS")
 
     pesos_mensais = {}
     for data_corte in datas:
-        pesos_mensais[data_corte] = pesos_do_mes(previsoes, panel_df, retorno_realizado,
-                                                 ibov_futuro, data_corte, com_regime,
-                                                 peso_maximo, regime_resultados_dir, ic)
+        regime = regime_fn(data_corte) if com_regime else None
+        pesos_mensais[data_corte] = detalhar_mes(previsoes, panel_df, retorno_realizado, ibov_futuro,
+                                                 data_corte, regime, ic, params).pesos
 
     return pd.DataFrame(pesos_mensais).T.fillna(0.0)
 

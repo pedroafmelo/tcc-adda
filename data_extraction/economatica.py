@@ -14,6 +14,7 @@ from pathlib import Path
 import pandas as pd
 
 from data_extraction import config, utils
+from relatorio.tempos import cronometro
 
 logger = utils.setup_logging(__name__)
 
@@ -30,6 +31,7 @@ ORIGENS = {
 }
 
 
+@cronometro("extracao_economatica")
 def converter_snapshots(origem: dict[str, Path], destino_dir: Path) -> list[Path]:
     """Converte cada CSV (latin1) em ``destino_dir/<nome>.parquet``, texto bruto preservado."""
     destino_dir.mkdir(parents=True, exist_ok=True)

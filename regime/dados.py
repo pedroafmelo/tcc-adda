@@ -76,7 +76,7 @@ def calcular_volatilidade_movel(serie: pd.Series, janela: int = 6) -> pd.Series:
     return resultado
 
 
-def extrair_serie_mercado(panel: pd.DataFrame, excluir: list[str] | tuple = ()) -> pd.DataFrame:
+def _serie_sem_dropna(panel: pd.DataFrame, excluir: list[str] | tuple = ()) -> pd.DataFrame:
     """Colapsa o painel (ativo, data) pra 1 linha por data (broadcast) +
     fatores próprios. `retorno_ibovespa` é o retorno REALIZADO terminado em
     `data` (ver comentário do shift -- não confundir com
@@ -110,4 +110,20 @@ def extrair_serie_mercado(panel: pd.DataFrame, excluir: list[str] | tuple = ()) 
     # diff/pct_change geram 1 NaN na primeira linha (2010-01); ipca tem 1 na
     # ponta mais recente (ainda não divulgado) -- ambos de borda, sem custo.
     # `excluir`: variáveis tiradas da série (ablação, ex. ["delta_trends_crise"])
-    return serie_mercado.drop(columns=list(excluir)).sort_index().dropna()
+    return serie_mercado.drop(columns=list(excluir)).sort_index()
+
+
+def extrair_serie_mercado(panel: pd.DataFrame, excluir: list[str] | tuple = ()) -> pd.DataFrame:
+    """Série mensal das entradas do SJM, só com os meses completos (ver
+    `_serie_sem_dropna`)."""
+    return _serie_sem_dropna(panel, excluir).dropna()
+
+
+def entradas_faltando(panel: pd.DataFrame, data: pd.Timestamp) -> list[str]:
+    """Entradas do SJM sem valor no mês (o mês sai da série em
+    `extrair_serie_mercado` e fica sem regime) -- para o allocate avisar."""
+    completa = _serie_sem_dropna(panel)
+    if data not in completa.index:
+        return ["todas (mês fora do painel)"]
+    linha = completa.loc[data]
+    return sorted(linha.index[linha.isna()])

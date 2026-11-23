@@ -1,0 +1,85 @@
+{
+  "carteira": {
+    "regime_original": {
+      "ic_medio": -0.005417355809445497,
+      "ic_holdout": 0.04239314101467945,
+      "sharpe_ls": -0.2968766655248365,
+      "acumulado_bruto": 0.46515177624273796,
+      "acumulado_liquido": 0.35144532551281626,
+      "sharpe_liquido": -0.19698234098179349,
+      "max_drawdown": -0.18059678045630423,
+      "turnover_medio": 0.3903865485828508,
+      "holdout_bruto": 0.36340444203665556
+    },
+    "regime_sem_crise": {
+      "ic_medio": -0.005417355809445497,
+      "ic_holdout": 0.04239314101467945,
+      "sharpe_ls": -0.2968766655248365,
+      "acumulado_bruto": 0.46515177624273796,
+      "acumulado_liquido": 0.35144532551281626,
+      "sharpe_liquido": -0.19698234098179349,
+      "max_drawdown": -0.18059678045630423,
+      "turnover_medio": 0.3903865485828508,
+      "holdout_bruto": 0.36340444203665556
+    },
+    "sem_regime": {
+      "ic_medio": -0.005417355809445497,
+      "ic_holdout": 0.04239314101467945,
+      "sharpe_ls": -0.2968766655248365,
+      "acumulado_bruto": 0.34804740079578766,
+      "acumulado_liquido": 0.23444359393369796,
+      "sharpe_liquido": -0.2905956101264335,
+      "max_drawdown": -0.2435037319992357,
+      "turnover_medio": 0.4245718260101056,
+      "holdout_bruto": 0.36340444203665556
+    }
+  },
+  "meses_em_estresse": {
+    "regime_original": [
+      "2022-02-01",
+      "2022-04-01",
+      "2022-05-01",
+      "2022-06-01",
+      "2022-07-01",
+      "2022-08-01",
+      "2022-09-01",
+      "2022-10-01",
+      "2022-11-01",
+      "2022-12-01"
+    ],
+    "regime_sem_crise": [
+      "2022-02-01",
+      "2022-04-01",
+      "2022-05-01",
+      "2022-06-01",
+      "2022-07-01",
+      "2022-08-01",
+      "2022-09-01",
+      "2022-10-01",
+      "2022-11-01",
+      "2022-12-01"
+    ]
+  },
+  "meses_que_mudaram": [],
+  "feat_weights": {
+    "regime_original": {
+      "vix": 0.9789,
+      "ipca": 0.2434,
+      "delta_cdi": 0.0442,
+      "retorno_usd_brl": 0.1304,
+      "delta_trends_crise": 0.0557,
+      "retorno_ibovespa": 0.0271,
+      "vol_mercado": 0.5283,
+      "wml": 0.0588
+    },
+    "regime_sem_crise": {
+      "vix": 0.9789,
+      "ipca": 0.2434,
+      "delta_cdi": 0.0442,
+      "retorno_usd_brl": 0.1304,
+      "retorno_ibovespa": 0.0271,
+      "vol_mercado": 0.5283,
+      "wml": 0.0588
+    }
+  }
+}

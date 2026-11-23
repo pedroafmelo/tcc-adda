@@ -24,6 +24,7 @@ import requests
 from pytrends.request import TrendReq
 
 from data_extraction import config, utils
+from relatorio.tempos import cronometro
 
 logger = utils.setup_logging(__name__)
 
@@ -227,6 +228,7 @@ def _caminho_cache(termo: str, timeframe: str = config.TIMEFRAME) -> Path:
     return config.DATA_RAW / "trends" / "_cache" / f"{seguro}__{tf}.parquet"
 
 
+@cronometro("extracao_trends")
 def extrair(data_exec: date | None = None, provider=None) -> Path:
     """Executa a extração completa do Google Trends para o universo + macro.
 

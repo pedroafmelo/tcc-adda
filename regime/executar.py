@@ -13,6 +13,7 @@ import numpy as np
 
 from mega_brain import painel as painel_mod
 from regime import dados, sjm
+from relatorio.tempos import cronometro
 
 RESULTADOS = Path(__file__).resolve().parent / "resultados_v2"  # regime oficial (o que o backtest lê)
 
@@ -24,6 +25,7 @@ JUMP_PENALTY = 5.0
 MAX_FEATS = 4.0
 
 
+@cronometro("regime_sjm")
 def rodar_tudo(resultados_dir: Path = RESULTADOS, excluir: list[str] | tuple = ()) -> dict:
     panel = painel_mod.construir_painel()
     serie = dados.extrair_serie_mercado(panel, excluir)
@@ -71,6 +73,21 @@ def rodar_tudo(resultados_dir: Path = RESULTADOS, excluir: list[str] | tuple = (
     grade.to_csv(resultados_dir / "grid_search.csv", index=False)
 
     return resultado
+
+
+def ajustar_para_artefato(panel) -> dict:
+    """SJM final (mesmos hiperparâmetros e treino de `rodar_tudo`, sem a grade, que
+    é só relatório) com o clipper e o scaler -- o que `adda regime` salva em disco."""
+    serie = dados.extrair_serie_mercado(panel)
+    treino_proc, _, clipper, scaler = sjm.preparar_dados_com_transformadores(serie)
+    retorno_treino = serie.loc[: sjm.FIM_TREINO, "retorno_ibovespa"]
+    modelo = sjm.ajustar_modelo_final(treino_proc, retorno_treino, n_components=N_COMPONENTS,
+                                      jump_penalty=JUMP_PENALTY, max_feats=MAX_FEATS)
+    return {
+        "modelo": modelo, "clipper": clipper, "scaler": scaler, "colunas": list(serie.columns),
+        "hiperparametros": {"n_components": N_COMPONENTS, "jump_penalty": JUMP_PENALTY, "max_feats": MAX_FEATS},
+        "fim_treino": sjm.FIM_TREINO,
+    }
 
 
 if __name__ == "__main__":
