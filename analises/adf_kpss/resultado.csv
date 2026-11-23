@@ -1,0 +1,9 @@
+variavel,p_adf,p_kpss,conclusao
+vix,2.0787115114494555e-05,0.1,estacionária
+ipca,2.2493160792222684e-07,0.1,estacionária
+delta_cdi,0.5049681268957924,0.1,inconclusiva
+retorno_usd_brl,7.255016553736374e-23,0.1,estacionária
+delta_trends_crise,0.0008379022240285153,0.1,estacionária
+retorno_ibovespa,1.9867101347473559e-16,0.1,estacionária
+vol_mercado,4.308210624437742e-13,0.09672309564214912,estacionária
+wml,1.0495899798780229e-17,0.1,estacionária

@@ -1,0 +1,19 @@
+rota,rodada,motivo,mensagem
+structured,1,cobertura,A feature criada possui uma cobertura menor que 50.00%.Não faz sentido continuar com a feature
+structured,1,erro de execução,erro ao executar compute_feature: name 'enumerate' is not defined
+structured,1,cobertura,A feature criada possui uma cobertura menor que 50.00%.Não faz sentido continuar com a feature
+structured,1,cobertura,A feature criada possui uma cobertura menor que 50.00%.Não faz sentido continuar com a feature
+structured,1,look-ahead,possível look-ahead: Series are different
+structured,1,erro de execução,erro ao executar compute_feature: Length of new_levels (3) must be <= self.nlevels (2)
+structured,1,redundância,A feature criada possui uma correlação superior a 95.00%.com outras já criadas. Não faz sentido mantê-la.
+dspy,1,cobertura,A feature criada possui uma cobertura menor que 50.00%.Não faz sentido continuar com a feature
+structured,2,cobertura,A feature criada possui uma cobertura menor que 50.00%.Não faz sentido continuar com a feature
+structured,2,cobertura,A feature criada possui uma cobertura menor que 50.00%.Não faz sentido continuar com a feature
+structured,2,cobertura,A feature criada possui uma cobertura menor que 50.00%.Não faz sentido continuar com a feature
+structured,2,cobertura,A feature criada possui uma cobertura menor que 50.00%.Não faz sentido continuar com a feature
+structured,2,cobertura,A feature criada possui uma cobertura menor que 50.00%.Não faz sentido continuar com a feature
+structured,2,cobertura,A feature criada possui uma cobertura menor que 50.00%.Não faz sentido continuar com a feature
+structured,2,cobertura,A feature criada possui uma cobertura menor que 50.00%.Não faz sentido continuar com a feature
+structured,2,cobertura,A feature criada possui uma cobertura menor que 50.00%.Não faz sentido continuar com a feature
+structured,2,cobertura,A feature criada possui uma cobertura menor que 50.00%.Não faz sentido continuar com a feature
+structured,2,cobertura,A feature criada possui uma cobertura menor que 50.00%.Não faz sentido continuar com a feature

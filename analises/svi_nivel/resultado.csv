@@ -1,0 +1,26 @@
+id,rota,usa_trends,correlacao_minima,invariante_a_escala,justificativa
+0,baseline,False,1.0,True,Momentum de preço 12m-1m (Jegadeesh-Titman): ações que subiram mais nos últimos 12 meses (excluindo o mês mais
+1,baseline,False,0.9999999999999999,True,Value (earnings yield = 1/P_L): ações mais baratas em relação ao lucro que geram tendem a ter retorno esperado
+2,baseline,False,1.0,True,Size: empresas menores tendem a ter retorno esperado maior que empresas grandes (small-cap premium).
+3,baseline,False,1.0,True,Qualidade (ROE): empresas mais rentáveis sobre o patrimônio líquido tendem a superar empresas menos rentáveis.
+125,baseline,True,0.9999999992080876,True,"Variação mensal da atenção do Google Trends pelo ticker, sem mais processamento -- referência pra medir se a a"
+35,dspy,True,0.9999999999999999,True,Quando o crescimento da atenção por notícia/evento (`trends_empresa`) supera o crescimento do volume financeir
+36,dspy,True,0.9999999883843573,True,Isola o contágio setorial genuíno de atenção (pico idiossincrático em `trends_setor` acima do seu próprio padr
+41,dspy,True,0.9999999985887261,True,"Um pico de atenção de busca por ""inflação"" acima do padrão histórico funciona como sinal de regime de ansiedad"
+44,dspy,True,0.9999999991470443,True,Crescimento de receita líquida acompanhado por um pico anormal de atenção de busca por notícia/evento (`trends
+45,dspy,True,0.9999999999679099,True,"Quando a busca idiossincrática pelo ticker (intenção de negociar, não contágio setorial) sobe acima do seu pró"
+50,dspy,False,1.0,True,Crescimento real de receita (deflacionado pela inflação acumulada em 12 meses) combinado com earnings yield el
+55,dspy,False,1.0,True,"Quando a receita líquida cresce mais rápido do que a capitalização de mercado em uma janela de 12 meses, a emp"
+59,dspy,False,1.0,True,Crescimento de receita líquida acompanhado de expansão simultânea de margem líquida sinaliza alavancagem opera
+64,dspy,True,0.9999999999999999,True,"Quando a atenção de busca por ""crise""/""recessão"" dispara acima do próprio padrão histórico — sinal de regime d"
+116,dspy,True,1.0,True,"Um choque anormal de atenção de varejo a ""dólar"" funciona como sinal de regime cambial, e cruzá-lo com a sensi"
+12,structured,True,0.9999999999469985,True,Um choque de atenção setorial (variação de trends_setor) reflete contágio de busca que não diferencia ativos d
+34,structured,True,0.9999999999999998,True,Mede a duração (em meses consecutivos) em que a intenção de negociação via checagem de cotação/home broker (tr
+69,structured,True,0.999999882419373,True,"Captura picos anormais de busca pelo nome da empresa (atenção de notícia, não necessariamente de intenção de n"
+71,structured,True,0.9999999800237882,True,Interage a surpresa de atenção própria do ticker (z-score temporal de trends_ticker) com o regime de aversão a
+73,structured,True,0.9999999999616579,True,Captura a hipótese de difusão lenta de informação (Hong & Stein): uma surpresa de atenção de intenção de negoc
+75,structured,True,0.9999999999008622,True,Interage a surpresa de atenção de intenção de negociar (z-score temporal de trends_ticker) com o crescimento r
+78,structured,True,1.0,True,Quando a atenção macro ao dólar (trends_macro_dolar) dispara acima do seu próprio histórico — um sinal de regi
+79,structured,True,0.9999999993171746,True,Quando a atenção macro a 'juros' dispara acima do seu próprio histórico — sinal de humor geral do mercado em r
+81,structured,False,1.0,True,Uma surpresa inflacionária (IPCA acima do seu próprio histórico recente) deveria beneficiar relativamente empr
+85,structured,False,1.0,True,Um choque positivo na taxa de juros real (nivel nominal de politica monetaria mensalizado menos inflacao corre
