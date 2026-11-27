@@ -52,6 +52,9 @@ def avaliar(
     cdi = panel_base["cdi"].groupby(level="data").first() / 100
     carteira = executar_comparacao._metricas(pesos, retorno_futuro, cdi)
     carteira_holdout = executar_comparacao._metricas(pesos, retorno_futuro, cdi, INICIO_HOLDOUT)
+    # o max_drawdown de _metricas é do retorno bruto; aqui também o líquido, como o acumulado e o Sharpe
+    bruto = backtest.retorno_carteira(pesos, retorno_futuro)
+    liquido = backtest.retorno_liquido_de_custo(bruto, backtest.turnover_mensal(pesos), executar_comparacao.CUSTO_BPS)
     return {
         "ic_medio": float(toda.ic_medio),
         "ic_holdout": float(holdout.ic_medio),
@@ -60,6 +63,7 @@ def avaliar(
         "acumulado_liquido": carteira["acumulado_liquido"],
         "sharpe_liquido": carteira["sharpe_liquido"],
         "max_drawdown": carteira["max_drawdown"],
+        "max_drawdown_liquido": float(backtest.drawdown_maximo(liquido)),
         "turnover_medio": carteira["turnover_medio"],
         "holdout_bruto": carteira_holdout["acumulado_bruto"],
     }

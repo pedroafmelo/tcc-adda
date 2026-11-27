@@ -19,3 +19,6 @@ class ParametrosAlocacao:
     volume_minimo: float = 50_000  # volume financeiro do mês anterior (filtro de liquidez)
     delta_contingencia: float = 2.5  # δ usado quando o δ implícito sai <= 0
     historico_minimo_meses: int = 24
+    # onde o g atua (oficial: nos dois); desligar um só serve à decomposição do efeito do regime
+    regime_no_omega: bool = True
+    regime_no_delta: bool = True

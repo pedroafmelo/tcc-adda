@@ -8,6 +8,7 @@
       "acumulado_liquido": 0.35144532551281626,
       "sharpe_liquido": -0.19698234098179349,
       "max_drawdown": -0.18059678045630423,
+      "max_drawdown_liquido": -0.19248639432850456,
       "turnover_medio": 0.3903865485828508,
       "holdout_bruto": 0.36340444203665556
     },
@@ -19,6 +20,7 @@
       "acumulado_liquido": 0.35144532551281626,
       "sharpe_liquido": -0.19698234098179349,
       "max_drawdown": -0.18059678045630423,
+      "max_drawdown_liquido": -0.19248639432850456,
       "turnover_medio": 0.3903865485828508,
       "holdout_bruto": 0.36340444203665556
     },
@@ -30,6 +32,7 @@
       "acumulado_liquido": 0.23444359393369796,
       "sharpe_liquido": -0.2905956101264335,
       "max_drawdown": -0.2435037319992357,
+      "max_drawdown_liquido": -0.2604452493418289,
       "turnover_medio": 0.4245718260101056,
       "holdout_bruto": 0.36340444203665556
     }

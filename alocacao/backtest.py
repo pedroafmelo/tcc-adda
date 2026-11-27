@@ -75,12 +75,14 @@ def detalhar_mes(previsoes, panel_df, retorno_realizado, ibov_futuro, data_corte
 
     fator = 1 if regime is None else regime_mod.fator_regime(regime, params.g_regime)
 
-    posterior, _ = black_litterman.posterior_black_litterman(sigma, pi, q, omega * fator, tau=params.tau)
+    fator_omega = fator if params.regime_no_omega else 1
+    fator_delta = fator if params.regime_no_delta else 1
+    posterior, _ = black_litterman.posterior_black_litterman(sigma, pi, q, omega * fator_omega, tau=params.tau)
 
     # otimiza com Sigma, não Sigma+M (Idzorek, 2005): sem views o ótimo é
     # exatamente a carteira de mercado; com Sigma+M ele soma 1/(1+tau) e a
     # restrição de 100% investido completa o resto de forma distorcida
-    pesos = markowitz.otimizar_pesos(posterior, sigma, delta * fator, params.teto_por_ativo)
+    pesos = markowitz.otimizar_pesos(posterior, sigma, delta * fator_delta, params.teto_por_ativo)
 
     if previsoes is None:
         scores = pd.Series(dtype=float)

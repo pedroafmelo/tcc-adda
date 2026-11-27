@@ -99,3 +99,30 @@ def test_allocate_igual_ao_backtest_nas_outras_configuracoes(bruto, config, mes)
     linha = bruto["_pesos"]["bl"][f"{config}_com_regime"].loc[pd.Timestamp(f"{mes}-01")]
     pd.testing.assert_series_equal(a.atual.pesos.reindex(linha.index, fill_value=0.0), linha,
                                    check_exact=False, rtol=0, atol=1e-12, check_names=False)
+
+
+@pytest.mark.parametrize("tipo", ["min_risk", "max_ret", "max_sharpe"])
+def test_markowitz_recebe_covariancia_positiva_semidefinida(monkeypatch, tipo):
+    """A Riskfolio tira a raiz da matriz: com autovalor negativo (covariância par a par
+    crua) ela otimizaria outro risco. Tem de receber a Σ do Black-Litterman, todo mês."""
+    import numpy as np
+
+    from adda import configuracao
+    from alocacao import backtest_alternativos, covariancia
+    from mega_brain import painel
+
+    cfg = configuracao.carregar(configuracao.CONFIG_OFICIAL)
+    configuracao.aplicar(cfg)
+    panel = painel.construir_painel()
+    retornos = covariancia.retorno_realizado(panel, cfg.alocacao.volume_minimo)
+    entregues = []
+    monkeypatch.setattr(backtest_alternativos, tipo, lambda retorno, referencia, sigma, teto: entregues.append(sigma))
+    datas = pd.date_range(*cfg.treino["janela_avaliacao"], freq="MS")
+    for data in datas:
+        backtest_alternativos.pesos_do_mes_mv(retornos, panel["cdi"].groupby(level="data").first() / 100, data, tipo,
+                                              panel, cfg.alocacao)
+    assert len(entregues) == len(datas) == 53
+    for data, sigma in zip(datas, entregues):
+        assert np.linalg.eigvalsh(sigma.values).min() > 0, f"{tipo} {data:%Y-%m}: Σ com autovalor <= 0"
+        pd.testing.assert_frame_equal(sigma, covariancia.matriz_covariancia(retornos, panel, data,
+                                                                            cfg.alocacao.historico_minimo_meses))

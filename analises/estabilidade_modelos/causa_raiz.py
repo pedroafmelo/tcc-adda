@@ -71,16 +71,22 @@ def t1(Xc, alvo, janelas, params) -> pd.DataFrame:
     return pd.DataFrame(linhas)
 
 
-def t2(configs, panel, alvo) -> pd.DataFrame:
+def t2(configs, panel, alvo, config: str = "combined") -> pd.DataFrame:
     elegivel = contract.elegibilidade(panel)
     linhas = []
-    for registro in configs["combined"]:
-        # mesma conta da descoberta: feature crua normalizada, só membros, sem ffill
+    for registro in configs[config]:
+        # mesma conta da descoberta: feature crua normalizada, só membros, sem ffill (IC e Sharpe)
         bruto = validation.executar_candidata(registro["code"], panel)
         f = contract.normalizar_cross_sectional(bruto, elegivel).where(elegivel)
         ic = scoring.calcular_ic_mensal(f.dropna(), alvo)
         linha = {"id": registro["id"], "rota": registro["rota"], "ic_manifest": registro["ic_medio"]}
         linha |= {nome: ic[ini:fim].mean() for nome, (ini, fim) in PERIODOS.items()}
+        # Sharpe da carteira dólar-neutra das candidatas (scoring.calcular_sharpe_carteira), por período
+        datas = f.index.get_level_values("data")
+        linha |= {f"sharpe {nome}": scoring.calcular_sharpe_carteira(
+                      f[(datas >= pd.Timestamp(ini)) & (datas <= pd.Period(fim).end_time)], alvo)
+                  for nome, (ini, fim) in PERIODOS.items()}
+        linha["sharpe_manifest"] = registro["sharpe"]
         linhas.append(linha)
     return pd.DataFrame(linhas)
 

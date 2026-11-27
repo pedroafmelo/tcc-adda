@@ -109,7 +109,7 @@ def series(docs: dict, com_regime: bool) -> dict[str, pd.Series]:
 
 METRICAS_ABLACAO = {"ic_medio": ("IC médio", 4, False), "acumulado_bruto": ("Acum. bruto", 1, True),
                     "acumulado_liquido": ("Acum. líquido", 1, True), "sharpe_liquido": ("Sharpe líq.", 2, False),
-                    "max_drawdown": ("Máx. drawdown", 1, True)}
+                    "max_drawdown_liquido": ("Máx. drawdown líq.", 1, True)}
 
 
 def _fmt(valor: float, casas: int, percentual: bool) -> str:

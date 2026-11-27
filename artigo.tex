@@ -1,0 +1,1776 @@
+\documentclass[12pt,a4paper]{article}
+
+% ============================================================
+% PACOTES
+% ============================================================
+
+% Inserção de imagens
+\usepackage{graphicx}
+
+% Margens conforme padrão UFPB/CCTA
+\usepackage[
+    top=3cm,
+    left=3cm,
+    right=2cm,
+    bottom=2cm
+]{geometry}
+\usepackage{tikz}
+
+\usetikzlibrary{shapes, positioning, fit, arrows.meta}
+
+% Fonte Times New Roman
+% Compilação: XeLaTeX ou LuaLaTeX
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+
+% Espaçamento entre linhas
+\usepackage{setspace}
+
+% Definição do comando \fonte (força quebra de parágrafo e
+% centraliza, evitando que o texto se misture com a última
+% linha da tabela/quadro/figura anterior)
+\newcommand{\fonte}[1]{%
+  \par\vspace{2mm}
+  {\centering\footnotesize Fonte: #1\par}%
+}
+\onehalfspacing
+
+% Nomenclatura das legendas em português (ABNT), já que o
+% documento não carrega o pacote babel
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabela}
+
+% Texto justificado
+\usepackage{ragged2e}
+\justifying
+
+% Tabelas
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{multirow}
+\usepackage[table]{xcolor}
+\usepackage{longtable}
+
+% Fórmulas
+\usepackage{amsmath}
+\usepackage{titlesec}
+
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+
+% esquemas
+\usepackage{tikz}
+
+% graficos
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+
+
+% ------------------------------------------------------------
+% Sumário clicável (hyperref) e marcadores de PDF
+% ------------------------------------------------------------
+\usepackage[
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=black,
+    linktoc=all,
+    bookmarksopen=true,
+    bookmarksnumbered=true,
+    pdfstartview=FitH
+]{hyperref}
+\usepackage{bookmark}
+
+% ------------------------------------------------------------
+% Distinção ABNT entre Tabela (dado numérico/estatístico) e
+% Quadro (conteúdo textual/qualitativo), com contadores e
+% legendas independentes. Legenda no topo, como nas Tabelas
+% (estilo "plaintop", já definido pelo pacote float).
+% ------------------------------------------------------------
+\floatstyle{plaintop}
+\newfloat{quadro}{H}{loq}
+\floatname{quadro}{Quadro}
+
+% ============================================================
+% INÍCIO DO DOCUMENTO
+% ============================================================
+
+\begin{document}
+
+
+% ============================================================
+% CAPA
+% ============================================================
+
+\begin{titlepage}
+
+\thispagestyle{empty}
+
+\begin{center}
+
+    % Brasão da UFPB
+    \includegraphics[width=0.20\textwidth]{Brasão_UFPB.png}
+
+    \vspace{1cm}
+
+    % Instituição
+    \textbf{
+        UNIVERSIDADE FEDERAL DA PARAÍBA\\
+        CENTRO DE CIÊNCIAS SOCIAIS APLICADAS\\
+        CURSO DE CIÊNCIA DE DADOS PARA NEGÓCIOS
+    }
+
+    \vfill
+
+    % Autor
+    \textbf{
+        PEDRO AUGUSTO AMORIM FIGUEIREDO DE MELO
+    }
+
+    \vspace{2.5cm}
+
+    % Título
+    \textbf{
+        ALTERNATIVE DATA DYNAMIC ALLOCATION: ESTEIRA SISTEMÁTICA DE INTEGRAÇÃO DE DADOS ALTERNATIVOS À FORMAÇÃO DE CARTEIRAS, APLICADA À ATENÇÃO DO INVESTIDOR NO MERCADO BRASILEIRO
+        }
+    \vfill
+
+    % Local e ano
+    \textbf{
+        JOÃO PESSOA\\
+        2026
+    }
+
+\end{center}
+
+\end{titlepage}
+
+
+% ============================================================
+% FOLHA DE ROSTO
+% ============================================================
+
+\pagenumbering{arabic}
+\setcounter{page}{2}
+
+\thispagestyle{empty}
+
+\begin{center}
+
+    \textbf{
+        PEDRO AUGUSTO AMORIM FIGUEIREDO DE MELO
+    }
+
+    \vfill
+
+    \textbf{
+    ALTERNATIVE DATA DYNAMIC ALLOCATION: ESTEIRA SISTEMÁTICA DE INTEGRAÇÃO DE DADOS ALTERNATIVOS À FORMAÇÃO DE CARTEIRAS, APLICADA À ATENÇÃO DO INVESTIDOR NO MERCADO BRASILEIRO
+    }
+
+\end{center}
+
+\vspace{2cm}
+
+
+\noindent
+\hfill
+\begin{minipage}{0.5\textwidth}
+    \setlength{\parindent}{0pt}
+    Trabalho de Conclusão de Curso apresentado ao Curso de Ciência de Dados para Negócios da Universidade Federal da Paraíba, como requisito parcial à obtenção do título de Bacharel em Ciência de Dados para Negócios.
+    \vspace{1cm} \\ 
+    Orientador: Prof. Dr. Orleans Silva Martins
+\end{minipage}
+\\ 
+
+
+\vfill
+
+\begin{center}
+    \textbf{
+        JOÃO PESSOA\\
+        2026
+    }
+\end{center}
+
+
+% ============================================================
+% RESUMO
+% ============================================================
+
+\newpage
+
+\section*{\centering RESUMO}
+\addcontentsline{toc}{section}{RESUMO}
+
+\noindent
+A busca pela utilização de dados alternativos nos processos de tomada de decisão tem se tornado cada vez mais latente no mercado financeiro mundial. Neste universo, as informações que mensuram a atenção do investidor de varejo ganham destaque pela sua disponibilidade e tempestividade, que permitem a construção de sistemas capazes de transformar o seu caráter reativo em estratégias de investimentos robustas. Este trabalho propõe a construção da \textit{Alternative Data Dynamic Allocation} (ADDA),  uma esteira sistemática capaz de incorporar estes sinais de atenção como evidência quantitativa para a otimização de carteiras. Utilizando o universo de ações do Ibovespa e dados de volume de pesquisa do \textit{Google Trends} do período de 2010 a 2026, a estrutura combina a geração de \textit{features} por modelos de inteligência artificial generativa, métodos preditivos e modelos de alocação bayesianos na construção de portfólios \textit{long-only}. Com a melhor configuração elevando o sharpe do IBOV de x pra y após a otimização e cálculo de custos, os resultados apontam um impacto 
+
+A ferramenta descrita e entregue neste estudo permite a incorporação desta fonte de informação às decisões de alocação de investidores e gestoras de patrimônio, de forma disciplinada e interpretável.
+
+\vspace{0.5cm}
+
+\noindent
+\textbf{Palavras-chave:} atenção do investidor; alocação de ativos; otimização bayesiana; dados alternativos; mercado financeiro brasileiro.
+
+% ============================================================
+% ABSTRACT
+% ============================================================
+
+\newpage
+
+\section*{\centering ABSTRACT}
+\addcontentsline{toc}{section}{ABSTRACT}
+
+\noindent
+Interest in incorporating alternative data into decision-making processes has grown increasingly prominent in global financial markets. Within this context, data capturing retail investor attention stand out for their availability, low cost, and timeliness, enabling the development of systems that translate the reactive nature of such attention into robust investment strategies. This study proposes a systematic pipeline that incorporates these attention signals as quantitative evidence for portfolio optimization within a framework that combines predictive and Bayesian methods to construct \textit{long-only} portfolios. \textit{Alternative Data Dynamic Allocation}, the tool developed and presented in this study, enables investors and wealth management firms to incorporate this information into their allocation decisions in a disciplined and interpretable manner. Evaluation results show a substantial increase in the Sharpe ratio over the test period.
+
+\vspace{0.5cm}
+
+\noindent
+\textbf{Keywords:} investor attention; asset allocation; Bayesian optimization; alternative data; Brazilian financial market.
+
+\newpage
+
+\section*{\centering AGRADECIMENTOS}
+\addcontentsline{toc}{section}{AGRADECIMENTOS}
+
+\newpage
+
+% ---------- LISTA DE FIGURAS ----------
+\renewcommand{\listfigurename}{\centering LISTA DE FIGURAS}
+\phantomsection
+\addcontentsline{toc}{section}{LISTA DE FIGURAS}
+\listoffigures
+
+\newpage
+
+% ---------- LISTA DE QUADROS ----------
+\phantomsection
+\addcontentsline{toc}{section}{LISTA DE QUADROS}
+\listof{quadro}{\centering LISTA DE QUADROS}
+
+\newpage
+
+% ---------- LISTA DE TABELAS ----------
+\renewcommand{\listtablename}{\centering LISTA DE TABELAS}
+\phantomsection
+\addcontentsline{toc}{section}{LISTA DE TABELAS}
+\listoftables
+
+\newpage
+
+% ---------- LISTA DE SIGLAS ----------
+% Ordem alfabética. Cobre as siglas do corpo do texto, das tabelas, dos quadros e das
+% figuras (fora Resumo, Abstract e Conclusão, que serão reescritos). Nomes próprios de
+% bibliotecas sem expansão (NumPy, SciPy, PyTorch, cvxpy, SerpApi) ficaram de fora.
+\section*{\centering LISTA DE SIGLAS}
+\phantomsection
+\addcontentsline{toc}{section}{LISTA DE SIGLAS}
+
+\begin{list}{}{%
+  \setlength{\labelwidth}{2.6cm}%
+  \setlength{\labelsep}{0.4cm}%
+  \setlength{\leftmargin}{3.0cm}%
+  \setlength{\itemsep}{0pt}%
+  \setlength{\parsep}{0pt}%
+  \renewcommand{\makelabel}[1]{#1\hfill}}
+\item[ADDA] \textit{Alternative Data Dynamic Allocation}
+\item[ADF] \textit{Augmented Dickey-Fuller} (teste de Dickey-Fuller aumentado)
+\item[API] \textit{Application Programming Interface}
+\item[B3] Brasil, Bolsa, Balcão
+\item[BAB] \textit{Betting Against Beta} (fator de aposta contra o beta)
+\item[BCB] Banco Central do Brasil
+\item[BL] Black-Litterman
+\item[bps] \textit{basis points} (pontos-base; 1 bp = 0,01\%)
+\item[CAPM] \textit{Capital Asset Pricing Model} (modelo de precificação de ativos de capital)
+\item[CBOE] \textit{Chicago Board Options Exchange}
+\item[CDI] Certificado de Depósito Interbancário
+\item[DSPy] \textit{Declarative Self-improving Python}
+\item[ELT] \textit{Extract, Load, Transform} (extração, carga e transformação)
+\item[ES] \textit{Early Stopping} (parada antecipada)
+\item[ETL] \textit{Extract, Transform, Load} (extração, transformação e carga)
+\item[GPU] \textit{Graphics Processing Unit}
+\item[GRU] \textit{Gated Recurrent Unit}
+\item[HML] \textit{High Minus Low} (fator valor)
+\item[HTTP] \textit{Hypertext Transfer Protocol}
+\item[IA] Inteligência Artificial
+\item[IBOV] Índice Bovespa (Ibovespa)
+\item[IC] \textit{Information Coefficient} (coeficiente de informação)
+\item[IML] \textit{Illiquid Minus Liquid} (fator iliquidez)
+\item[IPCA] Índice Nacional de Preços ao Consumidor Amplo
+\item[KPSS] Kwiatkowski-Phillips-Schmidt-Shin (teste de estacionariedade)
+\item[LLM] \textit{Large Language Model} (modelo de linguagem de grande porte)
+\item[LSTM] \textit{Long Short-Term Memory}
+\item[MIPROv2] \textit{Multiprompt Instruction Proposal Optimizer}, versão 2
+\item[Mkt$-$Rf] Retorno do mercado em excesso à taxa livre de risco (fator mercado)
+\item[NEFIN] Núcleo de Pesquisa em Economia Financeira da Universidade de São Paulo
+\item[OSQP] \textit{Operator Splitting Quadratic Program}
+\item[PDF] \textit{Portable Document Format}
+\item[PTAX] Taxa de câmbio de referência do Banco Central do Brasil
+\item[RAM] \textit{Random Access Memory}
+\item[RF] \textit{Random Forest}
+\item[RNN] \textit{Recurrent Neural Network} (rede neural recorrente)
+\item[SDK] \textit{Software Development Kit}
+\item[Selic] Sistema Especial de Liquidação e de Custódia (taxa básica de juros)
+\item[SGS] Sistema Gerenciador de Séries Temporais
+\item[SJM] \textit{Sparse Jump Model}
+\item[SMB] \textit{Small Minus Big} (fator tamanho)
+\item[S\&P 500] \textit{Standard \& Poor's 500}
+\item[SVI] \textit{Search Volume Index} (índice de volume de buscas)
+\item[TMP] Teoria Moderna do Portfólio
+\item[VIX] \textit{CBOE Volatility Index} (índice de volatilidade implícita do S\&P 500)
+\item[WML] \textit{Winners Minus Losers} (fator \textit{momentum})
+\item[XGBoost] \textit{eXtreme Gradient Boosting}
+\end{list}
+
+\newpage
+
+% ---------- LISTA DE SÍMBOLOS ----------
+% Na ordem em que aparecem no texto. ATENÇÃO (ver relatorio.md, achados C-10 a C-13):
+% - $z_{i,t}$ tem hoje dois significados (seleção de features e Equação eq:views-gk).
+%   A lista abaixo já supõe a troca sugerida: $\tilde{y}_{i,t}$ na equação das views.
+%   Se a troca não for feita, apague a linha de $\tilde{y}_{i,t}$ e acrescente o segundo
+%   significado na linha de $z_{i,t}$.
+% - $t$ é índice de mês e também a estatística t; $\sigma$ aparece como $\sigma(\cdot)$
+%   e como $\sigma_{i,t}$; $g$ aparece com e sem o índice $t$.
+\section*{\centering LISTA DE SÍMBOLOS}
+\phantomsection
+\addcontentsline{toc}{section}{LISTA DE SÍMBOLOS}
+
+\begin{list}{}{%
+  \setlength{\labelwidth}{2.6cm}%
+  \setlength{\labelsep}{0.4cm}%
+  \setlength{\leftmargin}{3.0cm}%
+  \setlength{\itemsep}{0pt}%
+  \setlength{\parsep}{0pt}%
+  \renewcommand{\makelabel}[1]{#1\hfill}}
+\item[$\tau$] Escalar de incerteza do retorno de equilíbrio no Black-Litterman
+\item[$M$] Mês de referência de um dado divulgado com defasagem
+\item[$i$, $j$] Índices dos ativos
+\item[$t$] Índice do mês (mês de decisão)
+\item[$z_{i,t}$] Valor da \textit{feature} do ativo $i$ no mês $t$, padronizado entre os ativos do mês (\textit{z-score cross-sectional})
+\item[$r_{i,t+1}$] Retorno do ativo $i$ entre os meses $t$ e $t+1$
+\item[$r_{IBOV,t+1}$] Retorno do Ibovespa entre os meses $t$ e $t+1$
+\item[$r^e_{i,t+1}$] Retorno do ativo $i$ em excesso ao Ibovespa entre $t$ e $t+1$
+\item[$\text{posto}(\cdot)$] Posição do ativo na ordenação do mês
+\item[$\operatorname{corr}(\cdot,\cdot)$] Correlação de Pearson
+\item[$\rho_t$] Coeficiente de informação (IC) de Spearman no mês $t$
+\item[$w_{i,t}$] Peso do ativo $i$ na carteira dólar-neutra de uma \textit{feature} no mês $t$
+\item[$r_t$] Retorno da carteira dólar-neutra formada em $t$
+\item[$\overline{r_t}$] Média dos retornos mensais $r_t$ na janela
+\item[$\sigma(\cdot)$] Desvio-padrão
+\item[$y_{i,t+1}$] Alvo dos modelos: retorno excedente do ativo $i$ padronizado entre os ativos do mês
+\item[$\bar{r}^e_{t+1}$] Média dos retornos excedentes dos ativos no mês
+\item[$\hat{y}_{i,t+1}$] Previsão do modelo para o alvo do ativo $i$
+\item[$K$] Número de estados (regimes)
+\item[$T$] Número de meses da amostra de treino do modelo de regimes
+\item[$x_t$] Vetor das variáveis de entrada do modelo de regimes no mês $t$
+\item[$s_t$] Estado atribuído ao mês $t$; $s$ é a sequência de estados
+\item[$\theta_k$, $\Theta$] Parâmetros do estado $k$ e conjunto dos parâmetros de todos os estados
+\item[$\ell(\cdot,\cdot)$] Função de perda (distância entre $x_t$ e os parâmetros do seu estado)
+\item[$\lambda$] Penalidade por troca de estado
+\item[$\mathbf{1}(\cdot)$] Função indicadora
+\item[$\kappa^2$] Parâmetro de esparsidade do \textit{Sparse Jump Model}
+\item[$w_t^{mkt}$] Carteira de referência (pesos do Ibovespa entre os ativos elegíveis) no mês $t$
+\item[$\Sigma_t$] Matriz de covariância dos retornos estimada no mês $t$
+\item[$C_t$, $C_t^{enc}$] Matriz de correlações estimada e matriz de correlações após o encolhimento
+\item[$a_t$] Intensidade do encolhimento de Ledoit-Wolf no mês $t$
+\item[$I$] Matriz identidade
+\item[$\Pi_t$] Vetor dos retornos de equilíbrio; $\Pi_{i,t}$ é o do ativo $i$
+\item[$\delta_t$] Aversão ao risco implícita no Ibovespa
+\item[$Q_t$] Vetor das \textit{views}; $Q_{i,t}$ é a \textit{view} do ativo $i$
+\item[$IC$] IC de validação do modelo de previsão da configuração
+\item[$\sigma_{i,t}$] Desvio-padrão histórico dos retornos do ativo $i$
+\item[$\tilde{y}_{i,t}$] Previsão $\hat{y}_{i,t+1}$ padronizada entre os ativos com \textit{view} no mês
+\item[$P_t$] Matriz que seleciona os ativos com \textit{view}
+\item[$\Omega_t$] Matriz de incerteza das \textit{views}
+\item[$g_t$] Fator de regime (1 no estado calmo e 2 no de estresse); $g$ na análise de sensibilidade
+\item[$\mu_t^{BL}$] Vetor dos retornos esperados posteriores do Black-Litterman
+\item[$w_t^{MV}$] Carteira de mínima variância
+\item[$w_t^{*}$] Carteira ótima do mês $t$; $w_{i,t}^{*}$ é o peso do ativo $i$
+\item[$k$, $n$] Número de sementes com resultado igual ou melhor que o original e número de sementes, no p-valor empírico
+\item[$\alpha$] Intercepto da regressão de atribuição (retorno não explicado pelos fatores)
+\item[R²] Coeficiente de determinação
+\item[t, p] Estatística t e p-valor dos testes de hipóteses
+\end{list}
+
+
+
+% ============================================================
+% SUMÁRIO
+% ============================================================
+
+\newpage
+
+\renewcommand{\contentsname}{SUMÁRIO}
+\tableofcontents
+
+% ============================================================
+% INTRODUÇÃO
+% ============================================================
+
+\newpage
+
+% Continue aqui com a sua introdução.
+
+\setcounter{page}{4}
+
+\section{INTRODUÇÃO}
+
+
+Markowitz (1952), em seu trabalho que originou a Teoria Moderna do Portfólio (TMP), define que o processo de seleção de uma carteira passa por duas etapas bem determinadas: a primeira parte de observações e experiências e termina com expectativas acerca dos ativos disponíveis. A segunda começa com o levantamento das crenças mais relevantes e termina com a escolha do portfólio. O próprio autor se dedica unicamente à segunda etapa, enquanto a primeira, resumida à formação das expectativas, permanece até hoje como o ponto em que a teoria encontra as maiores dificuldades práticas. Por exemplo, a otimização média-variância proposta pelo precursor da TMP é sensível a tais expectativas, de modo que pequenos erros de estimação produzem carteiras concentradas e com pesos pouco intuitivos. 
+
+O modelo de Black e Litterman (1992) surgiu como resposta a esse problema. Em vez de exigir uma previsão para cada ativo, ele parte da carteira de mercado e incorpora apenas as opiniões que o gestor de fato tem, ponderadas pela confiança atribuída a cada uma. Na prática, porém, essas opiniões costumam depender do julgamento dos próprios gestores, discutido em comitês de investimento, o que torna a decisão difícil de reproduzir e de auditar.
+
+É também na formação de expectativas a partir de observações que dados de caráter alternativo podem contribuir. Estes abrangem informações que não fazem parte das fontes tradicionais de análise de investimentos, como preços e indicadores macroeconômicos, a exemplo de volumes de busca na internet, imagens de satélite e dados de transações. Choi e Varian (2012) mostram que os dados de volume de busca do Google se destacam pela sua baixa latência, o que permite estimar o momento presente (\textit{nowcasting}) antes da divulgação das estatísticas oficiais, uma importante vantagem em um mercado no qual resultados das empresas e indicadores econômicos costumam chegar com semanas ou meses de defasagem. Esta e outras vantagens chamam a atenção dos \textit{players} do mercado, e uma estimativa da Greenwich Associates apontou que os orçamentos anuais de gestoras para dados alternativos chegaram a US\$ 300 milhões em 2018, quase o dobro do ano anterior (JOHNSON, 2018 apud MCELHANEY, 2018).
+
+Entre estes dados alternativos, a atenção do investidor de varejo reúne fundamentação teórica, evidência empírica e grande disponibilidade, tornando-a adequada para o presente estudo. Em um ambiente de abundância de informação, a atenção se torna um recurso escasso e seletivamente alocado (SIMON, 1971; KAHNEMAN, 1973), o que pode gerar oportunidades de exploração da sub ou supervalorização de papéis. Além disso, investidores individuais tendem a comprar as ações que chamam a sua atenção, já que escolhem entre milhares de opções (BARBER; ODEAN, 2008). Da, Engelberg e Gao (2011) propuseram o volume de buscas do Google como medida direta dessa atenção e mostraram que aumentos anormais nas buscas estão associados a retornos maiores no curto prazo, seguidos de reversão. No Brasil, Yoshinaga e Rocco (2020) encontram, com dados semanais de ações do Ibovespa, que o aumento das buscas antecede retornos excedentes menores nas semanas seguintes, com efeito estatisticamente significativo, porém pequeno. A mesma literatura indica as limitações do sinal: ele é ruidoso, depende de transformações, já que os próprios Da, Engelberg e Gao (2011) utilizam a variação anormal das buscas e não o seu nível, e o seu efeito se dissipa em poucas semanas, o que reduz parte da vantagem do seu tempo de divulgação quando os dados são observados em frequência mensal.
+
+Entretanto, transformar esses dados em expectativas e percentuais de alocação não é trivial. O processo envolve a coleta séries de fontes heterogêneas, a conversão de sinais ruidosos em informação, a prevenção ao vazamento de informações futuras e a tradução do resultado nos pesos da carteira. Essa infraestrutura costuma estar acessível apenas aos grandes \textit{players} do mercado, o que mantém as casas de menor porte dependentes do julgamento discricionário descrito.
+
+Diante desse cenário, este trabalho desenvolve a \textit{Alternative Data Dynamic Allocation} (ADDA), uma esteira que transforma sinais de atenção em \textit{views} do modelo Black-Litterman para a otimização de carteiras \textit{long-only} em ações do Ibovespa. A esteira coleta séries do Google Trends e dados de mercado, fundamentalistas e macroeconômicos, e utiliza modelos de linguagem para propor transformações desses dados, que são então validadas e selecionadas com critérios estatísticos. As \textit{features} selecionadas alimentam modelos preditivos de retorno, cujas previsões compõem as \textit{views}. A confiança atribuída a elas é calibrada por regimes de mercado identificados por um modelo não-supervisionado, seguindo a proposta de Shu e Mulvey (2024) de combinar regimes com o Black-Litterman. Como o uso de modelos de linguagem e a seleção de sinais por desempenho trazem riscos próprios de vazamento de informação e de viés de seleção (GLASSERMAN; LIN, 2023; HARVEY; LIU; ZHU, 2016), cada etapa da esteira incorpora controles temporais verificados por testes automatizados. A solução é entregue como código-fonte reprodutível, acompanhado de um ponto de entrada que gera a carteira do mês, de um relatório mensal de alocação e de um \textit{dashboard} interativo.
+
+A avaliação da solução busca responder à seguinte pergunta: a esteira permite incorporar sinais de atenção do investidor à alocação de carteiras em ações do Ibovespa de forma reprodutível e auditável, e esses sinais melhoram a carteira em termos de retorno ou de risco? A primeira parte da pergunta avalia a solução proposta, enquanto a segunda busca mensurar a qualidade e o poder preditivo desta fonte de informação. Para respondê-la, a carteira produzida é comparada, entre janeiro de 2022 e maio de 2026, ao Ibovespa, a outras regras de alocação e ao próprio Black-Litterman sem \textit{views}, e a contribuição da atenção é medida por meio de ablações que removem ou embaralham os sinais do Google Trends.
+
+\newpage
+
+\subsection{Objetivos}
+
+\subsubsection{Objetivo geral}
+
+Desenvolver uma esteira reprodutível e auditável capaz de incorporar dados alternativos como sinais quantitativos em um processo de formação de carteiras \textit{long-only}, aplicada ao caso específico da atenção do investidor de varejo, mensurada pelo \textit{Google Trends}, utilizando o universo de ações do Ibovespa.
+
+\subsubsection{Objetivos Específicos}
+
+\begin{enumerate}
+    \item Disponibilizar a esteira de ponta a ponta, contemplando a averiguação de vieses de informação futura e de seleção, bem como a identificação dos pontos de entrada da estratégia, relatórios mensais e um \textit{dashboard} interativo que permitam reproduzir o \textit{backtest} e testar a sensibilidade às principais escolhas metodológicas.
+    \item Avaliar se os sinais de atenção agregam informação à previsão de retornos e à carteira, separando retorno e risco, por meio de ablações e da comparação com o Black-Litterman sem expectativas de retorno adicionais.
+    \item Avaliar se a calibração da confiança das \textit{views} por regimes de mercado melhora a relação entre risco e retorno da carteira.
+    \item Verificar, a partir do uso da atribuição de performance, a influência de fatores de risco conhecidos no mercado brasileiro nos retornos das carteiras otimizadas. Isso inclui averiguar se os retornos gerados vão além do fator mercado, cujo efeito elevado é esperado dado o universo do estudo.
+    \item Mensurar a influência do uso de grandes modelos de linguagem (LLMs) na geração de \textit{features} que combinam significância econômica e poder de previsão, a partir da comparação do IC de \textit{Spearman} e do Sharpe das séries geradas contra \textit{\textit{Baseline}s} clássicos.
+
+\end{enumerate}
+
+\newpage
+
+\subsection{Justificativas}
+
+Do ponto de vista prático, o trabalho oferece a investidores individuais e a gestoras de pequeno e médio porte uma forma sistemática de incorporar dados alternativos à definição de pesos de carteira, com base em código aberto. Cada passo da esteira é reprodutível, desde a coleta dos dados até a carteira final, e os parâmetros que dependem do julgamento do usuário, como o teto por ativo, os custos de transação e a influência dos regimes de mercado, podem ser alterados e testados. A mesma estrutura permite que uma gestora avalie se uma fonte de dados alternativos agrega informação antes de adotá-la, o que torna a ferramenta útil também quando o sinal testado se mostra fraco, já que evita decisões baseadas em expectativas arbitrárias ou resultados inflados por vieses na construção.
+
+Do ponto de vista acadêmico, a contribuição se dá em duas frentes. A primeira é a evidência sobre o uso da atenção do investidor na alocação de carteiras no Brasil. Os estudos nacionais disponíveis, como o de Yoshinaga e Rocco (2020), investigam se a atenção antecipa retornos, enquanto a sua incorporação a um processo de alocação, sujeito a custos de transação e a restrições práticas, permanece pouco explorada. O mecanismo que motiva essa investigação é a pressão de compra exercida por investidores individuais sobre as ações que chamam a sua atenção (BARBER; ODEAN, 2008), cujo efeito depende da participação do varejo em cada mercado e, por isso, não pode ser presumido a partir de evidências de outros países. A segunda frente é o registro do uso de modelos de linguagem na geração de \textit{features} para finanças. Além do desempenho das \textit{features} geradas, o trabalho reporta a variabilidade entre gerações, o custo do processo e os controles adotados contra o vazamento de informação e o viés de seleção, aspectos pouco reportados em aplicações desse tipo (GLASSERMAN; LIN, 2023; HARVEY; LIU; ZHU, 2016).
+
+\subsection{Estrutura do Trabalho}
+
+Além da seção atual, o trabalho conta com mais seis seções. A etapa de Descrição das Tecnologias expõe as ferramentas utilizadas na construção da solução. Na descrição da solução desenvolvida, as partes que compõem a solução final são explicadas, bem como a forma de utilização e reprodução de cada uma em diferentes contextos. Na seção de Desenvolvimento da solução é relatado todo o seu processo de construção, com o embasamento teórico e o detalhamento da elaboração. Na avaliação do artefato, é feita a análise dos resultados da estratégia, sob diferentes ópticas e métricas bem definidas.
+
+O trabalho ainda conta com a conclusão do trabalho e os anexos, que correspondem, respectivamente, à seção de fechamento do trabalho, com a discussão de pontos de melhoria e lacunas, e à de apresentação de imagens, tabelas e outros artefatos que complementam o relato da solução desenvolvida.
+
+\newpage
+
+
+\section{Descrição das Tecnologias}
+
+A presente seção tem por objetivo apresentar o ferramental tecnológico utilizado na solução. Devido à não aplicação de instrumentos muito específicos, a exposição se dá por meio de grupos de recursos, agregados pela proximidade de sua natureza e pela sua aplicação na esteira.
+
+\subsection{Linguagem e bibliotecas de implementação}
+
+O código-fonte que operacionaliza a estratégia de investimentos proposta utiliza a linguagem \textit{Python}, devido à familiaridade do pesquisador, à sua versatilidade e à grande comunidade que a cerca, facilitando a resolução de eventuais conflitos. A versão utilizada foi a 3.13, opção estável e compatível com as versões mais novas das dependências do projeto.
+
+Ainda, visando uma maior eficiência e robustez no processo de desenvolvimento da solução, diversos módulos externos foram utilizados. Eles garantem uma maior agilidade e confiabilidade em atividades de coleta e tratamento de dados, cálculos matriciais, comunicação com APIs (\textit{Application Programming Interfaces}) de terceiros, além de serem fundamentais nas etapas de modelagem e construção das \textit{features}, como detalhado em seções posteriores. O quadro \ref{quadro:bibliotecas-python} elenca as principais bibliotecas empregadas na solução.
+
+\begin{quadro}[H]
+\caption{Bibliotecas Python utilizadas no projeto, suas versões e funcionalidades}
+\label{quadro:bibliotecas-python}
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{2.8cm}p{1.6cm}X@{}}
+\toprule
+\textbf{Nome} & \textbf{Versão} & \textbf{Funcionalidade} \\
+\midrule
+NumPy & 2.5.1 & Computação numérica, álgebra linear e cálculos matemáticos eficientes. \\
+\addlinespace
+Pandas & 3.0.3 & Manipulação, e análise de dados estruturados por meio de tabelas e séries temporais. \\
+\addlinespace
+python-bcb & 0.4.0 & Acesso a dados e séries econômicas disponibilizadas pelo Banco Central do Brasil. \\
+\addlinespace
+yfinance & 1.5.1 & Coleta de cotações e diversos outros dados financeiros disponibilizados pelo Yahoo Finance. \\
+\addlinespace
+Anthropic & 0.117.0 & Integração com a API da Anthropic para utilização de modelos de linguagem Claude em aplicações Python. \\
+\addlinespace
+DSPy & 3.2.1 & Desenvolvimento e otimização de \textit{pipelines} de inteligência artificial com modelos de linguagem, utilizando módulos e programas declarativos. \\
+\addlinespace
+Scikit-learn & 1.9.0 & Implementação de algoritmos de aprendizado de máquina supervisionado e não supervisionado, pré-processamento e avaliação de modelos. \\
+\addlinespace
+requests & 2.34.2 & Requisições HTTP; utilizada para consultar a API da SerpApi, fonte das séries do Google Trends. \\
+\addlinespace
+XGBoost & 3.3.0 & Implementação de árvores de decisão com \textit{gradient boosting}, utilizada como um dos modelos de previsão. \\
+\addlinespace
+PyTorch & 2.13.0 & Construção e treinamento de redes neurais e outros modelos de aprendizado profundo, com suporte a aceleração por GPU. \\
+\addlinespace
+SciPy & 1.18.0 & Rotinas de otimização numérica e cálculos estatísticos, utilizada na etapa de geração das \textit{features}. \\
+\addlinespace
+jumpmodels & 0.1.1 & Modelagem de regimes de mercado por meio de métodos de agrupamento, usada na identificação de estados. \\
+\addlinespace
+Riskfolio-Lib & 7.3.0 & Otimização de carteiras de investimentos, alocação de ativos e análise de risco por meio de diferentes medidas de risco e métodos de otimização. \\
+\addlinespace
+cvxpy & 1.9.2 & Modelagem de problemas de otimização quadrática, usada na otimização dos pesos da carteira.  \\
+\addlinespace
+Dash & 4.5.1 & Desenvolvimento de \textit{dashboards} e \textit{data-apps} interativos. \\
+\addlinespace
+Plotly & 6.9.0 & Construção de gráficos e outras ferramentas de visualização de dados. \\
+\bottomrule
+\end{tabularx}
+\fonte{Elaborado pelo autor.}
+\end{quadro}
+
+Há ainda diversas outras que auxiliam em processos secundários do projeto, declaradas de forma precisa nos arquivos de configuração do repositório entregue.
+
+É válido citar que, para uma melhor eficiência e organização ao longo da construção, optou-se pelo uso do gerenciador de projetos \textit{uv}, devido à sua eficiência e flexibilidade nos processos de criação de ambientes virtuais e instalação de dependências externas.
+
+\subsection{Ferramentas de coleta, armazenamento e transformação de dados}
+
+A amplitude das informações que entram na esteira acarreta o uso de uma gama de ferramentas que tornam o procedimento de coleta, armazenamento e transformação de dados o mais automatizado e replicável possível. Para a extração dos dados do Google Trends, foi utilizada a API da SerpApi, um serviço terceirizado e não oficial, que disponibiliza dados de pesquisa do Google de maneira estruturada. A consulta deve ser feita com janela temporal fixa, dado que o provedor renormaliza cada série na escala de 0 a 100, tomando como referência o valor mais alto do período consultado, o que faz com que alterar o período reescale todo o histórico. A coleta ocorreu em 7 de julho de 2026 (287 termos), e foi complementada em 21 de julho de 2026 (17 termos) e em 21 de novembro de 2026 (41 termos), totalizando 345 termos.
+
+Como o fornecedor calcula o índice a partir de uma amostra das buscas, as séries baixadas em datas diferentes podem variar. No intuito de mensurar o impacto desse efeito, cinco termos foram baixados novamente em 21 de novembro de 2026, com a mesma janela, e comparados à coleta original (Petrobras, Vale, Alpargatas, Ecorodovias e crise). A correlação entre as duas versões variou de 0,94 (Ecorodovias) a 0,998 (Petrobras). Apesar de pequenas, ainda há diferenças e, por isso, os resultados reportados correspondem a uma versão fixa das séries, armazenada no repositório.
+
+As bases macro são coletadas com a biblioteca \textit{python-bcb}, intermediária não oficial do Sistema Gerenciador de Séries Temporais do Banco Central do Brasil. Ainda, séries extraídas da plataforma Economatica são usadas como fonte para os dados de preço e volume de negociação, assim como para os de indicadores fundamentalistas e composição e pontuação do índice Ibovespa.
+
+Os dados de fatores de risco foram extraídos de um banco de dados de elaboração própria hospedado no \textit{Supabase}, cuja rotina de carga se baseia na metodologia de construção de fatores do Center for Research in Financial Economics (NEFIN). Os dados autorais são necessários dada a atualização trimestral dos dados oficiais do NEFIN, o que impede o seu uso em determinados meses do ano. As séries elaboradas pelo autor possuem correlação entre 0,85 e 0,98 com as disponibilizadas pelo instituto de pesquisa, devido a adaptações metodológicas (Figuras~\ref{fig:fatores_acumulado} e \ref{fig:fatores_heatmap}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fatores_vs_nefin_acumulado.pdf}
+  \caption{Retorno acumulado dos fatores de elaboração própria e do NEFIN (mar/2010--mai/2026)}
+  \label{fig:fatores_acumulado}
+  \par\small Fonte: Elaborado pelo autor, com dados da Economatica e do NEFIN.
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.65\textwidth]{fatores_vs_nefin_heatmap.pdf}
+  \caption{Correlação dos retornos mensais entre os fatores próprios e os do NEFIN}
+  \label{fig:fatores_heatmap}
+  \par\small Fonte: Elaborado pelo autor, com dados da Economatica e do NEFIN.
+\end{figure}
+
+
+As bases coletadas são armazenadas em arquivos \textit{parquet}, por se tratar de um formato colunar e comprimido, o que torna o processo mais performático. A limpeza e transformação dos dados, realizada antes da unificação dos painéis, utiliza a biblioteca \textit{pandas} e outras secundárias que apoiam tal procedimento. A base final não é armazenada, sendo reconstruída em memória a cada execução da pipeline, o que permite a aplicação imediata de eventuais mudanças nas regras de transformação. Os demais módulos utilizados, como o \textit{yfinance}, utilizado para extração da série temporal do VIX, estão descritos no Quadro~\ref{quadro:bibliotecas-python}.
+
+\subsection{Instrumentos de modelagem}
+
+Os modelos de aprendizagem de máquina tradicionais empregados na previsão de retornos, \textit{Random Forest} (BREIMAN, 2001) e \textit{XGBoost} (CHEN; GUESTRIN, 2016), foram estimados com as bibliotecas Scikit-learn e XGBoost. Já as redes neurais recorrentes, LSTM (HOCHREITER; SCHMIDHUBER, 1997) e GRU (CHO et al., 2014), foram ajustadas com o \textit{PyTorch} (PASZKE et al., 2019), módulo de código aberto desenvolvido originalmente pelo Facebook, hoje Meta. Na identificação de regimes, optou-se pela \textit{jumpmodels} (SHU, 2024), que implementa os \textit{Sparse Jump Models} (SJM) de Nystrup, Kolm e Lindström (2021) e oferece a decodificação \textit{online}, na qual cada mês é classificado apenas com os dados disponíveis até ele.
+
+Na alocação, o problema de otimização dos pesos de cada mês é definido com a \textit{cvxpy} (DIAMOND; BOYD, 2016) e solucionado pelo OSQP (STELLATO et al., 2020), um \textit{solver} para problemas quadráticos com restrições lineares, como o da carteira \textit{long-only} com teto por ativo. As carteiras de Markowitz, usadas como comparação na avaliação, foram construídas com a Riskfolio-Lib (CAJAS, 2026), que permite a formação de portfólios ótimos a partir de diferentes modelos e métricas de risco. As versões de cada biblioteca estão no Quadro~\ref{quadro:bibliotecas-python}.
+
+\subsection{\textit{Large Language Models} (LLMs) e engenharia de prompts}
+\label{sec:llms}
+
+A etapa de geração de \textit{features} utiliza modelos de linguagem de grande porte (LLMs) para propor transformações das séries de dados brutas. O modelo utilizado foi o Claude Sonnet 5, da Anthropic (identificador \texttt{claude-sonnet-5} na API), acessado de duas formas. Na rota \textit{Structured}, as chamadas são feitas diretamente pelo \textit{Software Development Kit} (SDK) da Anthropic, com \textit{prompts} fixos, limite de 4.096 \textit{tokens} de saída e nível de esforço médio. Na rota DSPy, as chamadas passam pelo DSPy (KHATTAB et al., 2024), um \textit{framework} de programação de LLMs no qual o usuário declara apenas as entradas e as saídas esperadas da tarefa em questão, e o texto enviado ao modelo é construído e ajustado pela própria biblioteca. O ajuste em si é feito pelo otimizador MIPROv2 (OPSAHL-ONG et al., 2024), que propõe instruções e exemplos para o \textit{prompt}, avalia e seleciona combinações com melhor resultado em uma métrica definida pelo usuário, que neste trabalho foi a soma do IC médio com o Sharpe, medidos na janela de descoberta. Nessa rota, o limite de saída foi de 8.192 \textit{tokens} e o esforço definido foi alto. Em nenhuma das rotas foram definidos a temperatura ou o \textit{top-p}, já que estes parâmetros são rejeitados para os modelos mais novos da provedora. Ao todo, a geração exigiu 204 requisições, com custo aproximado de US\$ 12, e os \textit{prompts}, a base de conhecimento e o glossário enviados ao modelo como fonte de contexto estão no Apêndice~A.
+
+\newpage
+
+\section{Descrição da Solução}
+
+A ADDA é entregue como um repositório de código que reúne os dados utilizados, os modelos já treinados, um arquivo de configuração e três funcionalidades que atendem a usuários com diferentes níveis de exigência de abstração. O gestor que precisa apenas da carteira do mês utiliza a linha de comando, que gera os pesos e um relatório em PDF. Quem deseja explorar os resultados e testar parâmetros de alocação utiliza o \textit{dashboard}, sem precisar programar. Por fim, o pesquisador que pretende alterar a metodologia tem acesso ao código-fonte e a um arquivo de configuração no qual as janelas temporais, os parâmetros e as fontes de dados podem ser modificados e testados. As subseções a seguir detalham a solução e cada um dos componentes que a acompanham.
+
+\subsection{Arquitetura e ciclos de uso}
+
+A solução é organizada em dois ciclos com custos e frequências distintos (Figura~\ref{fig:ciclos}). O ciclo de pesquisa é executado de forma pontual e reúne as etapas mais caras e lentas, que envolvem a geração e seleção de \textit{features} por LLMs, a escolha dos modelos e hiperparâmetros e as ablações. O seu resultado consiste em um conjunto de artefatos composto pelas \textit{features} selecionadas, pelos modelos de previsão treinados e pelo modelo de regimes ajustado. Já o ciclo de decisão deve ser executado mensalmente, e usa os \textit{outputs} do ciclo de pesquisa sem alterá-los. O seu uso operacionaliza todo o seguinte processo de forma sequencial: atualiza os dados, calcula as \textit{features} do mês, gera as previsões, identifica o regime, monta a carteira e constrói o relatório.
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    etapa/.style={rectangle, draw, rounded corners=2pt, align=center, font=\footnotesize,
+                  text width=24mm, minimum height=17mm, execute at begin node={\hyphenpenalty=10000\relax},
+                  fill=gray!8, inner sep=2pt},
+    saida/.style={etapa, fill=gray!25},
+    seta/.style={->, >=stealth, thick},
+]
+]
+% Ciclo de pesquisa (linha de cima)
+\node[etapa] (p1) at (0,0)    {Dados congelados (mercado, Trends e macro)};
+\node[etapa] (p2) at (3.1,0)  {Geração de \textit{features} por LLM};
+\node[etapa] (p3) at (6.2,0)  {Seleção das \textit{features} (2019 a 2021)};
+\node[etapa] (p4) at (9.3,0)  {Treino e seleção de modelos};
+\node[saida] (p5) at (12.4,0) {Artefatos aprovados e configuração};
+\draw[seta] (p1) -- (p2);
+\draw[seta] (p2) -- (p3);
+\draw[seta] (p3) -- (p4);
+\draw[seta] (p4) -- (p5);
+
+% Ciclo de decisão (linha de baixo)
+\node[etapa] (d1) at (0,-3.6)    {Atualização dos dados do mês};
+\node[etapa] (d2) at (3.1,-3.6)  {Cálculo das \textit{features} aprovadas};
+\node[etapa] (d3) at (6.2,-3.6)  {Previsão dos retornos e regime do mês};
+\node[etapa] (d4) at (9.3,-3.6)  {\textit{Black-Litterman} e otimização};
+\node[saida] (d5) at (12.4,-3.6) {Carteira do mês e relatório em PDF};
+\draw[seta] (d1) -- (d2);
+\draw[seta] (d2) -- (d3);
+\draw[seta] (d3) -- (d4);
+\draw[seta] (d4) -- (d5);
+
+% Caixas dos ciclos
+\draw[dashed, rounded corners] (-1.5,1.2) rectangle (13.9,-1.2);
+\node[anchor=south west, font=\footnotesize] at (-1.5,1.2) {Ciclo de pesquisa};
+\draw[dashed, rounded corners] (-1.5,-2.4) rectangle (13.9,-4.8);
+\node[anchor=south west, font=\footnotesize] at (-1.5,-2.4) {Ciclo de decisão (mensal)};
+
+% Os artefatos alimentam o ciclo de decisão
+\draw[seta] (p5.south) -- (12.4,-2.55);
+\end{tikzpicture}
+\caption{Ciclos de uso da ADDA}
+\label{fig:ciclos}
+\fonte{Elaborado pelo autor.}
+\end{figure}
+
+% (removido) bloco duplicado de figura/tikz que estava fora do ambiente e gerava erros
+
+\subsection{Execução pela linha de comando}
+\label{sec:execucao}
+
+A execução de cada função disponível na entrega é acessada por um único ponto de entrada, com comandos separados para cada ciclo (Quadro~\ref{quadro:comandos}). Os comandos do ciclo de decisão não exigem nenhuma credencial para reproduzir os resultados deste trabalho ou gerar carteiras dentro do período coberto pelas bases de dados que acompanham o repositório. As chaves de acesso exigidas para as requisições à SerpApi e à API da Anthropic são necessárias apenas para coletar novas séries do Google Trends e para gerar novas \textit{features}, e ficam em um arquivo local do usuário, fora do repositório. 
+
+\begin{quadro}[H]
+\caption{Comandos disponíveis na linha de comando}
+\label{quadro:comandos}
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{1.6cm}p{3.4cm}X@{}}
+\toprule
+\textbf{Ciclo} & \textbf{Comando} & \textbf{Função} \\
+\midrule
+Decisão & \texttt{backtest} & Reproduz os resultados do trabalho a partir dos artefatos, para todas as configurações, com e sem regime, comparadores e Ibovespa, e grava tabelas, figuras e pesos. \\
+\addlinespace
+Decisão & \texttt{allocate --mes AAAA-MM} & Gera a carteira do mês indicado e o relatório mensal em PDF. \\
+\addlinespace
+Decisão & \texttt{update-data} & Baixa dados novos (macroeconômicos, VIX, Google Trends e fatores) e importa os arquivos exportados da Economatica, sempre em novos arquivos datados. \\
+\addlinespace
+Decisão & \texttt{train} e \texttt{regime} & Retreinam os modelos de previsão e o modelo de regimes para uma configuração definida pelo usuário. \\
+\addlinespace
+Pesquisa & \texttt{features}, \texttt{select} e \texttt{ablate} & Geração de \textit{features} por LLM, que exige confirmação explícita por ter custo, seleção de modelos e ablações. \\
+\bottomrule
+\end{tabularx}
+\fonte{Elaborado pelo autor.}
+\end{quadro}
+
+Na máquina utilizada na construção da solução, o \texttt{backtest} completo leva cerca de 1,3 minuto, a geração da carteira de um mês cerca de onze segundos e o retreino dos modelos cerca de dois minutos. Para meses posteriores à janela de avaliação, a carteira utiliza os modelos do último bloco anual treinado e precisa apenas das \textit{features} do mês. Se alguma das entradas do modelo de regimes não estiver disponível, por atraso anormal na divulgação, a ferramenta avisa o usuário e permite gerar a carteira sem a modulação por regime.
+
+\subsection{Configuração e controle das execuções}
+
+Todos os parâmetros da solução ficam reunidos em um único arquivo de configuração, organizado em quatro blocos. O bloco de alocação define a configuração de \textit{features}, o uso do regime, o fator de regime, o parâmetro $\tau$, o teto por ativo, o custo de transação, o volume negociado mínimo, o valor de contingência da aversão ao risco e o histórico de retornos mínimo exigido. O bloco de treino define as janelas de descoberta, de seleção e de avaliação. O bloco de dados indica os arquivos utilizados, enquanto o bloco de avaliação define as estratégias comparadas, as tabelas e as figuras geradas.
+
+A configuração oficial deste trabalho não pode ser alterada. Para testar outras escolhas, o usuário copia o arquivo, atribui a ele um novo nome e executa a esteira com a cópia. Quando apenas os parâmetros de alocação mudam, os modelos oficiais podem ser reaproveitados sem novo treino. Além disso, no início das execuções, os valores informados passam por uma processo de validação que recusa, com mensagem explicativa, parâmetros fora das faixas aceitas (como as citadas na seção 4.5), janelas fora de ordem, janelas de seleção posteriores à de avaliação, arquivos de dados inexistentes e combinações inviáveis, como um teto por ativo que não permite investir todo o capital.
+
+Os artefatos treinados ocupam aproximadamente 12 MB e são acompanhados de um manifesto que registra a configuração de treino, o conteúdo dos arquivos de dados utilizados e as versões das bibliotecas. Caso o usuário altere os dados ou as janelas de treino, a ferramenta identifica que os objetos não correspondem mais à configuração e solicita o retreino, impedindo que uma carteira seja gerada com modelos treinados sob condições distintas.
+
+\subsection{Relatório mensal de alocação}
+
+O comando \texttt{allocate} gera, além dos pesos, um relatório em PDF de duas páginas voltado ao uso em comitês de investimento (Figura~\ref{fig:relatorio}), como uma possível base para a tomada de decisão. O relatório expõe o regime identificado no mês, a carteira proposta comparada à composição do Ibovespa, os rebalanceamentos e o giro exigido em relação à carteira do mês anterior. Ainda, informa a exposição setorial e os avisos relevantes para possíveis decisões, como o uso do valor de contingência da aversão ao risco, os ativos excluídos por liquidez ou histórico insuficiente e a ausência de \textit{views} ou de regime no mês.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{relatorio_mensal.png}
+    \caption{Exemplo do relatório mensal de alocação (decisão em 07/2026)}
+    \label{fig:relatorio}
+    \fonte{Elaborado pelo autor.}
+\end{figure}
+
+\subsection{\textit{Dashboard} interativo}
+
+O \textit{dashboard} que acompanha a entrega foi construído com a biblioteca Dash, em Python, e utiliza as mesmas funções da linha de comando, sem motor de cálculos isolado. Ele dispõe de três abas. A principal, voltada à exposição dos resultados, reúne uma tabela com as informações de todas as estratégias avaliadas, com e sem regime, os gráficos de retorno acumulado e de \textit{drawdown} da carteira, o IC médio das previsões de cada configuração e as ablações, com a distribuição dos resultados obtidos e a posição do resultado original. A aba de carteira do mês permite escolher o mês de decisão, a configuração e o uso do regime, e mostra a aversão ao risco, o regime, o número de ativos, o giro do portfólio, os maiores pesos comparados aos do Ibovespa, a exposição setorial e as entradas e saídas da carteira, com a opção de baixar o relatório mensal. A carteira exibida é a mesma gerada pelo comando \texttt{allocate}, o que é verificado por testes automatizados.
+
+Já a aba de simulação refaz a alocação na janela de avaliação com uma possível alteração nos valores do fator de regime (de 1 a 6), do teto por ativo (de 3\% a 30\%) e do custo por perna (de 0 a 100 \textit{bps}), e compara o resultado com a configuração oficial e com o Black-Litterman sem \textit{views} sob os mesmos parâmetros, para efeito de comparação. Cada simulação leva cerca de cinco segundos e, com os parâmetros oficiais, reproduz exatamente os resultados apresentados neste trabalho. O parâmetro $\tau$ não faz parte da simulação porque, na formulação do modelo de otimização adotada, não altera os pesos da carteira (subseção~\ref{sec:alocacao}). O treino dos modelos, a geração de \textit{features} e as ablações permanecem restritos à linha de comando.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{dash-adda.png}
+    \caption{Aba de resultados do dashboard}
+    \label{fig:dashboard}
+    \fonte{Elaborado pelo autor.}
+\end{figure}
+
+\subsection{Dados e reprodutibilidade}
+\label{sec:reprodutibilidade}
+
+As bases utilizadas na esteira estão organizadas em pastas com datas dentro do repositório, e a configuração oficial aponta para arquivos específicos, evitando que uma eventual nova coleta altere os resultados oficiais, o que é especialmente relevante no caso do Google Trends, tendo em vista que as suas séries mudam a cada coleta. A atualização dos dados da Economatica, que dependem de licença e de exportação manual, passa por uma conferência automática antes de ser aceita. O novo arquivo é comparado ao que está em uso no período em comum quanto à ordem das colunas, à cobertura de ativos e meses, aos retornos mensais, ao volume, aos pesos no índice e aos fundamentos. Um arquivo com colunas trocadas, preços sem ajuste por proventos ou valores em outra unidade é recusado, e o relatório da conferência fica salvo junto com os dados.
+
+A reprodução dos resultados da versão final deste trabalho é verificada por um teste que compara cada número gerado pelo \texttt{backtest} com os resultados oficiais, com tolerância de $10^{-9}$. Na replicação, feita a partir do retreino dos modelos do zero, as carteiras sem \textit{views} são idênticas à oficial, e os regimes dos 53 meses da avaliação também coincidem. A maior diferença encontrada nas carteiras com \textit{views} foi de $2{,}2 \times 10^{-15}$. Ao todo, a solução conta com 368 testes, e o processo de instalação utiliza versões travadas das dependências e do interpretador, o que permite a reprodução do ambiente em outra máquina. Ainda, cabe registrar que os testes foram feitos apenas em um sistema operacional (macOS 26.3.1), o que não garante que os últimos dígitos dos resultados não possam variar em outros sistemas.
+
+\newpage
+
+\section{Desenvolvimento da Solução}
+
+Esta seção relata, de forma detalhada, todo o processo de construção da solução proposta no estudo, sintetizadas pela figura~\ref{fig:etapas}, que foi inteiramente desenvolvida pelo pesquisador, com a instrução do orientador e o auxílio de ferramentas de inteligência artificial, como relata a subseção~\ref{sec:declaracao-ia}:
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    lado/.style={rectangle, draw, densely dotted, align=flush left, font=\scriptsize,
+                 text width=41mm, minimum height=14mm, inner sep=3pt},
+    etapa/.style={rectangle, draw, rounded corners=2pt, align=flush center, font=\footnotesize,
+                  text width=28mm, minimum height=14mm, fill=gray!12, inner sep=3pt},
+    seta/.style={->, >=stealth, thick}
+]
+\node[font=\footnotesize\bfseries] at (-5.3,1.3) {Entradas};
+\node[font=\footnotesize\bfseries] at (0,1.3)    {Etapa};
+\node[font=\footnotesize\bfseries] at (5.3,1.3)  {Saídas};
+
+% Etapa 1
+\node[lado]  (e1) at (-5.3,0.0) {Economatica, Google Trends (SerpApi), BCB, VIX e fatores próprios};
+\node[etapa] (s1) at (0.0,0.0) {Universo de estudo e dados};
+\node[lado]  (o1) at (5.3,0.0)  {Painel mensal de 2010 a 2026, com as 168 ações que passaram pelo Ibovespa no período};
+
+% Etapa 2
+\node[lado]  (e2) at (-5.3,-2.1) {Painel e base de conhecimento enviada à LLM};
+\node[etapa] (s2) at (0.0,-2.1) {Geração e seleção de \textit{features}};
+\node[lado]  (o2) at (5.3,-2.1)  {120 \textit{features} candidatas, Top-10 de cada rota e quatro configurações de \textit{features}};
+
+% Etapa 3
+\node[lado]  (e3) at (-5.3,-4.2) {\textit{Features} de cada configuração, retorno do mês seguinte e janela de validação (2016 a 2021};
+\node[etapa] (s3) at (-0.8,-4.2) {Previsão de retornos};
+\node[lado]  (o3) at (5.3,-4.2)  {Um modelo por configuração, previsões mensais e IC de validação};
+
+% Etapa 4
+\node[lado]  (e4) at (-5.3,-6.3) {Séries de dados de mercado e macroeconômicas};
+\node[etapa] (s4) at (0.8,-6.3) {Identificação de regimes};
+\node[lado]  (o4) at (5.3,-6.3)  {Rótulo de calmo ou estresse para cada mês};
+
+% Etapa 5
+\node[lado]  (e5) at (-5.3,-8.4) {Previsões e IC, regime do mês, matrizes de covariância e pesos do IBOV};
+\node[etapa] (s5) at (0.0,-8.4) {Alocação};
+\node[lado]  (o5) at (5.3,-8.4)  {Carteira \textit{long-only} do mês, com teto de 10\% por ativo};
+
+% Fluxo entre as etapas
+\draw[seta] (s1) -- (s2);
+\draw[seta] (s2.south -| s3.north) -- (s3.north);
+\draw[seta] (s1.east) -| (1.9,-5.6);
+\draw[seta] (s3.south) -- (s3.south |- s5.north);
+\draw[seta] (s4.south) -- (s4.south |- s5.north);
+\end{tikzpicture}
+\caption{Etapas do desenvolvimento da ADDA, com síntese de \textit{inputs} e \textit{outputs}}
+\label{fig:etapas}
+\fonte{Elaborado pelo autor.}
+\end{figure}
+
+Os resultados de cada etapa estão na seção~\ref{sec:avaliacao}.
+
+\subsection{Declaração de uso de inteligência artificial}
+\label{sec:declaracao-ia}
+
+As famílias Claude Sonnet e Opus de modelos da Anthropic foram utilizadas como instrumentos auxiliares de pesquisa, organização e revisão, bem como na geração, depuração e execução de códigos que compõem a entrega final, sob a supervisão do autor. Ainda, é válido ressaltar que os modelos foram utilizados na revisão linguística, melhoria de clareza e adequação formal do texto, e que em nenhum dos casos a análise crítica, decisões metodológicas e a responsabilidade autoral do autor foram substituídas.
+
+\newpage
+
+\subsection{Problema, embasamento teórico e proposta da solução}
+\label{sec:fundamentacao}
+
+A otimização média-variância proposta por Markowitz (1952) depende de estimativas do retorno esperado de cada ativo, e os pesos que ela define reagem agressivamente a erros nessas estimativas. Best e Grauer (1991) mostram que alterações sutis nessas premissas de retorno podem mudar grande parte da composição de uma carteira eficiente, e Chopra e Ziemba (1993) concluem que os erros nas médias afetam a carteira ótima muito mais do que os erros nas matrizes de variância e covariância. Por esse motivo, carteiras construídas a partir de médias históricas tendem a ser concentradas e instáveis.
+
+O modelo proposto por Black e Litterman (1992) sugere o uso de uma carteira de equilíbrio como ponto de partida para o processo de alocação. No trabalho original, esse ponto de partida é o equilíbrio de uma versão global do modelo de precificação de ativos de capital (CAPM), que considera vários países e moedas (BLACK, 1989). Em um único mercado, como neste trabalho, a referência corresponde ao CAPM de Sharpe (1964), no qual se supõe que os pesos de um portfólio de mercado são ótimos para um investidor médio, o que permite obter, por meio de um processo de otimização reversa, os retornos esperados implícitos nesses pesos. Em uma estrutura bayesiana, esses retornos formam a expectativa inicial do modelo, que é combinada às opiniões do gestor, as \textit{views}, para a formação das expectativas posteriores a serem utilizadas como premissas. He e Litterman (1999) mostram que, sem \textit{views}, a carteira resultante é a própria carteira de mercado, e que cada \textit{view} desloca os pesos na direção e na intensidade que a confiança atribuída a cada opinião permite. Idzorek (2007) detalha esse procedimento e as formas de definir a incerteza das \textit{views}, que é o principal parâmetro de calibração do modelo.
+
+No modelo original, as \textit{views} são formadas a partir do julgamento do gestor. Porém, a sua formulação aceita \textit{views} geradas por modelos quantitativos, a partir da conversão das previsões em retornos esperados ajutados por uma medida de confiança. Grinold e Kahn (2000) propõem uma regra para essa conversão, na qual a expectativa de retorno de um ativo é proporcional ao seu sinal padronizado, à sua volatilidade e ao coeficiente de informação (IC) do modelo, ou seja, à correlação entre as previsões e os retornos realizados. Shu e Mulvey (2024) permanecem nessa direção ao usar a identificação de regimes de mercado para formar as \textit{views} de uma alocação multi-fator. O presente trabalho segue a mesma linha, na qual as \textit{views} são previsões de modelos de aprendizado de máquina calibradas pelo IC obtido na validação.
+
+
+Os dados alternativos aumentam as fontes de informação que podem ser aplicadas na formação das expectativas, mas a sua influência depende do horizonte da previsão. Dessaint, Foucault e Frésard (2024) mostram que dados desse tipo tornam mais informativas as previsões de curto prazo e menos informativas as de longo prazo, já que estas reduzem o custo de obter informações de caráter imediato, e desviam o foco dos analistas para o momento presente. Este fato é coerente com uma das grandes vantagens das fontes alternativas apontadas na introdução. Com isso, a frequência com que esses dados são observados e as transformações aplicadas a eles influenciam diretamente a sua carga informacional, bem como o seu poder preditivo.
+
+No caso particular da atenção do investidor, a medida mais utilizada é o índice de volume de buscas do Google Trends, o \textit{Search Volume Index} (SVI), proposto como medida adequada da atenção por Da, Engelberg e Gao (2011) após compará-lo com medidas indiretas que já se usavam, como notícias e volume de negociação. O índice tem caráter amostral e relativo, em que, a partir de um subconjunto das buscas, o Google divide o número de pesquisas de um termo pelo total do local e do período, reescalando a série de 0 a 100, com 100 correspondendo ao ápice de pesquisas da janela consultada. Como esse pico pode estar em qualquer ponto da janela, o nível do índice em um mês depende de meses posteriores a ele, o que introduz informação futura na própria variável. Por esse motivo, os próprios autores trabalham com a variação anormal das buscas, medida em relação à mediana das semanas anteriores, que não depende da escala da série. Os autores também realizam testes que apontam que a atenção mensurada é a dos participantes individuais do mercado, e propõem as buscas pelo código de negociação das ações, que tendem a ser feitas por este público. Joseph, Wintoki e Zhang (2011) mostram que a intensidade dessas buscas antecipa retornos anormais e volume negociado, com efeito mais forte nas ações mais voláteis. O sinal desse efeito, porém, varia entre os estudos. Da, Engelberg e Gao (2011) encontram retornos maiores nas semanas seguintes, seguidos de reversão, enquanto Bijl et al. (2016), com dados mais recentes, encontram retornos menores após altos volumes de busca e uma estratégia que deixa de ser lucrativa após a introdução de custos de transação. No Brasil, Yoshinaga e Rocco (2020) também encontram retornos menores, com efeito estatisticamente significativo, porém pequeno. Essa heterogeneidade indica que a relação entre atenção e retorno varia entre mercados, períodos e custos utilizados, o que justifica avaliar o sinal dentro de um processo completo de alocação em território nacional.
+
+Acerca do processo de previsão de retornos, Gu, Kelly e Xiu (2020) avaliam o uso de métodos de aprendizado de máquina em ações norte-americanas ao longo de seis décadas, obtendo os melhores resultados com árvores de decisão e redes neurais, modelos não paramétricos que captam relações não lineares entre as variáveis do utilizadas. Os preditores mais importantes foram séries com significado econômico clássico, como \textit{momentum} e reversão de retornos, liquidez e volatilidade. Os autores também observaram que redes com menos camadas ocultas superaram as mais profundas, e atribuem esse fato ao sobreajuste a ruídos que modelos mais complexos tendem a realizar. Esses resultados guiam a seleção dos modelos da solução proposta, que aplica métodos baseados em árvores e redes recorrentes rasas, e também a construção de um conjunto de \textit{features} de referência com fatores clássicos, como o próprio \textit{momentum}.
+
+O desempenho desses modelos é impactado diretamente pelas variáveis que recebem, e a construção de \textit{features}, processo historicamente manual, dispendioso e guiado sobretudo pelo conhecimento do pesquisador, vem sendo automatizado por modelos de linguagem. Hollmann, Müller e Hutter (2023) propõem um método em que o modelo de linguagem recebe a descrição de um conjunto de dados e devolve o código de novas variáveis, acompanhado de uma explicação do seu significado, e cada variável só é mantida se melhorar o desempenho do modelo de previsão. Em finanças, Wang et al. (2023) aplicam a mesma ideia à mineração de fatores, em um sistema no qual a IA generativa transforma as hipóteses de um pesquisador em sinais de investimento. Entretanto, o uso destes modelos traz um risco exposto por Glasserman e Lin (2023), tendo em vista que o seu processo de treinamento, que pode incluir dados posteriores ao período estudado, pode levá-los a propor variáveis que funcionam puramente por conhecimento prévio dos acontecimentos. A esteira deste trabalho segue a ideia do método de Hollmann, Müller e Hutter (2023), em que o modelo devolve o código e a justificativa de cada variável, mas, diferentemente dele, não envia ao modelo nenhuma amostra dos dados. O modelo de linguagem recebe apenas a descrição das variáveis brutas disponíveis, sem valores, nomes de empresas ou datas. Tal processo reduz o risco associado ao conhecimento prévio do modelo, mas não elimina por completo, o que é retomado nas limitações do estudo. Além disso, são medidos a variabilidade entre rodadas de geração, o custo do processo e o desempenho das \textit{features} fora da amostra.
+
+Acompanhando os ciclos de mercado e a conjuntura macroeconômica, os ativos de risco mudam de comportamento ao longo do tempo, apresentando mudanças na distribuição de seus retornos. Hamilton (1989) propôs modelar essas mudanças como a alternância entre estados não observados, os regimes, cada um com dinâmica própria, e Ang e Bekaert (2002) mostram que, na alocação de carteiras, existe um regime de maior volatilidade e de correlações mais altas entre os mercados, o que altera a configuração dos portfólios ótimos. Uma alternativa aos modelos expostos são os \textit{jump models}, uma família métodos não-supervisionados que agrupa os períodos com características semelhantes e penaliza trocas de estado, favorecendo a persistência de regimes (BEMPORAD et al., 2018). Nystrup, Kolm e Lindström (2021) propõem uma extensão a esses modelos, na qual as variáveis com maior capacidade de separação dos estados recebem pesos maiores, enquanto as que configuram ruído podem receber pesos nulos, atribuindo portanto uma formulação esparsa à 
+original, dando origem aos \textit{sparse jump models} (SJMs). Aydınhan et al. (2024) ainda ampliam o método com probabilidades para cada regime. Estes dois últimos estudos formam a biblioteca de modelagem utilizada no presente estudo. Em trabalho mais contemporâneo, Shu e Mulvey (2024) usam os regimes identificados pelos SJMs para formar as \textit{views} de uma alocação por Black-Litterman. Na ADDA, o regime identificado ajusta a confiança nas \textit{views} e a aversão ao risco da carteira otimizada de acordo com o estado do mercado.
+
+Por fim, a escolha de variáveis e sinais de operação a partir do seu desempenho histórico pode superestimar a sua capacidade de previsão.  Harvey, Liu e Zhu (2016) argumentam que, diante das centenas de fatores já testados na literatura, um novo fator deveria apresentar estatística t acima de 3 para ser considerado relevante, e McLean e Pontiff (2016) mostram que os retornos de anomalias documentadas caem cerca de 26\% fora da amostra original e 58\% após a sua publicação. Por isso, os resultados deste trabalho são avaliados em um período que não foi utilizado em nenhuma das escolhas da esteira, e todas as configurações testadas são reportadas.
+
+Diante da literatura exposta, o problema tratado neste trabalho consiste na transformação de um dado alternativo ruidoso, a atenção do investidor de varejo, em \textit{views} do modelo de Black-Litterman de forma sistemática e auditável, com \textit{features} propostas por modelos de linguagem, confiança ajustada ao regime de mercado e controles que permitam verificar se o sinal se mantém fora da amostra e após os custos de transação.
+
+
+\subsection{Universo de estudo e dados}
+\label{sec:dados}
+
+O universo de estudo deste trabalho é formado por ações brasileiras, especificamente as que compõem o Índice Ibovespa, carteira teórica B3 que abrange os papéis mais negociados da bolsa brasileira. O grupo de ativos foi escolhido devido à alta liquidez que os seus integrantes possuem, o que garante maior probabilidade de execução da estratégia, além da maior disponibilidade de dados de preço e fundamentos que as suas empresas dispõem. Ainda, por pertencerem a empresas mais conhecidas, o volume de buscas de termos relativos aos papéis é maior, o que permite a mensuração da atenção do investidor de varejo com mais representatividade. A mesma seleção é utilizada por Yoshinaga e Rocco (2020) no seu estudo da atenção do investidor no mercado brasileiro.
+
+A composição do índice é considerada de modo que, em cada mês, somente as ações que faziam parte da carteira naquele mês entram nos processos de treino, avaliação e alocação. Definir o universo pelo conjunto de todas as ações que passaram pelo índice incluiria no treino papéis que só entrariam nele posteriormente, uma escolha feita com base em informação futura que caracterizaria viés de seleção. Entre janeiro de 2010 e maio de 2026, 168 ações de 141 empresas fizeram parte do índice, com uma mediana de 70 membros por mês. Dessas, 25 deixaram o índice antes de 2015 e, por isso, não apareceriam em um universo formado pela composição atual.
+
+Da, Engelberg e Gao (2011) excluem da sua amostra as ações com preço inferior a US\$ 5 e argumentam que trabalhar com ações de maior porte reduz a influência de problemas de microestrutura de mercado nos resultados. Nesta pesquisa, dois filtros são aplicados ao universo definido. O filtro de liquidez exclui, em cada mês, as ações com volume financeiro negociado inferior a R\$ 50 milhões, cujos preços podem distorcer as estimativas dos modelos. O outro, aplicado apenas na alocação, exige ao menos 24 meses de histórico de retornos, o que evita a influência de ativos recém-listados nas estimações da matriz de covariância usada no Black-Litterman.
+
+% pensar se não é melhor dividir essas seções, apesar de que o chat do orleans julgou como típico de IA
+
+Os dados que alimentam as etapas da esteira vêm de cinco fontes, sendo elas o Google Trends, a Economatica, o Sistema Gerenciador de Séries Temporais do Banco Central, o Yahoo Finance, de onde se obtém apenas a série do VIX, e a base própria de fatores de risco. O Quadro~\ref{quadro:fontes-dados} expõe, para cada série, a periodicidade, o início do histórico disponível e a etapa da esteira em que ela é utilizada. As séries coletadas sem uso em nenhuma etapa foram descartadas.
+
+\begin{quadro}[H]
+\caption{Fontes, periodicidade e uso dos dados na esteira}
+\label{quadro:fontes-dados}
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{3.0cm}p{2.3cm}p{1.5cm}p{1.3cm}X@{}}
+\toprule
+\textbf{Tema} & \textbf{Fonte} & \textbf{Periodici\-dade} & \textbf{Início} & \textbf{Uso na esteira} \\
+\midrule
+Atenção do investidor (empresa, código, subsetor e termos macro) & Google Trends, via SerpApi & Mensal & 2010-01 & Geração de \textit{features}; a variação das buscas por ``crise'' entra no modelo de regimes \\
+\addlinespace
+Preço e volume negociado & Economatica & Mensal & 2008-01 & Retornos, alvo dos modelos, matriz de covariância, filtro de liquidez e \textit{features} \\
+\addlinespace
+Indicadores fundamentalistas & Economatica & Trimestral & 2009 (1º trim.) & Geração de \textit{features} \\
+\addlinespace
+Composição e pesos do Ibovespa & Economatica & Mensal & 2009-01 & Universo de cada mês e carteira de referência do Black-Litterman \\
+\addlinespace
+Índice Ibovespa & Economatica & Diária & 2008-01 & Retorno excedente (alvo), aversão ao risco, modelo de regimes e \textit{benchmark} \\
+\addlinespace
+CDI & BCB (SGS) & Diária & 2010-01 & Aversão ao risco, Sharpe e modelo de regimes \\
+\addlinespace
+Selic meta & BCB (SGS) & Diária & 2010-01 & Geração de \textit{features} \\
+\addlinespace
+IPCA & BCB (SGS) & Mensal & 2010-01 & Geração de \textit{features} e modelo de regimes \\
+\addlinespace
+Câmbio (PTAX) & BCB (SGS) & Diária & 2010-01 & Geração de \textit{features} e modelo de regimes \\
+\addlinespace
+VIX & CBOE, via Yahoo Finance & Diária & 2010-01 & Modelo de regimes e geração de \textit{features} \\
+\addlinespace
+Fatores de risco (mercado, tamanho, valor, \textit{momentum}, iliquidez e BAB) & Elaboração própria & Diária & 2010-02 & Modelo de regimes e atribuição de fatores \\
+\bottomrule
+\end{tabularx}
+\fonte{Elaborado pelo autor.}
+\end{quadro}
+
+Para os dados do Google Trends, o volume de buscas foi coletado em quatro grupos de termos. Os três primeiros são particulares de cada ativo, e correspondem ao nome da empresa, ao código de negociação e ao subsetor da B3 ao qual a empresa pertence. Da, Engelberg e Gao (2011) argumentam que as buscas pelo \textit{ticker} tendem a ser feitas por investidores de varejo, enquanto as buscas pelo nome da empresa também refletem o interesse de consumidores ou do público em geral. Já as buscas pelo subsetor medem a atenção direcionada àquele segmento como um todo. O quarto grupo consiste em termos macroeconômicos comuns a todos os ativos (especificamente crise, dólar, inflação, juros, Selic e recessão), que medem a atenção ao ambiente econômico. Como a janela consultada ultrapassa cinco anos, o Google Trends disponibiliza as séries apenas em frequência mensal. Os termos foram consultados de forma individual, com a abrangência geográfica Brasil, o idioma português e janela fixa de janeiro de 2010 a julho de 2026. O Quadro~\ref{quadro:exemplo-trends} mostra um exemplo da base que une as séries coletadas, com os valores ainda brutos.
+
+
+\begin{quadro}[H]
+\caption{Exemplo da base do Google Trends após a unificação das séries coletadas}
+\label{quadro:exemplo-trends}
+\centering
+\small
+\begin{tabular}{@{}llllr@{}}
+\toprule
+\textbf{Termo} & \textbf{Grupo} & \textbf{Ativo associado} & \textbf{Data} & \textbf{Valor} \\
+\midrule
+Petrobras                       & empresa & PETR3, PETR4 & 2022-06 & 31 \\
+PETR4                           & código  & PETR4        & 2022-06 & 32 \\
+petróleo, gás e biocombustíveis & subsetor & --          & 2022-06 & 68 \\
+Selic                           & macro   & --           & 2022-06 & 67 \\
+crise                           & macro   & --           & 2022-06 & 73 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.2cm}
+{\footnotesize Os valores estão na escala do Google Trends, de 0 a 100, calculada separadamente para cada termo e, por isso, não comparável entre termos. O símbolo -- indica termos que não estão associados a um único ativo.\par}
+\fonte{Elaborado pelo autor.}
+\end{quadro}
+
+
+A coleta e processamento dos dados seguem o modelo de extração, carga e transformação (ELT), no qual os dados são armazenados na forma em que foram coletados e as transformações são aplicadas depois, em uma etapa separada (REIS; HOUSLEY, 2022). No modelo tradicional (ETL), a transformação ocorre antes do armazenamento, e apenas o dado já tratado é guardado. Na esteira proposta, após a extração, as séries brutas ficam armazenadas em arquivos fixos com registro de data, e o painel mensal é reconstruído a partir delas a cada execução do código. Com isso, uma eventual mudança nas regras de transformação não exige uma nova coleta, e os resultados podem ser reproduzidos a partir dos mesmos arquivos.
+
+No processo de transformação, as séries passam por uma sequência de etapas. Na etapa de limpeza, por exemplo, os identificadores de dado faltante são convertidos em valores nulos. As séries diárias são agregadas para a frequência mensal de acordo com a sua natureza. As taxas, como o CDI, são compostas ao longo do mês pelo produto dos fatores diários. Às séries de nível, como o câmbio, o VIX e a Selic meta, atribui-se o valor de fechamento do último dia útil do mês. Já o volume negociado, por ser uma série de fluxo, é somado. As séries do Trends são mantidas na escala original nesta etapa, e o tratamento da sua normalização é feito na construção das \textit{features}.
+
+Por fim, cada informação da base é deslocada para o primeiro mês em que estaria disponível para uso por parte do investidor. López de Prado (2018) mostra que dados fundamentalistas costumam ser indexados pela data de encerramento do período, embora sejam divulgados semanas depois, e que usá-los na data de referência introduz informação futura nos modelos. Neste trabalho, os fundamentos de cada empresa são referentes ao último balanço divulgado até o primeiro dia do mês e, quando a data de divulgação não está disponível, adota-se o encerramento do trimestre acrescido de 90 dias. Esta informação está presente em 86,3\% dos 9.153 balanços da base, com mediana de 41 dias entre o fim do trimestre e a divulgação, o que mostra o caráter conservador dos 90 dias adotados. O mesmo cuidado vale para a inflação, já que o IPCA de um mês só é divulgado no mês seguinte e, por isso, o índice referente ao mês $M$ entra no painel apenas em $M+1$.
+
+\newpage
+
+\subsection{Geração e seleção de \textit{features}}
+\label{sec:features}
+
+Esta etapa transforma o painel descrito na subseção~\ref{sec:dados} nas variáveis de entrada dos modelos de previsão. Como discutido na subseção~\ref{sec:fundamentacao}, as séries de atenção não podem ser usadas no nível em que são coletadas, precisando ser transformadas. Ainda, os dados de mercado, fundamentos e indicadores macroeconômicos também entram na esteira de transformação, de forma isolada ou combinada, visando a construção de séries economicamente significantes. Na ADDA, essas transformações são propostas por um modelo de linguagem, são filtradas de forma automática e selecionadas de acordo com o seu poder preditivo na janela de descoberta, de janeiro de 2019 a dezembro de 2021. Os \textit{prompts} e a base de conhecimento enviados ao modelo estão no Apêndice~A.
+
+O processo baseia-se na geração de candidatas a partir de duas rotas. No que é comum às duas, a cada chamada, o modelo de linguagem recebe uma base de conhecimento contendo a lista de variáveis do painel e a descrição de cada uma, além de um glossário econômico com o significado de cada grupo de termos do Google Trends e um conjunto de restrições acerca das saídas esperadas, que busca estabelecer uma camada inicial de prevenção ao uso de informação futura. Como propõem Hollmann, Müller e Hutter (2023), a saída esperada é uma função em Python a ser executada localmente sobre a base, acompanhada do seu racional. Entretanto, em oposição ao que foi feito por estes autores, nenhum preço, retorno ou série de buscas é enviado ao provedor. Ao final, para verificar se o modelo recorreu a informações específicas mesmo sem que fossem passadas a ele, o código de todas as candidatas foi analisado em busca de \textit{tickers}, nomes de empresas e datas escritas diretamente, sem nenhuma ocorrência encontrada. 
+
+Antes de ser aceita, cada candidata passa por uma esteira de validação automática, ainda comum às duas rotas. A primeira checagem analisa o código sem executá-lo em busca de deslocamentos negativos (\texttt{shift}) e janelas móveis centradas, que utilizariam valores futuros, além de importações e chamadas que permitiriam ao código acessar arquivos ou executar outros comandos indesejados. Em seguida, a candidata é executada e o formato da saída é conferido. A candidata gerada é executada no painel completo e em um painel sem os seis meses finais, no intuito de avaliar se os valores coincidem nas datas comuns porque, se eles mudam, o valor de algum mês utilizou dados posteriores a ele. Por fim, a candidata precisa ter no mínimmo 50\% de dados não nulos e não pode ter correlação de Spearman igual ou superior a 0,95 com nenhuma das já aceitas, evitando a redundância.
+
+As candidatas foram geradas pelas duas rotas introduzidas na subseção~\ref{sec:llms}. Na rota \textit{Structured}, a instrução do \textit{prompt} é fixa e escrita pelo pesquisador, e cada chamada recebe também as justificativas das candidatas já aceitas, para que o modelo não repita ideias. A saída segue o formato descrito anteriormente. Na rota DSPy (KHATTAB et al., 2024), uma assinatura contendo os requisitos de entrada e saída é configurada, e texto enviado ao modelo é montado pela biblioteca a partir dela, contendo os documentos descritos anteriormente como parte fixa, e a instrução como variável. O modelo desenvolve um raciocínio e devolve o código da função e a justificativa econômica. O otimizador MIPROv2 (OPSAHL-ONG et al., 2024) propôs três instruções alternativas e seis conjuntos de até quatro exemplos a serem avaliados. Com a definição do parâmetro \textit{light}, ele se limita à avaliação de dez combinações a partir da soma do IC médio com o Sharpe na janela de descoberta. Com isso, o \textit{prompt} a ser utilizado na geração das candidatas pela rota é fixado e as \textit{features} são então geradas com ele.
+
+Cada rota foi executada em duas rodadas, com meta de 30 candidatas aceitas por rodada e limite de 90 tentativas. Ao final, foram 138 tentativas e 120 candidatas aceitas, 30 em cada rota e rodada. As duas rodadas por rota visam ampliar a base de candidatas a \textit{features} e analisar a variabilidade entre gerações, discutida na seção~\ref{sec:avaliacao}. Para comparação, a configuração \textit{Baseline} reúne cinco \textit{features} escritas à mão pelo pesquisador, sendo elas o \textit{momentum}, medido pelo retorno acumulado entre os fechamentos de t−12 e t−2, o inverso do índice preço/lucro, o valor de mercado, o retorno sobre o patrimônio líquido e a variação mensal da atenção ao código de negociação, a forma mais simples de usar o sinal do Google Trends sem depender da escala da série. 
+
+Antes da avaliação e seleção, aplica-se ainda a regra de não dependência à escala do Google Trends. Como o provedor reescala cada série de 0 a 100 a partir do pico da janela consultada, uma candidata que usa o nível bruto da série depende do período escolhido na coleta e carrega informação de meses posteriores (subseção~\ref{sec:fundamentacao}). Por isso, só entram no ranking as candidatas que usam o Trends por meio de variações ou de padronizações calculadas sobre a própria série. A regra foi adotada depois das rodadas de geração e aplicada apenas na escolha das selecionadas. Das 120 candidatas aceitas, 84 a satisfazem (38 da rota \textit{Structured} e 46 da DSPy), e as 36 restantes, todas baseadas no Trends, foram excluídas do ranking. 
+
+A partir disso, cada função gerada é aplicada à base, e a série resultante é normalizada pelo \textit{z-score cross-sectional} ($z_{i,t}$) que, em cada mês, subtrai do valor de cada ativo a média das observações do mês e divide o resultado pelo desvio-padrão também daquele mês. Quando o desvio-padrão é igual a 0, o valor do mês fica indefinido. Com isso, todas as candidatas passam a ter a mesma escala e podem ser comparadas entre si.
+
+% \begin{equation}
+% z_{i,t} = \frac{x_{i,t} - \bar{x}_t}{\sigma_t}
+% \label{eq:zscore-cross-sectional}
+% \end{equation}
+
+% \noindent em que $x_{i,t}$ é o valor da candidata para o ativo $i$ no mês $t$, e $\bar{x}_t$ e $\sigma_t$ são a média e o desvio-padrão entre os ativos que compõem o índice em $t$. Quando $\sigma_t = 0$, o valor do mês fica indefinido. Com isso, todas as candidatas passam a ter a mesma escala e podem ser comparadas entre si.
+
+A pontuação dos registros normalizados é aplicada apenas à janela de descoberta, e aos membros do Ibovespa em cada mês. O primeiro critério pontua a candidata pelo IC, apresentado na subseção~\ref{sec:fundamentacao}, calculado em cada mês como a correlação de Spearman entre a série normalizada em $t$ e o retorno excedente ao Ibovespa entre $t$ e $t+1$:
+
+\begin{equation}
+\rho_t = \operatorname{corr}\!\left(\text{posto}(z_{i,t}),\ \text{posto}(r^e_{i,t+1})\right)
+\label{eq:ic-spearman}
+\end{equation}
+
+\noindent em que $\text{posto}(\cdot)$ é a posição do ativo na ordenação do mês, com a posição média para valores empatados, e $\operatorname{corr}$ é a correlação de Pearson entre as posições. A métrica escolhida permite avaliar a capacidade de ordenação dos ativos, sem depender da magnitude dos valores, e é menos sensível a valores extremos, que a normalização não exclui. Como o IC é calculado mensalmente, o critério usa a média calculada na janela.
+
+O segundo critério mede se apostar na direção da candidata teria gerado uma carteira com retorno estável, o que configura uma seleção adaptada para o problema particular deste estudo. Para isso, simula-se uma carteira em que o peso de cada ativo é proporcional ao seu valor normalizado, com exposição bruta igual a um:
+
+\begin{equation}
+w_{i,t} = \frac{z_{i,t}}{\sum_j |z_{j,t}|}
+\label{eq:peso-feature-dolar-neutro}
+\end{equation}
+
+Como os valores normalizados somam aproximadamente zero em cada mês, podendo assumir valores negativos, a carteira fica comprada nos ativos com valor positivo e vendida nos de valor negativo, em montantes próximos, o que a torna dólar-neutra. O seu retorno no mês seguinte e o índice de Sharpe anualizado (SHARPE, 1966) são dados por:
+
+\begin{equation}
+r_t = \sum_i w_{i,t} \cdot r_{i,t+1}
+\label{eq:retorno-carteira-feature}
+\end{equation}
+
+\begin{equation}
+\text{Sharpe} = \frac{\overline{r_t}}{\sigma(r_t)} \cdot \sqrt{12}
+\label{eq:sharpe-carteira-feature}
+\end{equation}
+
+\noindent em que $r_{i,t+1}$ é o retorno do ativo $i$ entre $t$ e $t+1$. A taxa livre de risco não é descontada, já que as posições compradas são financiadas pelas vendidas.
+
+A nota de cada candidata é calculada pela soma do IC médio com o Sharpe. As dez candidatas de maior nota em cada rota, escolhidas dentre as geradas pelas duas rodadas, formam as configurações \textit{Structured} e DSPy, e a união das duas forma a configuração \textit{Combined}, com 20 \textit{features}. Um ponto identificado é que a soma acaba ordenada principalmente pelo Sharpe, tendo em vista que o IC fica na ordem dos centésimos e o Sharpe na dos décimos ou unidades, ponto retomado nas limitações do trabalho.
+
+A Tabela~\ref{tab:composicao-pool} mostra o total de \textit{features} geradas e selecionadas por tipo. A maioria combina a atenção com outra fonte, e só uma \textit{feature} de cada rota usa apenas o Trends no Top-10. A rota DSPy gerou mais candidatas sem o uso dos volumes de pesquisa (15, contra 7 da \textit{Structured}) e usou mais os termos macroeconômicos do Trends, enquanto a \textit{Structured} recorreu mais às buscas pelo código de negociação.
+
+\begin{table}[H]
+\caption{Candidatas por tipo de dado utilizado, no total gerado e no Top-10 de cada rota}
+\label{tab:composicao-pool}
+\centering
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+\textbf{Conjunto} & \textbf{Rota} & \textbf{Só Trends} & \textbf{Trends e outra fonte} & \textbf{Sem Trends} & \textbf{Total} \\
+\midrule
+Geradas & \textit{Structured} & 15 & 38 & 7 & 60 \\
+Geradas & DSPy & 5 & 40 & 15 & 60 \\
+\midrule
+Top-10 & \textit{Structured} & 1 & 7 & 2 & 10 \\
+Top-10 & DSPy & 1 & 6 & 3 & 10 \\
+\bottomrule
+\end{tabular}
+\fonte{Elaborado pelo autor.}
+\end{table}
+
+O Quadro~\ref{quadro:exemplo-por-abordagem} mostra a candidata de maior nota em cada rota e, para comparação, o \textit{momentum}, \textit{feature} da \textit{Baseline} com maior IC na descoberta. Nos exemplos, a justificativa dada pelo modelo generativo associa o pico de atenção ao dólar a um reposicionamento dos investidores conforme a sensibilidade de cada ação ao câmbio, e o pico de atenção à inflação à vantagem das empresas com maior poder de repasse de custos. Nas duas, porém, o termo de atenção é macroeconômico, com o valor igual para todos os ativos em um mês. Depois da normalização entre ativos, resta dele apenas o sinal, que inverte a ordenação dada pela variável quando a atenção fica abaixo do próprio histórico. Nesses casos, a atenção define, mês a mês, a direção de uma estratégia baseada em fundamentos, sem diferenciar os ativos entre si.
+\begin{quadro}[H]
+\caption{Candidata de maior nota em cada rota e \textit{feature} de maior IC da \textit{Baseline}, na janela de descoberta (2019 a 2021)}
+\label{quadro:exemplo-por-abordagem}
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xrr@{}}
+\toprule
+\textbf{Rota} & \textbf{\textit{Feature}} & \textbf{Construção} & \textbf{Justificativa (trecho)} & \textbf{IC médio} & \textbf{Sharpe} \\
+\midrule
+\textit{Structured} & Atenção ao dólar e sensibilidade cambial & \textit{Z-score} temporal da atenção ao termo dólar, multiplicado pela correlação móvel de 12 meses entre o retorno do ativo e a variação da PTAX & ``Quando a atenção macro ao dólar dispara acima do seu próprio histórico [...] espera-se que o reposicionamento de investidores seja diferenciado conforme a sensibilidade histórica de cada ação ao câmbio'' & +0,0527 & +1,21 \\
+\addlinespace
+DSPy & Atenção à inflação e margem líquida & \textit{Z-score} temporal da atenção ao termo inflação, multiplicado pela margem líquida da empresa & ``empresas com margem líquida elevada têm maior poder de repasse de custos [...] e tendem a sofrer menos esse choque'' & +0,0543 & +1,60 \\
+\addlinespace
+\textit{Baseline} & \textit{Momentum} & Retorno acumulado entre os fechamentos de $t-12$ e $t-2$ & Escrita pelo pesquisador, com base na persistência dos retornos passados, um dos preditores de maior importância em Gu, Kelly e Xiu (2020) & +0,0759 & +0,67 \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.2cm}
+{\footnotesize Nas rotas \textit{Structured} e DSPy, a justificativa é um trecho do texto devolvido pelo modelo de linguagem junto com o código da \textit{feature}.\par}
+\fonte{Elaborado pelo autor.}
+\end{quadro}
+
+
+Os métodos de controle e aprovação citados impede o uso de informação futura no cálculo das \textit{features}, mas não eliminam outros vieses que surgem do processo de geração e filtragem. O viés de seleção (\textit{data snooping}) decorre do processo de geração de dezenas de candidatas e da retenção, por rota, as dez de maior IC médio e Sharpe na janela de descoberta, fazendo com que parte do desempenho observado nessa janela se deva ao acaso, e as métricas das selecionadas possam superestimar o seu poder preditivo (HARVEY; LIU; ZHU, 2016). Por isso, os valores da janela de descoberta são utilizados apenas na seleção, e a avaliação real das \textit{features} vem do período fora da amostra.
+
+O segundo decorre do uso dos modelos de linguagem no processo. Como as candidatas são avaliadas pelo seu poder preditivo, o processo de geração poderia ajustar as \textit{features} aos retornos que pretende prever. A não sobreposição entre a janela de descoberta e a de avaliação final da estratégia não elimina o risco de o modelo de linguagem, que foi treinado com dados posteriores a 2021, carregar conhecimento sobre o período de avaliação e propor \textit{features} que se adaptam bem por esse motivo, e não por descoberta (GLASSERMAN; LIN, 2023). A anonimização dos nomes das empresas e datas é motivada por esse risco, mas os acontecimentos macroeconômicos posteriores ainda são de conhecimento do modelo, sendo este o maior ponto de atenção, dado que são usados nas séries de maior pontuação. Esse ponto é retomado nas limitações do trabalho.
+
+\newpage
+
+\subsection{Previsão de retornos}
+
+Nesta etapa, as \textit{features} selecionadas para cada configuração alimentam modelos de aprendizagem supervisionada que preveem, para cada ativo $i$ no mês $t$, o seu retorno relativo ao Ibovespa no mês seguinte. 
+
+O alvo de cada observação é o retorno excedente de cada ativo com relação ao Ibovespa entre $t$ e $t+1$, padronizado entre os ativos do mesmo mês:
+
+\begin{equation}
+y_{i,t+1} = \frac{r^e_{i,t+1} - \bar{r}^e_{t+1}}{\sigma\!\left(r^e_{t+1}\right)}, \qquad r^e_{i,t+1} = r_{i,t+1} - r_{IBOV,t+1}
+\label{eq:alvo-padronizado}
+\end{equation}
+
+A padronização direciona o foco do treinamento para a ordenação dos ativos dentro do mês com base no seu retorno relativo, importante para o processo de construção carteiras, além de reduzir o impacto de retornos extremos no aprendizado e generalização do modelo. A previsão resultante, $\hat{y}_{i,t+1}$, fica na mesma escala dos \textit{scores} da regra de Grinold e Kahn (2000), apresentada na subseção~\ref{sec:fundamentacao}. Na etapa seguinte, estes são convertidos em \textit{views} do Black-Litterman, calibradas pelo IC obtido na janela de validação (subseção~\ref{sec:alocacao}).
+
+Este trabalho acompanha os bons resultados apresentados por Gu, Kelly e Xiu (2020) na escolha dos estimadores empregados no problema preditivo. Os modelos \textit{ensemble}, baseados em árvores, estimam um conjunto de árvores de decisão, modelos não paramétricos que dividem as observações por regras sequenciais e cujas decisões podem ser visualizadas em diagramas de árvore. No treinamento, estes algoritmos recebem, para cada ativo, o vetor de \textit{features} apenas do mês $t$. O \textit{Random Forest} (BREIMAN, 2001) utiliza a técnica de \textit{bagging} (\textit{bootstrap aggregating}), na qual cada árvore é treinada com uma amostra aleatória, com reposição, do mesmo tamanho da original, e neste trabalho, todas as \textit{features} são consideradas em cada divisão, que é o padrão da biblioteca utilizada para problemas com alvo contínuo. A previsão final é a média das árvores, o que reduz a variância do modelo. O XGBoost (CHEN; GUESTRIN, 2016) aplica a técnica de \textit{boosting}, que combina árvores de forma sequencial, de maneira que cada nova árvore é ajustada para corrigir os erros das anteriores. Nessa arquitetura, as regras de divisão das variáveis são otimizadas a partir do gradiente da função de perda, reduzindo o viés do estimador. Para ambos os modelos, a complexidade é controlada por alguns hiperparâmetros, a exemplo do número de árvores e da profundidade de cada uma.
+
+As redes neurais recorrentes (RNNs) se diferenciam de uma rede tradicional pelas conexões recorrentes, em que o estado oculto de cada mês depende da entrada daquele mês e do estado do mês anterior, permitindo que a rede carregue informações passadas ao longo da sequência. Neste trabalho, para cada mês $t$, estes modelos recebem a sequência das \textit{features} dos 12 meses que terminam em $t$. A \textit{Long Short-Term Memory} (LSTM) (HOCHREITER; SCHMIDHUBER, 1997) possui uma célula de memória e três portas, que controlam o que é guardado, esquecido e repassado a camadas posteriores. A GRU (CHO et al., 2014) usa apenas duas portas e nenhuma célula separada, o que reduz o número de parâmetros. Na arquitetura definida para a esteira, ambas usam uma única camada recorrente e uma camada linear sobre o estado oculto do último mês, seguindo o resultado de que redes rasas generalizam melhor em problemas de previsão de retornos (subseção~\ref{sec:fundamentacao}). Esta configuração de camadas é ainda mais relevante para o problema desta pesquisa, que dispõe de bases mensais e um universo de 70 a 90 ativos por mês.
+
+O treinamento dos modelos segue um esquema \textit{walk-forward} com janelas expansivas, que começa em 2010 e adiciona um ano a cada novo ciclo, dado o baixo número de observações da amostra. O estimador que prevê os meses de um ano é treinado com todos os meses disponíveis até dezembro do ano anterior, e o processo se repete a cada ano. A validação cruzada tradicional (\textit{k-fold}) não é usada porque mistura observações do passado e do futuro entre treino e teste, o que permite que o modelo aprenda com informação ainda indisponível na data da previsão (LÓPEZ DE PRADO, 2018). Quando alguma \textit{feature} tem valor nulo, os modelos repetem o último valor disponível do próprio ativo, e observações que seguem incompleta são descartadas. Esse preenchimento usa apenas valores passados, não caracterizando viés de antecipação, mas não tem limite de meses, ponto retomado nas limitações do trabalho. Ainda, as redes exigem 12 meses completos para formar a sequência utilizada no treinamento, o que reduz a sua amostra em 10 a 15\% no treino e em 2 a 5\% na avaliação, em relação às árvores.
+
+Nas RNNs, o número de épocas é definido por \textit{early stopping} (ES), no qual os últimos 24 meses de cada ciclo de treino são separados como validação interna, e o treino é interrompido depois de cinco épocas sem melhora no erro quadrático, a função de perda utilizada, com limite de 100 épocas. A rede é então treinada do zero com todo o período de treino pelo mesmo número de passos encontrado, procedimento descrito por Goodfellow, Bengio e Courville (2016), que também descreve o ES como método de regularização. Nas árvores, a complexidade é controlada apenas pela grade de hiperparâmetros. Para todos os modelos, a previsão final é a média de 10 treinos com sementes aleatórias diferentes, prática também adotada por Gu, Kelly e Xiu (2020) que visa reduzir a dependência da inicialização.
+
+Essas duas decisões foram tomadas a partir de investigações feitas pelo pesquisador em versões iniciais da esteira, em que as redes eram treinadas por um número fixo de épocas e com uma única semente. Na validação, as previsões da GRU feitas com sementes distintas tinham correlação de 0,01 entre si, enquanto no \textit{Random Forest} e no \textit{XGBoost} o valor era de respectivamente 0,91 e 0,74. Ou seja, o resultado dependia mais do sorteio inicial do que dos dados, e a mudança foi decidida depois de observar essa versão na janela de avaliação, o que traz o risco de ajustar a esteira ao período em que ela é testada. Para limitar esse risco, a nova regra de treino foi fixada antes da nova execução, e os resultados das versões anteriores são reportados no Apêndice~B. O ponto é retomado nas limitações do trabalho.
+
+Neste trabalho, optou-se pela seleção de um modelo por configuração de \textit{features}. A escolha da melhor combinação de hiperparâmetros por estimador e do melhor modelo para cada grupo de \textit{features} usa apenas a pontuação obtida na janela de validação, que vai de janeiro de 2016 a dezembro de 2021, e é dividida em seis blocos anuais, também no esquema \textit{walk-forward}. As combinações são pontuadas pela mesma nota usada na seleção das \textit{features}, a soma do IC médio com o Sharpe da carteira dólar-neutra formada com as suas previsões (subseção~\ref{sec:features}). O espaço de busca de hiperparâmetros tem 18 combinações para os \textit{ensembles}, variando o número de estimadores, a profundidade máxima da árvore e o mínimo de observações por folha no \textit{Random Forest}. No XGBoost, o número mínimo de registros é trocado pela taxa de aprendizado. Nas redes, são 12 combinações de tamanho do estado oculto, taxa de aprendizado e tamanho do lote. A comparação se torna ligeiramente desfavorável às redes devido ao menor espaço de busca.
+
+A escolha final é feita em duas etapas. Na busca dos melhores parâmetros de ajuste, cada combinação é pontuada com a média das previsões de três sementes, e a de maior nota em cada família é selecionada, como em um \textit{grid search} básico. As quatro que avançaram são pontuadas novamente com a média de dez sementes, no intuito de reduzir a chance de escolha de um modelo favorecido por sorteio. As diferenças de nota menores que 0,01 são tratadas como empate, e nesse caso vence o modelo mais simples, na ordem \textit{Random Forest}, XGBoost, GRU e LSTM. Com isso, os modelos de melhor pontuação nas configurações \textit{Structured}, \textit{DSPy}, \textit{Combined} e \textit{Baseline} seguem para as etapas seguintes da esteira.
+
+A Tabela~\ref{tab:config-final} mostra o modelo escolhido para cada configuração. O IC de validação é o valor usado na calibração das \textit{views} (subseção~\ref{sec:alocacao}), e os grupos de \textit{features} com IC negativo não geram \textit{views}. As notas negativas da \textit{Baseline} e da \textit{Combined}, apesar do IC positivo, vêm do Sharpe da carteira simulada, que domina a soma por estar em uma escala maior que a do IC, como ocorre na seção~\ref{sec:features}.
+
+\begin{table}[H]
+\caption{Modelo escolhido para cada configuração de \textit{features}, na janela de validação (2016 a 2021)}
+\label{tab:config-final}
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}llXrr@{}}
+\toprule
+\textbf{Configuração} & \textbf{Modelo} & \textbf{Hiperparâmetros} & \textbf{Nota} & \textbf{IC de validação} \\
+\midrule
+\textit{Baseline} & \textit{Random Forest} & 300 árvores, profundidade 3, mínimo de 10 observações por folha & $-$0,092 & +0,0132 \\
+\addlinespace
+\textit{Structured} & GRU & estado oculto 16, taxa 0,003, lote 64 & $-$0,239 & $-$0,0046 \\
+\addlinespace
+DSPy & GRU & estado oculto 8, taxa 0,003, lote 64 & +0,055 & +0,0024 \\
+\addlinespace
+\textit{Combined} & XGBoost & 300 árvores, profundidade 4, taxa 0,1 & $-$0,196 & +0,0129 \\
+\bottomrule
+\end{tabularx}
+\fonte{Elaborado pelo autor.}
+\end{table}
+
+A qualidade dessas previsões fora da amostra, medida pelo IC de 2022 a 2026, é analisada na seção~\ref{sec:avaliacao}, além do IC de validação de todos os modelos testados.
+
+\newpage
+
+\subsection{Identificação de regimes}
+\label{sec:regimes}
+
+Os \textit{scores} preditivos que integram a etapa de alocação podem receber diferentes níveis de confiança dada a conjuntura econômica de determinado período. Esta etapa classifica cada mês com  as etiquetas ``calmo''. ou ``estresse'' com um \textit{Sparse Jump Model} (SJM), e o rótulo resultante ajusta, na alocação, a confiança nas \textit{views} e a aversão ao risco da carteira ótima (subseção~\ref{sec:alocacao}).
+
+O SJM pertence à família dos \textit{jump models} (subseção~\ref{sec:fundamentacao}), modelos não-supervisionados que agrupam os meses em $K$ estados, cobrando uma penalidade a cada troca de estado e considerando a ordenação temporal dos dados. Seguindo Bemporad et al. (2018), o seu ajuste objetiva a minimização do problema
+
+\begin{equation}
+\min_{\Theta,\, s}
+\left[
+\sum_{t=1}^{T} \ell\!\left(x_t, \theta_{s_t}\right)
++
+\lambda \sum_{t=2}^{T} \mathbf{1}\!\left(s_t \neq s_{t-1}\right)
+\right],
+\label{eq:objetivo-jump-model}
+\end{equation}
+
+\noindent em que $x_t$ é o vetor de variáveis de entrada no mês $t$, $s_t \in \{1,\ldots,K\}$ é o estado atribuído a esse mês, $\Theta = \{\theta_1,\ldots,\theta_K\}$ reúne os parâmetros de cada estado, $\ell$ mede o quanto $x_t$ se afasta dos parâmetros do seu estado e o indicador $\mathbf{1}(\cdot)$ vale 1 quando o estado muda de um mês para o outro. Quanto maior a penalidade $\lambda$, mais caro é trocar de estado e mais persistentes ficam os regimes. Na versão esparsa proposta por Nystrup, Kolm e Lindström (2021), cada variável recebe um peso estimado junto com os estados, e o parâmetro $\kappa^2$ limita o número de variáveis com peso efetivamente relevante.
+
+O modelo recebe oito séries mensais de mercado, macroeconômicas e de atenção, cujas fontes estão no Quadro~\ref{quadro:fontes-dados}. Elas não passam pela geração de \textit{features} da subseção~\ref{sec:features}, mantendo a interpretabilidade dos estados resultantes. Também não houve uma seleção prévia entre as séries, já que os pesos estimados pelo próprio modelo definem a importância de cada uma, podendo anular o impacto na identificação dos regimes. O Quadro~\ref{quadro:entradas-sjm} apresenta as séries, o tratamento aplicado e o resultado dos testes de estacionariedade.
+
+\begin{quadro}[H]
+\caption{Variáveis de entrada do modelo de regimes}
+\label{quadro:entradas-sjm}
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{3.0cm}p{3.6cm}Xp{1.9cm}@{}}
+\toprule
+\textbf{Variável} & \textbf{Tratamento} & \textbf{Papel na identificação do regime} & \textbf{ADF e KPSS} \\
+\midrule
+VIX & Nível no fim do mês & Aversão a risco global & Estacionária \\
+\addlinespace
+IPCA & Taxa mensal, com defasagem de um mês & Pressão inflacionária doméstica & Estacionária \\
+\addlinespace
+CDI & Variação mensal & Mudança no custo de capital & Inconclusiva \\
+\addlinespace
+Câmbio (PTAX) & Variação percentual mensal & Choque cambial & Estacionária \\
+\addlinespace
+Atenção a crise (Google Trends) & Variação mensal & Atenção do investidor a crises & Estacionária \\
+\addlinespace
+Ibovespa & Retorno do mês & Desempenho do mercado doméstico & Estacionária \\
+\addlinespace
+Volatilidade do fator de mercado & Desvio-padrão dos retornos diários do fator no mês & Volatilidade realizada do mercado brasileiro & Estacionária \\
+\addlinespace
+Fator \textit{momentum} (WML) & Retorno mensal do fator & Desempenho da estratégia de \textit{momentum} & Estacionária \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.2cm}
+{\footnotesize Testes aplicados no treino (março de 2010 a dezembro de 2021), às séries já transformadas, com constante na especificação. Estacionária indica que o ADF rejeita a raiz unitária e o KPSS não rejeita a estacionariedade, ambos a 5\%. Inconclusiva indica que os dois testes discordam. Na variação do CDI, nenhum dos dois rejeita a sua hipótese nula (p = 0,505 no ADF e p $\geq$ 0,10 no KPSS).\par}
+\fonte{Elaborado pelo autor.}
+\end{quadro}
+
+A estacionariedade das séries foi verificada no treino com dois testes de hipóteses nulas opostas. O ADF (DICKEY; FULLER, 1979) tem como hipótese nula a presença de raiz unitária, e o KPSS (KWIATKOWSKI et al., 1992) tem como hipótese nula a estacionariedade. Neste estudo, a série foi considerada estacionária quando o ADF rejeita a raiz unitária e o KPSS não rejeita a estacionariedade, ambos a 5\%, e inconclusiva quando os dois testes discordam. As transformações do CDI, do câmbio e da atenção a crise foram escolhidas pelo pesquisador a partir da inspeção dos regimes estimados no treino. Com essas séries em nível, o modelo não classificava a pandemia de Covid-19 como estresse, porque a tendência das próprias variáveis fazia as trocas de regime acompanharem as suas quebras estruturais. As variações mensais, que tendem a se intensificar em momentos de incerteza, resolveram o problema. Os testes são coerentes com essa escolha no câmbio e na atenção a crise, que não são classificadas como estacionárias em nível, com ou sem tendência na especificação, e passam a ser após a transformação. O CDI também não é estacionário em nível em nenhuma das especificações, mas a sua variação continua inconclusiva, o que pode refletir os ciclos da Selic, em que a taxa sobe ou cai por vários meses seguidos. Por depender da comparação com um episódio conhecido, essa escolha funciona como uma forma de supervisão e traz o risco de ajustar o modelo a eventos já observados, ponto retomado nas limitações do trabalho.
+
+ O treinamento do modelo e a escolha dos hiperparâmetros usam apenas a janela de treino, de março de 2010 a dezembro de 2021, e o período de janeiro de 2022 a maio de 2026 é restrito à avaliação. Antes do ajuste, as variáveis passam por um pré-processamento, no qual há o truncamento em três desvios-padrão e a padronização, ambos calculados com os dados de treino e depois aplicados à série inteira, de modo que nenhuma estatística do período de avaliação entra na escala usada para classificá-lo. O número de estados foi fixado em dois, calmo e estresse, correspondendo à distinção usada na alocação. Os hiperparâmetros foram definidos dentre uma grande contendo $\lambda \in \{0, 1, 2, 5, 10, 20, 50\}$ e $\kappa^2 \in \{2, 3, 4, 6, 8\}$. Como o agrupamento não tem variável alvo, não existe uma métrica de erro única para comparar as combinações, e a escolha segue três passos (Figura~\ref{fig:funil-decisao-sjm}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=0.9cm,
+    box/.style={rectangle, draw, rounded corners, align=center, minimum width=8cm, minimum height=1cm, fill=gray!10},
+    crit/.style={align=center, font=\small\itshape}
+]
+\node[box] (n1) {Combinações da grade ($\lambda \times \kappa^2$)};
+\node[crit, below=of n1] (c1) {Filtro 1: persistência média de pelo menos três meses};
+\node[box, below=of c1] (n2) {Combinações válidas};
+\node[crit, below=of n2] (c2) {Filtro 2: classificação de 2011, da Covid-19 e de 2012 a 2019\\no rótulo do ajuste};
+\node[box, below=of c2] (n3) {Combinações que reproduzem os episódios quase por inteiro};
+\node[crit, below=of n3] (c3) {Desempate: maior separação entre os estados};
+\node[box, below=of c3, fill=gray!25] (n4) {Combinação escolhida ($\lambda = 5$, $\kappa^2 = 4$)};
+
+\draw[->] (n1) -- (c1);
+\draw[->] (c1) -- (n2);
+\draw[->] (n2) -- (c2);
+\draw[->] (c2) -- (n3);
+\draw[->] (n3) -- (c3);
+\draw[->] (c3) -- (n4);
+\end{tikzpicture}
+\caption{Processo de escolha dos hiperparâmetros do \textit{Sparse Jump Model}}
+\label{fig:funil-decisao-sjm}
+\fonte{Elaborado pelo autor.}
+\end{figure}
+
+O primeiro passo descarta as combinações com persistência média inferior a três meses, que trocam de estado com uma frequência incompatível com a noção de regime. No segundo, as combinações restantes são comparadas na classificação de dois episódios conhecidos de estresse, o segundo semestre de 2011, marcado pelo rebaixamento da dívida americana e pela crise da dívida europeia, e a pandemia de Covid-19, de fevereiro de 2020 a fevereiro de 2021, além do período de 2012 a 2019, tratado como calmo. Essa comparação usa o rótulo do ajuste, obtido pelo modelo com todo o treino de uma vez, em que a classificação de cada mês considera também os meses seguintes, já que a penalidade de troca é calculada sobre a sequência inteira. Os valores $\lambda = 5$, $\lambda = 10$ e $\lambda = 20$ se destacaram nesta avaliação qualitativa, classificando toda a pandemia como estresse e todo o período de 2012 a 2019 como calmo. Em 2011, o $\lambda = 5$ marca cinco dos seis meses como estresse, e os outros dois marcam os seis. No terceiro passo, ficou o de maior separação entre os estados, medida pela fração da variação das entradas explicada pelo estado, que é o $\lambda = 5$. Com esse valor, todos os $\kappa^2$ da grade produzem os mesmos pesos e os mesmos estados, já que o ajuste concentra o peso em poucas variáveis antes de atingir o limite imposto pelo menor $\kappa^2$ testado, e manteve-se $\kappa^2 = 4$. A grade completa, os pesos estimados e a classificação dos episódios por combinação estão na seção~\ref{sec:avaliacao}.
+
+Como o modelo agrupa os meses sem atribuir significado aos grupos, o estado com a menor soma dos retornos mensais do Ibovespa no treino, segundo o rótulo do ajuste, recebe o nome de estresse, e o outro, de calmo. A ordem seria a mesma com a média dos retornos. O modelo é ajustado uma única vez, com os dados até dezembro de 2021, e não é reajustado ao longo da avaliação. Na alocação, o modelo ajustado é aplicado à série de 2010 a 2026 por decodificação \textit{online}, em que cada mês é classificado apenas com os dados disponíveis até o seu fim e a classificação de um mês não é revista depois. Por não poder revisar os meses anteriores, o rótulo \textit{online} entra e sai do estresse com algum atraso em relação ao rótulo do ajuste. Como o IPCA de um mês só é divulgado no mês seguinte, o rótulo de $t$ usa o IPCA de $t-1$ (subseção~\ref{sec:dados}). O rótulo, portanto, descreve o mês que acabou de terminar. Ele define o fator de regime da carteira formada no fim de $t$, que rende em $t+1$, o que supõe que o estado persiste de um mês para o outro. A Tabela~\ref{tab:config-sjm} resume a configuração final.
+
+\begin{table}[H]
+\caption{Configuração final do modelo de regimes}
+\label{tab:config-sjm}
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{4.2cm}X@{}}
+\toprule
+\textbf{Parâmetro} & \textbf{Valor} \\
+\midrule
+Período de treino & Março de 2010 a dezembro de 2021 (142 meses) \\
+Entradas & Oito séries mensais (Quadro~\ref{quadro:entradas-sjm}) \\
+Pré-processamento & Corte em três desvios-padrão e padronização, com estatísticas do treino \\
+Número de estados ($K$) & 2 \\
+Grade de $\lambda$ & $\{0, 1, 2, 5, 10, 20, 50\}$ \\
+Grade de $\kappa^2$ & $\{2, 3, 4, 6, 8\}$ \\
+Persistência mínima & 3 meses \\
+Critério de escolha & Classificação de 2011, da Covid-19 e de 2012 a 2019 no rótulo do ajuste, com a separação entre estados como desempate \\
+Hiperparâmetros escolhidos & $\lambda = 5$ e $\kappa^2 = 4$ (valores de 2 a 8 produzem os mesmos pesos e estados) \\
+Rótulo usado na alocação & Decodificação \textit{online}, mês a mês \\
+\bottomrule
+\end{tabularx}
+\fonte{Elaborado pelo autor.}
+\end{table}
+
+\newpage
+
+\subsection{Alocação dinâmica e construção da carteira}
+\label{sec:alocacao}
+
+A última etapa da esteira converte as previsões de retornos e o regime de cada mês em pesos de carteira, por meio do modelo de Black-Litterman (BL) (subseção~\ref{sec:fundamentacao}). Em cada mês de decisão, o universo investível é formado pelos ativos que compõem o Ibovespa e que passam pelo filtro de liquidez (subseção~\ref{sec:dados}), além de possuírem ao menos 24 meses de histórico de retornos. Os critérios de inclusão resultaram em uma média de 84 ativos por mês na janela de avaliação, com o total variando entre 79 e 87. A carteira de referência $w_t^{mkt}$ utilizada corresponde aos pesos do Ibov em cada mês, restritos aos ativos elegíveis e renormalizados para somar um.
+
+A matriz de covariância $\Sigma_t$ é estimada com os retornos mensais de fevereiro de 2010 até o mês anterior à decisão, em janela expansiva. Como os ativos começam a ser negociados em momentos distintos, a covariância de cada par usa apenas o histórico que os dois têm em comum, o que pode gerar correlações incompatíveis entre si. Por isso, a matriz de correlações é corrigida para uma matriz positiva semidefinida próxima da estimada (REBONATO; JÄCKEL, 2000). Em seguida, as correlações estimadas são aproximadas de zero por encolhimento, $C_t^{enc} = (1-a_t)\,C_t + a_t I$, em um processo que mantém as variâncias estimadas de cada ativo. O valor $a_t$ segue o estimador de Ledoit e Wolf (2004), calculado com os retornos padronizados dos últimos 60 meses, e ficou entre 0,13 e 0,21 na avaliação, com média de 0,175. O procedimento reduz o efeito de correlações extremas produzidas pelo ruído da estimação, às quais a otimização média-variância é sensível.
+
+O retorno de equilíbrio, é obtido por otimização reversa, $\Pi_t = \delta_t \Sigma_t w_t^{mkt}$, em que $\delta_t$ é a aversão ao risco implícita no Ibovespa, dada pela razão entre o seu prêmio médio sobre o CDI e a sua variância. Quando essa razão é negativa, adota-se o valor de contingência $\delta_t = 2{,}5$, valor usado por He e Litterman (1999). Com o CDI acima do retorno do Ibovespa em todo o histórico de decisão, a estimativa foi negativa nos 53 meses da avaliação, entre $-0{,}62$ e $-0{,}17$, e o valor de 2,5 foi usado em todos eles. Como o $\Pi_t$ é multiplicado por $\delta_t$ e a solução da otimização final é dividida por ele, o seu valor não altera a carteira sem \textit{views} no regime calmo, regulando apenas o quanto estas expectativas a afastam do equilíbrio. Tal fato se alinha com o esperado do modelo de BL, no qual um portfólio ótimo sem \textit{views} deve ser igual ao de equilíbrio.
+
+As \textit{views} seguem a regra de Grinold e Kahn (2000) apresentada na subseção~\ref{sec:fundamentacao}. Cada ativo do universo investível que possui previsão no mês recebe uma \textit{view} individual. Os demais não recebem \textit{view} e continuam podendo compor a carteira final. Para os ativos com previsão, a \textit{view} é dada por
+
+\begin{equation}
+Q_{i,t} = \Pi_{i,t} + IC \cdot \sigma_{i,t} \cdot z_{i,t},
+\label{eq:views-gk}
+\end{equation}
+
+\noindent em que $z_{i,t}$ é a previsão $\hat{y}_{i,t+1}$ padronizada entre os ativos com \textit{view} no mês, $\sigma_{i,t}$ é o desvio-padrão histórico do ativo e $IC$ é o IC de validação do modelo (Tabela~\ref{tab:config-final}). Assim, a \textit{view} desloca o retorno de equilíbrio na direção da previsão, com intensidade proporcional à capacidade de ordenação que o modelo demonstrou na validação. Quando o IC de validação é negativo ou nulo, ou quando a previsão não varia entre os ativos no mês, a carteira resultante é a do Black-Litterman sem \textit{views}, como ocorre na configuração \textit{Structured}. Com a matriz $P_t$ selecionando os ativos com \textit{view}, a incerteza das \textit{views} e o retorno posterior são
+
+\begin{equation}
+\Omega_t = g_t\,\tau \operatorname{diag}\!\left(P_t \Sigma_t P_t^{\top}\right),
+\label{eq:omega}
+\end{equation}
+
+\begin{equation}
+\mu_t^{BL} =
+\left[(\tau\Sigma_t)^{-1} + P_t^{\top}\Omega_t^{-1}P_t\right]^{-1}
+\left[(\tau\Sigma_t)^{-1}\Pi_t + P_t^{\top}\Omega_t^{-1}Q_t\right],
+\label{eq:posterior-bl}
+\end{equation}
+
+\noindent com $\tau = 0{,}05$, seguindo a convenção de He e Litterman (1999) para $\Omega_t$. Como $\Omega_t$ é proporcional a $\tau$, o parâmetro se cancela em $\mu_t^{BL}$ e não altera os pesos. A confiança nas \textit{views} fica definida, portanto, pelo IC, que determina a sua magnitude, e pelo fator de regime identificado $g_t$, que controla a matriz de calibração $\Omega_t$.
+
+O fator de regime vale $g_t = 1$ nos meses calmos e $g_t = 2$ nos meses de estresse (subseção~\ref{sec:regimes}), valor fixado pelo pesquisador sem otimização, com a sensibilidade da carteira a este parâmetro analisada na subseção~\ref{sec:sensibilidade}. Ele atua em dois pontos. Em $\Omega_t$, reduz a confiança nas \textit{views} e aproxima o retorno posterior $\mu_t^{BL}$ dos prêmios de risco de equilíbrio. Com ativos não correlacionados, o peso de cada \textit{view} contra o equilíbrio cai de 1/2 para 1/3. Na otimização, multiplica a aversão ao risco, enquanto $\Pi_t$ continua calculado apenas com $\delta_t$. Sem o teto por ativo e sem a restrição de vendas a descoberto, a solução sem \textit{views} passa a ser
+
+\begin{equation}
+w_t = \frac{1}{g_t}\,w_t^{mkt} + \left(1-\frac{1}{g_t}\right) w_t^{MV},
+\label{eq:mistura-regime}
+\end{equation}
+
+\noindent em que $w_t^{MV}$ é a carteira de mínima variância. Como o problema não inclui um ativo livre de risco, e a carteira precisa estar inteiramente investida, a parcela que um investidor com uma maior aversão ao risco manteria em caixa é alocada no portfólio de ações de menor variância. No estresse, a carteira se desloca da combinação de equilíbrio em direção a ativos defensivos, e as \textit{views} são ajustadas pelos dois canais. A contribuição de cada canal para o desempenho da carteira é medida na subseção~\ref{sec:efeito-regime}, com o fator aplicado apenas a $\Omega_t$ ou a $\delta_t$. Com as restrições, a combinação entre $w_t^{mkt}$ e $w_t^{MV}$ deixa de ser exata, mas a direção é mantida.
+
+Os pesos da carteira final devem então resolver o problema de otimização
+
+\begin{equation}
+w_t^{*} = \arg\max_{w}
+\left[ w^{\top}\mu_t^{BL} - \frac{g_t\,\delta_t}{2}\, w^{\top}\Sigma_t w \right]
+\quad \text{sujeito a} \quad
+\sum_{i} w_i = 1, \qquad 0 \leq w_i \leq 0{,}10,
+\label{eq:otimizacao}
+\end{equation}
+
+\noindent resolvido como um problema quadrático com a \textit{cvxpy} e o OSQP. A otimização usa a própria $\Sigma_t$. Sem \textit{views} e sem restrições ativas, a solução é exatamente $w_t^{mkt}$, assim como em Idzorek (2007). Se a matriz de risco incluísse também a incerteza do posterior, a solução sem \textit{views} seria $w_t^{mkt}/(1+\tau)$, que não soma um. 
+
+Com isso, a carteira resultante é \textit{long-only}, integralmente investida e possui um teto de 10\% por ativo, que reduz a concentração produzida por potenciais erros de estimação. O conjunto de ativos do mês $t$ rende os retornos do mês $t+1$. O giro mensal é calculado como $\frac{1}{2}\sum_i |w_{i,t}^{*} - w_{i,t-1}^{*}|$, entre os pesos-alvo de dois meses consecutivos, sem considerar a variação dos pesos causada pelos preços ao longo do mês. O custo de transação é de 20 \textit{bps} por perna, o que equivale a $2 \times \text{giro} \times 0{,}20\%$ ao mês, e a montagem da carteira no primeiro mês não é cobrada. Dados intradiários de \textit{bid} e \textit{ask} poderiam ser utilizados para uma estimação mais assertiva dos custos envolvidos, ponto retomado nas limitações do trabalho. A Tabela~\ref{tab:config-alocacao} resume a configuração da etapa.
+
+\begin{table}[H]
+\caption{Configuração da alocação}
+\label{tab:config-alocacao}
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{4.2cm}X@{}}
+\toprule
+\textbf{Parâmetro} & \textbf{Valor} \\
+\midrule
+Universo investível & Membros do Ibovespa com 24 meses de histórico e filtro de liquidez \\
+Carteira de referência & Pesos do Ibovespa renormalizados entre os investíveis \\
+Covariância & Janela expansiva desde 2010, projeção positiva semidefinida e encolhimento das correlações (Ledoit-Wolf, 60 meses) \\
+Aversão ao risco ($\delta_t$) & Implícita no Ibovespa; 2,5 quando negativa (53 de 53 meses) \\
+\textit{Views} & Grinold e Kahn, com o IC de validação; sem \textit{views} se IC $\leq 0$ \\
+$\tau$ & 0,05 (não altera os pesos) \\
+Fator de regime ($g_t$) & 1 no calmo e 2 no estresse, aplicado a $\Omega_t$ e a $\delta_t$ \\
+Restrições & \textit{Long-only}, integralmente investida, teto de 10\% por ativo \\
+Custo & 20 \textit{bps} por perna sobre o giro entre pesos-alvo \\
+\bottomrule
+\end{tabularx}
+\fonte{Elaborado pelo autor.}
+\end{table}
+
+\newpage
+
+\section{Avaliação}
+\label{sec:avaliacao}
+
+Esta seção explora o resultado de análises realizadas à solução proposta em duas frentes. A avaliação operacional (\ref{sec:avaliacao-operacional}) analisa a eficácia, a reprodutibilidade e a tolerância a erros da esteira, enquanto o desempenho da esteira (\ref{sec:desempenho-esteira}) examina saídas de cada etapa da esteira. A escolha da configuração \textit{Combined} para análises pontuais, como a de sensibilidade (\ref{sec:sensibilidade}), se deve ao impacto que cada etapa da esteira possui na sua composição, dado que reúne \textit{features} geradas por cada rota utilizada, e pelo seu distanciamento da carteira de equilíbrio.
+
+\subsection{Avaliação operacional}
+\label{sec:avaliacao-operacional}
+
+Como definido nos objetivos deste trabalho, a esteira proposta deve funcionar de ponta a ponta, ser reprodutível e conter controles contra erros nos dados. 
+Os testes finais da solução foram realizados em um MacBook Air com chip M4, 10 núcleos e 16 GB de memória RAM, máquina de referência usada em toda a construção da solução. A pipeline foi executada de forma integral, a partir dos pontos de entrada disponibilizados (subseção~\ref{sec:execucao}), e a duração de cada etapa foi medida. A Tabela~\ref{tab:tempos} reúne o tempo de cada etapa da esteira, agrupado pela frequência com que ela precisa ser executada.
+
+\begin{table}[H]
+\caption{Tempo de execução de cada etapa da esteira}
+\label{tab:tempos}
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{1.9cm}Xr@{}}
+\toprule
+\textbf{Frequência} & \textbf{Etapa} & \textbf{Tempo} \\
+\midrule
+Mensal & Extração das séries macroeconômicas, do VIX e dos fatores & 18,8 s \\
+Mensal & Coleta do Google Trends (345 termos) & $\approx$ 41 min \\
+Mensal & Importação e conferência dos dados da Economatica & 18,9 s \\
+Mensal & Carteira do mês e relatório em PDF & 11,2 s \\
+\addlinespace
+Anual & Retreino dos modelos de previsão & 2,0 min \\
+\addlinespace
+Uma vez & Ajuste do modelo de regimes & 7,9 s \\
+Uma vez & Geração das \textit{features} (duas rodadas por rota) & $\approx$ 88 min \\
+Uma vez & Seleção de modelos e hiperparâmetros & 24,8 min \\
+Uma vez & Ablações do Google Trends (100 permutações cada) & 21,1 e 18,1 min \\
+\addlinespace
+Reprodução & \textit{Backtest} completo da janela de avaliação & 1,3 min \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.2cm}
+{\footnotesize A coleta do Google Trends foi estimada a partir de uma amostra de 10 termos, e a geração das \textit{features}, a partir de uma rodada de teste com o mesmo código, já que as rodadas oficiais não foram cronometradas. A exportação manual dos dados da Economatica não foi medida.\par}
+\fonte{Elaborado pelo autor.}
+\end{table}
+
+O ciclo de decisão (Figura~\ref{fig:ciclos}) consome cerca de 49 segundos de processamento por mês, somando a extração das séries macroeconômicas, do VIX e dos fatores, a importação dos dados da Economatica e a geração da carteira com o relatório. O maior tempo do ciclo está na coleta do Google Trends, de cerca de 41 minutos para os 345 termos, limitada pelo tempo de resposta da SerpApi e pelas pausas entre as consultas, que variam de 2 a 4 segundos, definidas aleatoriamente. Portanto, o processamento local não consome uma quantia de tempo relevante. Sem a coleta do Trends, todos os comandos da linha de comando executados em sequência, da atualização dos dados à carteira do mês, levam 3,9 minutos. Uma vez por ano, o retreino dos modelos acrescenta cerca de 2 minutos. As etapas com maior custo temporal pertencem ao ciclo de pesquisa, como a geração de \textit{features}, a seleção de modelos e as ablações, que somam cerca de duas horas e meia e só precisam ser executadas uma única vez. Com esses tempos, a esteira pode ser inserida na rotina de gestoras ou de investidores individuais, sem exigir infraestrutura de processamento dedicada.
+
+A conferência automática dos dados da Economatica (subseção~\ref{sec:reprodutibilidade}) passou por um teste real durante a medição desses tempos. O arquivo exportado em 23 de novembro de 2026 chegou sem as 65 ações do setor financeiro. Os preços, os volumes e o índice Ibovespa coincidiam com a base utilizada no desenvolvimento, de modo que uma conferência restrita a esses campos não encontraria problemas. A cobertura de ativos e meses, porém, ficou em 94,1\% e a da composição do índice em 92,5\%, abaixo do mínimo de 99\%, e o arquivo foi recusado em 15,8 segundos. Como o setor financeiro representa cerca de 29\% do Ibovespa, a sua ausência alteraria a carteira de referência do Black-Litterman e, com ela, todas as carteiras geradas a partir disso.
+
+A reprodução dos resultados oficiais a partir do retreino completo, descrita na mesma subseção, completa a avaliação do primeiro objetivo específico. As subseções seguintes tratam dos resultados obtidos em cada etapa da esteira.
+
+\subsection{Desempenho da esteira}
+\label{sec:desempenho-esteira}
+
+\subsubsection{\textit{Features}}
+
+O quinto objetivo específico compara as \textit{features} geradas pelos modelos de linguagem às da \textit{Baseline}, escritas pelo pesquisador a partir de fatores de risco tradicionais e da forma mais simples do sinal de atenção. A Tabela~\ref{tab:ic-features} exibe a média simples do IC médio e do Sharpe das \textit{features} de cada configuração, na janela de descoberta e na de avaliação. Cada \textit{feature} entra na direção em que foi escrita, e o Sharpe é o da carteira dólar-neutra usada na avaliação e seleção (subseção~\ref{sec:features}), sem dedução da taxa livre de risco, diferentemente do Sharpe das carteiras apresentado posteriormente.
+
+\begin{table}[H]
+\caption{IC médio e Sharpe das \textit{features} de cada configuração, na descoberta (2019 a 2021) e na avaliação (2022 a 2026)}
+\label{tab:ic-features}
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{\textbf{IC médio}} & \multicolumn{2}{c}{\textbf{Sharpe}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+\textbf{Configuração} & \textbf{\textit{Features}} & \textbf{Descoberta} & \textbf{Avaliação} & \textbf{Descoberta} & \textbf{Avaliação} \\
+\midrule
+\textit{Baseline} & 5 & +0,015 & +0,025 & $-$0,19 & +0,35 \\
+\textit{Structured} & 10 & +0,029 & +0,003 & +0,68 & +0,13 \\
+DSPy & 10 & +0,022 & +0,002 & +0,83 & +0,17 \\
+\textit{Combined} & 20 & +0,026 & +0,002 & +0,75 & +0,15 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.2cm}
+{\footnotesize Média simples entre as \textit{features} de cada configuração, cada uma na direção em que foi escrita, calculada apenas com os membros do Ibovespa em cada mês. A avaliação vai de janeiro de 2022 a maio de 2026.\par}
+\fonte{Elaborado pelo autor.}
+\end{table}
+
+Nas três configurações formadas pelos modelos de linguagem, o IC médio cai cerca de 90\% entre as duas janelas, para valores entre +0,002 e +0,003, e o Sharpe cai cerca de 80\%. A \textit{Baseline} não apresenta essa queda, com IC de +0,025 e Sharpe de +0,35 na avaliação. Com apenas cinco \textit{features}, a sua média depende de casos individuais. O \textit{momentum} se mantém, com IC de +0,076 na descoberta e de +0,057 na avaliação, o valor de mercado inverte o sinal, de +0,013 para $-$0,094, e o inverso do preço/lucro e o retorno sobre o patrimônio líquido passam de valores próximos de zero para +0,075 e +0,066.
+
+A diferença observada reside no método de escolha. As \textit{features} da \textit{Baseline} foram definidas antes de qualquer dado, enquanto as dos modelos de linguagem foram selecionadas pelo desempenho em 2019 a 2021, entre as 84 candidatas que respeitam a regra de escala do Google Trends. O curto período de descoberta faz com que o desmpenho de muitas delas se deva ao acaso, e a queda no período de avaliação segue o que a literatura aponta para sinais escolhidos dessa maneira (HARVEY; LIU; ZHU, 2016; MCLEAN; PONTIFF, 2016). A avaliação das mesmas métricas em um período anterior também expõe o problema, já que 13 das 20 \textit{features} da configuração \textit{Combined} tinham, entre 2010 e 2018, sinal médio oposto ao da descoberta. Fora da amostra, portanto, as \textit{features} geradas pelos modelos de linguagem não superaram as da \textit{Baseline} em nenhuma das duas métricas do estudo.
+
+As duas rodadas de geração de cada rota permitem medir também a variabilidade entre gerações. Para cada \textit{feature} do Top-10 que a primeira rodada teria formado sozinha, calcula-se a maior correlação absoluta com alguma das dez da segunda rodada, e a média desses valores indica o quanto uma rodada repete a outra. A correlação usa os valores padronizados de cada ativo em cada mês, com dados até 2021 e apenas com os membros do Ibovespa. O valor médio foi de 0,23 na rota \textit{Structured} e de 0,15 na DSPy. Uma correlação de 0,23 corresponde a cerca de 5\% de variação compartilhada entre as séries. Com o mesmo modelo de linguagem e o mesmo procedimento, as duas rodadas produziram conjuntos de sinais diferentes, o que é coerente com a leitura de que o desempenho na descoberta dependeu mais da seleção do que de padrões encontrados de forma consistente pelo modelo.
+
+
+\subsubsection{Previsões}
+
+A Tabela~\ref{tab:ic-modelos} reúne o IC médio das previsões de retornos das 16 combinações de modelo e configuração na janela de validação, usada na escolha, e o dos quatro modelos escolhidos (Tabela~\ref{tab:config-final}) na avaliação e no subperíodo de 2025 a 2026. Em todos os casos, a estatística t usa o erro-padrão de Newey e West (1987), com três defasagens, que corrige a dependência entre os ICs de meses próximos e a mudança da sua dispersão ao longo do tempo.
+\begin{table}[H]
+\caption{IC médio das previsões na validação, para as 16 combinações, e na avaliação, para os modelos escolhidos}
+\label{tab:ic-modelos}
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{\textbf{Validação (2016 a 2021)}} & \multicolumn{2}{c}{\textbf{Modelo escolhido}} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}
+\textbf{Configuração} & \textbf{RF} & \textbf{XGBoost} & \textbf{LSTM} & \textbf{GRU} & \textbf{2022 a 2026} & \textbf{2025 a 2026} \\
+\midrule
+\textit{Baseline}   & \textbf{+0,0132} & +0,0073 & +0,0021 & $-$0,0059 & +0,0447 & +0,0084 \\
+                    & \textbf{(0,49)}  & (0,30)  & (0,08)  & ($-$0,24) & (1,68)  & (0,34)  \\
+\addlinespace
+\textit{Structured} & $-$0,0155 & $-$0,0067 & $-$0,0233 & \textbf{$-$0,0046} & +0,0209 & +0,0666 \\
+                    & ($-$0,79) & ($-$0,32) & ($-$1,00) & \textbf{($-$0,20)} & (0,90)  & (3,27)  \\
+\addlinespace
+DSPy                & $-$0,0382 & $-$0,0064 & $-$0,0241 & \textbf{+0,0024} & $-$0,0068 & +0,0158 \\
+                    & ($-$2,02) & ($-$0,39) & ($-$1,05) & \textbf{(0,12)}  & ($-$0,29) & (0,36)  \\
+\addlinespace
+\textit{Combined}   & $-$0,0378 & \textbf{+0,0129} & $-$0,0204 & $-$0,0094 & $-$0,0054 & +0,0424 \\
+                    & ($-$1,89) & \textbf{(0,58)}  & ($-$0,76) & ($-$0,40) & ($-$0,26) & (1,76)  \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.2cm}
+{\footnotesize Estatística t de Newey-West entre parênteses, abaixo de cada IC, calculada na amostra própria de cada modelo. RF indica o \textit{Random Forest}. Em negrito, o modelo escolhido para cada configuração. A validação tem 72 meses, a avaliação vai de janeiro de 2022 a maio de 2026 (53 meses) e o subperíodo, de janeiro de 2025 a maio de 2026 (17 meses).\par}
+\fonte{Elaborado pelo autor.}
+\end{table}
+
+No período de validação, nenhum IC é significativo a 5\% na amostra comum aos quatro modelos. O de maior módulo é negativo, o do \textit{Random Forest} na configuração DSPy, com t = $-$2,02 na amostra própria e $-$1,94 na comum (p = 0,052). Os ICs dos modelos escolhidos, utilizados na formulação das \textit{views} do BL, ficam entre $-$0,0046 e +0,0132, todos com estatística t menor que 0,6 em módulo. Na avaliação, o maior IC é o da \textit{Baseline}, de +0,0447 (t = 1,68; p = 0,09), seguido pelo da \textit{Structured}, de +0,0209 (p = 0,37), enquanto os da DSPy e da \textit{Combined} ficam negativos. Nenhum deles é significativo a 5\%, e as configurações formadas pelos modelos de linguagem não superam a \textit{Baseline} também no nível das previsões, o que confirma o resultado obtido para as \textit{features}. Embora a escolha use a soma do IC com o Sharpe da carteira dólar-neutra, em que o Sharpe tem maior peso, o modelo escolhido em cada configuração foi também o de maior IC na validação. As notas dos modelos escolhidos estão na Tabela~\ref{tab:config-final}, e a rentabilidade fora da amostra é medida diretamente nas carteiras.
+
+Tratando do processo de treinamento, o \textit{early stopping} aplicado interrompeu o treino de forma rápida. Na seleção de modelos, a época escolhida teve mediana de uma na GRU da \textit{Structured} e de três na GRU da DSPy, o que equivale a entre 18 e 172 atualizações dos pesos, número que cresce ao longo da validação porque o histórico de treino aumenta conforme a janela é expandida. O erro na validação interna passa a crescer logo nas primeiras passagens pelos dados, indicando que havia pouco sinal a ser aprendido e que as redes passavam rapidamente a sobreajustar. Esses valores vêm da etapa de seleção, já que o treino final dos modelos não registra a época escolhida.
+
+No subperíodo de 2025 a 2026, a \textit{Structured} apresenta IC de +0,0666 (t = 3,27; p = 0,001), o único IC positivo significativo da Tabela~\ref{tab:ic-modelos}. O resultado deve ser lido com cautela, por se tratar de 17 meses, amostra curta para a correção de Newey-West, e por não se repetir na avaliação inteira, em que o IC da configuração cai para +0,0209. Além disso, as \textit{views} dessa configuração foram desligadas pela regra de validação, e alterar essa escolha depois de observar o resultado caracterizaria o tipo de seleção que a esteira procura evitar. O caso mostra, porém, que o IC de validação, fixado antes da avaliação, pode descartar um sinal que só aparece depois, ponto retomado nas limitações do estudo.
+
+
+\subsubsection{Regimes}
+
+ A escolha dos hiperparâmetros do modelo de regimes (subseção~\ref{sec:regimes}) é complementada pela Tabela~\ref{tab:grade-sjm}, que mostra as métricas de seleção para cada $\lambda$, para $\kappa^2 = 4$ fixo.
+
+\begin{table}[H]
+\caption{Grade de $\lambda$ do modelo de regimes ($\kappa^2 = 4$) e classificação dos episódios de referência}
+\label{tab:grade-sjm}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+ & & & & \multicolumn{3}{c}{\textbf{Meses em estresse no episódio}} & \\
+\cmidrule(lr){5-7}
+$\boldsymbol{\lambda}$ & \textbf{Persistência} & \textbf{Separação} & \textbf{Trocas} & \textbf{2011} & \textbf{Covid} & \textbf{2012 a 2019} & \textbf{Estresse na avaliação} \\
+\midrule
+0  & 2,3   & 0,157 & 60 & 83\%  & 54\%  & 55\% & 26 \\
+1  & 10,9  & 0,128 & 12 & 67\%  & 85\%  & 2\%  & 8 \\
+2  & 12,9  & 0,130 & 10 & 67\%  & 85\%  & 2\%  & 8 \\
+\textbf{5} & \textbf{20,3} & \textbf{0,104} & \textbf{6} & \textbf{83\%} & \textbf{100\%} & \textbf{0\%} & \textbf{10} \\
+10 & 23,7  & 0,094 & 5  & 100\% & 100\% & 0\%  & 12 \\
+20 & 47,3  & 0,063 & 2  & 100\% & 100\% & 0\%  & 22 \\
+50 & 142,0 & 0,000 & 0  & 0\%   & 0\%   & 0\%  & 0 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.2cm}
+{\footnotesize Persistência média em meses, separação entre os estados, trocas de estado e episódios calculados no rótulo do ajuste, no treino (março de 2010 a dezembro de 2021). O episódio de 2011 vai de julho a dezembro, e o da Covid, de fevereiro de 2020 a fevereiro de 2021. A última coluna traz o número de meses em estresse no rótulo \textit{online}, de janeiro de 2022 a maio de 2026. Em negrito, a combinação escolhida.\par}
+\fonte{Elaborado pelo autor.}
+\end{table}
+
+A tabela mostra por que as demais combinações ficaram de fora dos critérios descritos na subseção~\ref{sec:regimes}. O $\lambda = 0$ troca de estado 60 vezes no treino, com persistência média de 2,3 meses, e marca estresse em 55\% dos meses de 2012 a 2019, enquanto o $\lambda = 50$ não troca nenhuma vez e classifica todo o período como calmo. O $\lambda = 2$, de maior separação entre as combinações com persistência suficiente, deixa parte da pandemia no estado calmo. Entre as que reproduzem os episódios, o $\lambda = 20$ marca estresse em blocos longos, de março de 2010 a dezembro de 2011 e de fevereiro de 2020 a dezembro de 2021, e tem a menor separação das três. Na avaliação, informação que não entrou na escolha, ele permaneceria em estresse de janeiro de 2022 a outubro de 2023.
+
+Com $\lambda = 5$, o modelo concentra o peso em duas entradas. O VIX recebe 0,958, cerca de 72\% da soma dos pesos, e a volatilidade do fator de mercado, 0,279, aproximadamente 21\%. As outras seis séries somam cerca de 7\%, com o IPCA em 0,059 e as demais abaixo de 0,02, entre elas a atenção a crise, com 0,003. Retirar essa série do modelo não altera o regime de nenhum mês. A soma dos pesos, de 1,32, fica abaixo do limite imposto até pelo menor $\kappa^2$ da grade, de $\sqrt{2} \approx 1{,}41$, o que explica por que os valores de $\kappa^2$ entre 2 e 8 produzem o mesmo resultado.
+
+A Tabela~\ref{tab:regime-estados} descreve o comportamento do Ibovespa em cada estado, segundo o rótulo \textit{online} usado na alocação. No próprio mês, o estresse tem retorno menor e volatilidade maior, o que decorre em parte da própria construção do modelo. No mês seguinte, porém, o Ibovespa rendeu em média mais após um mês de estresse do que após um mês calmo, tanto no treino (+1,57\% contra +0,28\%) quanto na avaliação (+1,24\% contra +0,86\%). O regime separa os períodos pela volatilidade, sem antecipar a direção dos retornos seguintes. Ao reduzir o risco da carteira no estresse, ele protege contra a volatilidade e abre mão de parte das recuperações, efeito retomado na análise do regime sobre as carteiras. Na avaliação, os 10 meses de estresse estão todos em 2022, o que faz do período um único episódio.
+
+\begin{table}[H]
+\caption{Retorno e volatilidade mensais do Ibovespa por estado do modelo de regimes (rótulo \textit{online})}
+\label{tab:regime-estados}
+\centering
+\footnotesize
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+\textbf{Período} & \textbf{Estado} & \textbf{Meses} & \textbf{Média no mês} & \textbf{Volatilidade no mês} & \textbf{Média no mês seguinte} & \textbf{VIX médio} \\
+\midrule
+Treino & Calmo    & 114 & +0,66\%   & 5,51\% & +0,28\% & 15,8 \\
+       & Estresse & 28  & $-$0,03\% & 9,16\% & +1,57\% & 29,2 \\
+\addlinespace
+Avaliação & Calmo    & 43 & +1,48\%   & 4,78\% & +0,86\% & 17,1 \\
+          & Estresse & 10 & $-$0,62\% & 6,21\% & +1,24\% & 26,5 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.2cm}
+{\footnotesize Treino de março de 2010 a dezembro de 2021 e avaliação de janeiro de 2022 a maio de 2026. A média no mês seguinte é o retorno do mês em que rende a carteira formada com o rótulo.\par}
+\fonte{Elaborado pelo autor.}
+\end{table}
+
+Por se tratar de um índice de volatilidade implícita do mercado norte-americano, a correlação entre a variação mensal do VIX e o retorno do S\&P 500, \textit{proxy} deste mercado, fica em torno de $-$0,8 no treino e na avaliação, relação muito mais intensa que a observada com o Ibovespa, que cai de $-$0,51 para $-$0,24. Com isso, o peso dado ao VIX no modelo faz com que ele seja mais sensível ao estresse global. Um exemplo disso é a identificação do período de guerra entre a Rússia e a Ucrânia em 2022, enquanto o período de recessão doméstica entre 2015 e 2016 é ignorado (Figura~\ref{fig:regime-ibov-sp}), e este ponto é retomado nas limitações do trabalho.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{regime_ibovespa_sp500.png}
+\caption{Ibovespa e S\&P 500 com os estados identificados pelo modelo de regimes (2010 a 2026)}
+\label{fig:regime-ibov-sp}
+\fonte{Elaborado pelo autor. O fundo indica o rótulo \textit{online}, e a linha tracejada marca o início da avaliação, em janeiro de 2022.}
+\end{figure}
+
+\subsubsection{Desempenho econômico das carteiras}
+
+O desempenho das carteiras geradas pela esteira é reportado pela Tabela~\ref{tab:carteiras}, ao lado dos resultados do Ibovespa, do CDI e dos  portfólios ótimos resultantes de otimizações média-variância tradicionais, para efeito de comparação. São analisadas métricas de risco e retorno, de janeiro de 2022 a maio de 2026, líquidas de custos. O Sharpe é calculado sobre o retorno em excesso ao CDI, que acumulou 70,8\% no período (12,9\% ao ano), acima de todas as carteiras. Por isso, todos os Sharpes ficam próximos de zero ou negativos. A \textit{Baseline} sem regime aparece com Sharpe de +0,01 mesmo rendendo menos que o CDI porque o índice usa a média aritmética dos excessos mensais, que a volatilidade afasta da taxa composta.
+
+\begin{table}[H]
+\caption{Desempenho líquido das carteiras na avaliação (janeiro de 2022 a maio de 2026)}
+\label{tab:carteiras}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+\textbf{Estratégia} & \textbf{Regime} & \textbf{Acum.} & \textbf{Anual.} & \textbf{Vol.} & \textbf{Sharpe} & \textbf{\textit{Drawdown}} & \textbf{Giro} \\
+\midrule
+\multicolumn{8}{@{}l}{Black-Litterman} \\
+\quad \textit{Baseline} & com & +57,5\% & +10,8\% & 16,4\% & $-$0,03 & $-$14,8\% & 0,23 \\
+\quad \textit{Baseline} & sem & +62,3\% & +11,6\% & 16,7\% & +0,01 & $-$13,5\% & 0,23 \\
+\quad Sem \textit{views}$^{a}$ & com & +58,8\% & +11,0\% & 17,4\% & $-$0,01 & $-$17,3\% & 0,07 \\
+\quad Sem \textit{views}$^{a}$ & sem & +58,8\% & +11,0\% & 17,8\% & $-$0,01 & $-$18,2\% & 0,04 \\
+\quad DSPy & com & +59,4\% & +11,1\% & 17,6\% & 0,00 & $-$17,6\% & 0,12 \\
+\quad DSPy & sem & +56,6\% & +10,7\% & 18,0\% & $-$0,02 & $-$18,7\% & 0,09 \\
+\quad \textit{Combined} & com & +35,1\% & +7,1\% & 18,6\% & $-$0,20 & $-$19,2\% & 0,39 \\
+\quad \textit{Combined} & sem & +23,4\% & +4,9\% & 19,3\% & $-$0,29 & $-$26,0\% & 0,42 \\
+\addlinespace
+Markowitz, mínimo risco & -- & +57,3\% & +10,8\% & 14,0\% & $-$0,07 & $-$15,5\% & 0,05 \\
+Markowitz, máximo retorno & -- & +2,0\% & +0,5\% & 20,4\% & $-$0,47 & $-$22,3\% & 0,08 \\
+Markowitz, máximo Sharpe & -- & +19,7\% & +4,2\% & 16,8\% & $-$0,40 & $-$18,8\% & 0,07 \\
+Pesos iguais & -- & +5,8\% & +1,3\% & 21,2\% & $-$0,41 & $-$24,7\% & 0,01 \\
+\addlinespace
+Ibovespa & -- & +53,4\% & +10,2\% & 17,4\% & $-$0,06 & $-$17,9\% & -- \\
+CDI & -- & +70,8\% & +12,9\% & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.2cm}
+{\footnotesize Custo de 20 \textit{bps} por perna. Acum. é o retorno acumulado, Anual. o retorno anualizado pela taxa composta, Vol. a volatilidade anualizada e Giro o giro médio mensal de uma perna. As carteiras de Markowitz usam o mesmo teto de 10\% por ativo. $^{a}$ empata com a \textit{Structured}, cujas \textit{views} são desligadas pelo IC negativo na validação.\par}
+\fonte{Elaborado pelo autor.}
+\end{table}
+
+O Black-Litterman sem as \textit{views}, sujeito ao mesmo universo, às mesmas restrições e ao mesmo regime, isola o efeito das previsões na estratégia proposta.  Com um retorno acumulado de 58,8\%, contra 53,4\% do Ibovespa, mostra o impacto das restrições e do regime aplicados, já que a carteira não usa nenhuma previsão. As carteiras de Markowitz com médias históricas vão de +2,0\% a +57,3\% apenas pela troca do objetivo, e a de melhor resultado é a de mínimo risco, que menos depende das expectativas estimadas. O resultado ilustra a sensibilidade às expectativas que motiva o uso do Black-Litterman e é coerente com DeMiguel, Garlappi e Uppal (2009), que mostram que, fora da amostra, o erro de estimação das médias consome o ganho da otimização.
+
+Em relação ao BL sem \textit{views}, e com a aplicação do regime, a DSPy acumulou 0,6 ponto percentual a mais, a \textit{Baseline} ficou 1,3 ponto abaixo e a \textit{Combined}, 23,7 pontos abaixo. A perda da \textit{Combined} aparece também antes dos custos, com 46,5\% contra 61,3\% da referência, e se amplia com o giro de 0,39 ao mês, mais de cinco vezes o da referência. Sem regime, a melhor carteira do estudo em termos de retorno acumulado é a da \textit{Baseline}, com 62,3\%, 3,5 pontos acima da referência. A significância das performances ativas é avaliada na atribuição de fatores (subseção~\ref{sec:atribuicao}). Quanto à composição, o teto por ativo e o regime levam a referência a ter menos peso em intermediários financeiros, petróleo e mineração do que o Ibovespa, e mais em energia elétrica e telecomunicações, inclinação que a \textit{Combined} acentua. No subperíodo de 2025 a 2026, que não teve meses identificados como estresse, todas as carteiras do Black-Litterman ficaram próximas do Ibovespa, que acumulou 36,4\%, com a referência em 36,8\% e a \textit{Combined} em 32,6\%.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{retorno_acumulado_liquido.pdf}
+\caption{Retorno acumulado líquido das carteiras com regime, do Ibovespa e do Markowitz de máximo Sharpe na avaliação}
+\label{fig:retorno-acumulado}
+\fonte{Elaborado pelo autor.}
+\end{figure}
+
+\subsubsection{Contribuição dos sinais de atenção}
+
+O segundo objetivo específico avalia se os sinais de atenção agregam informação à previsão e à carteira. Para isso, a configuração \textit{Combined} foi refeita com as séries do Google Trends embaralhadas, em duas versões de 100 sementes cada. Na primeira, as buscas por empresa, código de negociação e subsetor são trocadas entre os ativos dentro de cada mês, e as três séries de um ativo passam juntas para outro. Na segunda, os termos macroeconômicos são trocados entre os meses, com a mesma ordem embaralhada para todos eles. Em cada semente, as \textit{features} são recalculadas e o XGBoost é retreinado com os mesmos hiperparâmetros, enquanto o alvo, a covariância, o regime, o IC usado nas \textit{views} e as demais fontes de dados permanecem os originais. Dessa forma, apenas a relação entre a atenção e cada ativo ou mês é destruída, o que restringe o efeito medido às séries de busca. Foi utilizado um p-valor empírico, definido como a fração das versões embaralhadas com resultado igual ou melhor que o original, de modo que valores próximos de 0,5 indicam que o original é típico entre elas (Tabela~\ref{tab:ablacao}).
+
+\begin{table}[H]
+\caption{Ablação da atenção na configuração \textit{Combined}, com regime, com valores líquidos de custos (janeiro de 2022 a maio de 2026)}
+\label{tab:ablacao}
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Versão} & \textbf{IC médio} & \textbf{Acumulado} & \textbf{Sharpe} & \textbf{Máx. \textit{drawdown}} \\
+\midrule
+Original & $-$0,0054 & +35,1\% & $-$0,20 & $-$19,2\% \\
+\addlinespace
+Atenção por ativo embaralhada & $-$0,0025 $\pm$ 0,0120 & +33,8\% $\pm$ 7,6\% & $-$0,24 $\pm$ 0,07 & $-$17,2\% $\pm$ 1,2\% \\
+ & (p = 0,56) & (p = 0,40) & (p = 0,30) & (p = 0,95) \\
+\addlinespace
+Atenção macro embaralhada & $-$0,0095 $\pm$ 0,0106 & +33,4\% $\pm$ 5,5\% & $-$0,23 $\pm$ 0,05 & $-$17,9\% $\pm$ 1,1\% \\
+ & (p = 0,32) & (p = 0,39) & (p = 0,29) & (p = 0,90) \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.2cm}
+{\footnotesize Média e desvio-padrão em 100 sementes por versão. O p-valor empírico é $(k+1)/(n+1)$, em que $k$ é o número de sementes com resultado igual ou melhor que o original e $n = 100$. No \textit{drawdown}, melhor significa perda máxima igual ou menor.\par}
+\fonte{Elaborado pelo autor.}
+\end{table}
+
+Nenhuma das métricas distingue a carteira original das construídas com a atenção embaralhada, com p-valores entre 0,29 e 0,56 no IC, no retorno e no Sharpe. No \textit{drawdown}, os p-valores de 0,95 e 0,90 indicam que 95 e 90 das 100 versões embaralhadas tiveram perda máxima igual ou menor que a original. A única exceção está no IC do subperíodo de 2025 a 2026, que cai com a atenção por ativo embaralhada (p = 0,02). O resultado é um entre doze testes, o que leva o p-valor corrigido por Bonferroni a 0,24, e se refere a um IC que, sozinho, não é significativo (t = 1,76). No modelo de regimes, a atenção a crise recebe peso de 0,003, e retirá-la não altera a classificação de nenhum mês, como mostrado na análise dos regimes. Na esteira avaliada, portanto, a atenção do investidor não agrega informação significativa à previsão nem à carteira, em retorno ou em risco.
+
+\subsubsection{Impacto do regime}
+\label{sec:efeito-regime}
+
+O terceiro objetivo específico busca avaliar se a calibração das \textit{views} pelo regime melhora a relação entre risco e retorno da carteira. Como o fator de regime atua em dois canais (subseção~\ref{sec:alocacao}), cada carteira foi refeita com o fator aplicado apenas a $\Omega_t$, apenas a $\delta_t$ e aos dois (Tabela~\ref{tab:decomposicao-regime}).
+
+\begin{table}[H]
+\caption{Retorno acumulado líquido por canal de atuação do fator de regime (janeiro de 2022 a maio de 2026)}
+\label{tab:decomposicao-regime}
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Carteira} & \textbf{Sem regime} & \textbf{Só em $\Omega_t$} & \textbf{Só em $\delta_t$} & \textbf{Em $\Omega_t$ e $\delta_t$} \\
+\midrule
+BL \textit{Baseline} & +62,3\% & +61,9\% & +56,8\% & +57,5\% \\
+BL sem \textit{views} & +58,8\% & +58,8\% & +58,8\% & +58,8\% \\
+BL DSPy & +56,6\% & +57,8\% & +59,3\% & +59,4\% \\
+BL \textit{Combined} & +23,4\% & +28,4\% & +32,0\% & +35,1\% \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.2cm}
+{\footnotesize A última coluna corresponde à configuração oficial. Sem \textit{views}, o canal de $\Omega_t$ não tem efeito. Os efeitos do regime nos dois canais não se somam.\par}
+\fonte{Elaborado pelo autor.}
+\end{table}
+
+O regime reduziu a volatilidade das quatro carteiras e o \textit{drawdown} máximo de três delas. A exceção é a \textit{Baseline}, em que a perda máxima passou de $-$13,5\% para $-$14,8\% (Tabela~\ref{tab:carteiras}). No retorno, o efeito depende da configuração, e o canal de $\delta_t$ responde pela maior parte dele, ao inclinar a carteira para a de mínima variância nos meses de estresse (Equação~\ref{eq:mistura-regime}). O canal de $\Omega_t$, que corresponde à calibração da confiança nas \textit{views}, altera pouco a \textit{Baseline} e a DSPy, em $-$0,4 e +1,2 ponto percentual, tendo efeito relevante apenas na \textit{Combined}, com +5,0 pontos, configuração cujas previsões tiveram IC negativo na avaliação. No canal $\delta_t$, a redução do risco pelo aumento do termo de aversão cobra um preço. Como o Ibovespa rendeu em média mais no mês seguinte a um mês de estresse (Tabela~\ref{tab:regime-estados}), a carteira mais defensiva deixa de capturar parte das recuperações, conclusão coerente com a perda de 5,5 pontos da \textit{Baseline} no canal de $\delta_t$. Os 10 meses de estresse da avaliação estão todos em 2022, de modo que esses resultados se referem a um único episódio.
+
+A decisão de setembro de 2022, mês de estresse, ilustra o mecanismo na carteira \textit{Combined}. Com a aversão ao risco multiplicada pelo fator de regime, de 2,5 para 5,0, a carteira atribui o teto de 10\% à Vivo (VIVT3), que pesa 0,9\% no Ibovespa, com uma \textit{view} apenas 0,03 ponto percentual acima do retorno de equilíbrio. Algo parecido ocorre com as elétricas CPFL (CPFE3) e Engie (EGIE3), com pesos de 4,9\% e 4,1\%, contra 0,3\% e 0,5\% no índice, mesmo com \textit{views} próximas do equilíbrio, enquanto a Vale (VALE3), com 16,3\% do índice, fica limitada ao teto. Medida pelo mesmo critério do giro, a diferença entre os pesos da carteira sem \textit{views} com e sem regime nesse mês é de 0,50, enquanto as \textit{views} da \textit{Combined} afastam a carteira em 0,115 da referência, ambas com regime. Sem regime, essa última distância seria de 0,41, já que o fator também reduz a confiança nas \textit{views}. Nesse mês, portanto, os pesos se afastam do Ibovespa sobretudo pela aversão ao risco do estresse, e as \textit{views} fazem ajustes menores. Na avaliação como um todo, o regime atuou mais como redução de risco do que como calibração da confiança nas \textit{views}, com o Sharpe melhorando na \textit{Combined} e na DSPy, piorando na \textit{Baseline} e se mantendo na carteira sem \textit{views}.
+
+\subsubsection{Atribuição de performance}
+\label{sec:atribuicao}
+
+O retorno mensal de cada carteira em excesso ao CDI foi regredido contra os fatores de mercado, tamanho (SMB) e valor (HML) de Fama e French (1993), e contra o fator \textit{momentum} (WML) de Carhart (1997), todos da base própria de fatores, de forma a viabilizar a análise proposta pelo quarto objetivo específico. A mesma regressão foi aplicada ao retorno ativo de cada configuração, dado pela diferença mensal entre a carteira e o BL sem \textit{views} com o mesmo regime. Como as duas carteiras têm o mesmo universo, as mesmas restrições e o mesmo regime, o $\alpha$ e os coeficientes dessa regressão medem apenas o que as \textit{views} acrescentam. As estatísticas t reportadas usam o erro-padrão proposto por Newey e West (1987), com três defasagens, assim como no IC.
+
+Nas regressões contra os retornos totais, nenhuma carteira tem $\alpha$ significativo. Com regime, o $\alpha$ líquido vai de $-$0,22\% ao mês na \textit{Combined} a +0,15\% na DSPy, com estatísticas t abaixo de 0,9 em módulo. O beta de mercado fica entre 1,05 e 1,12 e o R² entre 0,91 e 0,97, próximo do obtido para o próprio Ibovespa (0,97). Ou seja, quase toda a variação mensal das carteiras é explicada pela exposição ao mercado, resultado esperado dado a carteira de equilíbrio, e as diferenças entre elas vêm de diferenças pequenas em torno dessa exposição, medidas no retorno ativo ao BL sem \textit{views} (Tabela~\ref{tab:atribuicao}).
+
+\begin{table}[H]
+\caption{Atribuição do retorno ativo das \textit{views} ao modelo de quatro fatores, com regime (janeiro de 2022 a maio de 2026)}
+\label{tab:atribuicao}
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Carteira} & \textbf{$\alpha$ líquido} & \textbf{$\alpha$ bruto} & \textbf{Mkt$-$Rf} & \textbf{SMB} & \textbf{HML} & \textbf{WML} & \textbf{R²} \\
+\midrule
+\textit{Baseline} & $-$0,18 & $-$0,12 & $-$0,03 & +0,04 & $-$0,01 & +0,09 & 0,34 \\
+                  & ($-$1,70) & ($-$1,16) & ($-$1,94) & (1,07) & ($-$0,35) & (3,42) & \\
+\addlinespace
+DSPy              & +0,05 & +0,07 & $-$0,01 & $-$0,02 & +0,02 & $-$0,03 & 0,21 \\
+                  & (1,30) & (1,70) & ($-$0,90) & ($-$1,74) & (1,84) & ($-$3,51) & \\
+\addlinespace
+\textit{Combined} & $-$0,31 & $-$0,19 & +0,04 & $-$0,02 & +0,06 & 0,00 & 0,05 \\
+                  & ($-$2,33) & ($-$1,37) & (0,59) & ($-$0,26) & (1,38) & ($-$0,11) & \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.2cm}
+{\footnotesize Retorno ativo é a diferença entre o desempenho da carteira e do BL sem \textit{views} no mês, ambos com regime. $\alpha$ em \% ao mês, estatística t de Newey-West entre parênteses. Os coeficientes dos fatores são os da regressão do retorno líquido. A \textit{Structured} não aparece porque, sem \textit{views}, o seu retorno ativo é zero.\par}
+\fonte{Elaborado pelo autor.}
+\end{table}
+
+Na \textit{Baseline}, o retorno ativo tem exposição positiva e significativa ao \textit{momentum} (0,09; t = 3,42), efeito da presença do fator entre as suas cinco \textit{features}, e o $\alpha$ ativo é negativo e não significativo. Dessa forma, a performance ativa da \textit{Baseline} não vai além da exposição ao fator \textit{momentum}. Na DSPy, a exposição ao \textit{momentum} é negativa ($-$0,03; t = $-$3,51) e o $\alpha$ é positivo e não significativo. A \textit{Combined} tem o único $\alpha$ ativo significativo a 5\%, de $-$0,31\% líquido ao mês (t = $-$2,33), o que equivale a cerca de de $-$3,7\% ao ano. Antes dos custos, ele fica em $-$0,19\% e deixa de ser significativo (t = $-$1,37), de modo que os custos do giro respondem por cerca de 0,12 ponto percentual ao mês, perto de 40\% da perda. O R² de 0,05 indica que os fatores não explicam esse retorno ativo, que vem das próprias previsões, com IC negativo na avaliação. Sem regime, o $\alpha$ ativo líquido da \textit{Combined} é ainda menor ($-$0,48\% ao mês; t = $-$2,14).
+
+Como o regime inclina a carteira para a de mínima variância nos meses de estresse, o modelo também foi estimado com os fatores de iliquidez (IML) e \textit{betting against beta} (BAB), que compra ações de beta baixo e vende as de beta alto (FRAZZINI; PEDERSEN, 2014). Com regime, nenhuma carteira tem exposição significativa ao BAB, e os $\alpha$ seguem não significativos. O IML tem coeficiente negativo e significativo no Ibovespa ($-$0,11; t = $-$2,15), no BL sem \textit{views} ($-$0,17; t = $-$2,29) e na \textit{Baseline} ($-$0,20; t = $-$2,91), o que indica inclinação para as ações mais líquidas, esperada em um universo restrito ao índice e ao filtro de liquidez. Nenhuma configuração gera $\alpha$ positivo significativo, nas regressões contra os fatores clássicos ou estendidos.
+
+\subsubsection{Análise de sensibilidade}
+\label{sec:sensibilidade}
+
+O fator de regime, o teto por ativo e o custo por perna foram fixados pelo pesquisador e podem ser alterados pelo usuário na aba de simulação do \textit{dashboard}, bem como nos arquivos de configuração do código-fonte da solução. A Tabela~\ref{tab:sensibilidade} mostra o impacto da variação de cada um deles separadamente, com os demais fixados na configuração oficial deste estudo, na \textit{Combined} e no BL sem \textit{views}.
+
+\begin{table}[H]
+\caption{Retorno acumulado e \textit{drawdown} máximo líquidos sob diferentes parâmetros de alocação (janeiro de 2022 a maio de 2026)}
+\label{tab:sensibilidade}
+\centering
+\footnotesize
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{\textbf{\textit{Combined}}} & \multicolumn{2}{c}{\textbf{BL sem \textit{views}}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+\textbf{Parâmetro} & \textbf{Valor} & \textbf{Acum.} & \textbf{\textit{Drawdown}} & \textbf{Acum.} & \textbf{\textit{Drawdown}} \\
+\midrule
+Fator de regime ($g$) & 1,0 & +23,4\% & $-$26,0\% & +58,8\% & $-$18,2\% \\
+ & 1,5 & +29,9\% & $-$21,8\% & +57,3\% & $-$17,6\% \\
+ & 2,0$^{*}$ & +35,1\% & $-$19,2\% & +58,8\% & $-$17,3\% \\
+ & 3,0 & +37,9\% & $-$17,9\% & +57,8\% & $-$17,6\% \\
+ & 4,0 & +38,3\% & $-$17,7\% & +56,7\% & $-$18,0\% \\
+\addlinespace
+Teto por ativo & 5\% & +36,6\% & $-$18,2\% & +55,1\% & $-$17,7\% \\
+ & 10\%$^{*}$ & +35,1\% & $-$19,2\% & +58,8\% & $-$17,3\% \\
+ & 15\% & +31,4\% & $-$21,1\% & +53,5\% & $-$17,5\% \\
+ & 20\% & +30,5\% & $-$21,6\% & +52,7\% & $-$17,6\% \\
+\addlinespace
+Custo por perna & 0 \textit{bps} & +46,5\% & $-$18,1\% & +61,3\% & $-$17,0\% \\
+ & 20 \textit{bps}$^{*}$ & +35,1\% & $-$19,2\% & +58,8\% & $-$17,3\% \\
+ & 50 \textit{bps} & +19,7\% & $-$21,0\% & +55,3\% & $-$17,9\% \\
+ & 100 \textit{bps} & $-$2,3\% & $-$26,1\% & +49,5\% & $-$18,7\% \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.2cm}
+{\footnotesize Cada parâmetro varia sozinho, com os demais na configuração oficial. $^{*}$ indica o valor oficial. Com $g = 1$, a carteira equivale à versão sem regime.\par}
+\fonte{Elaborado pelo autor.}
+\end{table}
+
+Na \textit{Combined}, um fator de regime maior melhora o resultado em todos os pontos testados, de 23,4\% com $g = 1$ a 38,3\% com $g = 4$, e reduz o \textit{drawdown} de $-$26,0\% para $-$17,7\%. Como as previsões dessa configuração tiveram IC negativo na avaliação, reduzir a confiança nas \textit{views} e aumentar a aversão ao risco no estresse diminui a perda, como mostrado na subseção~\ref{sec:efeito-regime}. O BL sem \textit{views} varia apenas entre 56,7\% e 58,8\%, e a \textit{Baseline}, que não aparece na tabela, tem o maior retorno sem regime (62,3\%) e fica entre 56,1\% e 57,5\% nos demais valores. Com exceção da \textit{Combined}, as variações mudam poucos pontos percentuais do acumulado.
+
+Com teto de 15\% ou 20\%, o BL sem \textit{views} acumula 53,5\% e 52,7\%, próximo do Ibovespa (53,4\%), já que permite que a carteira se aproxime dos pesos do índice. Parte da vantagem dessa carteira sobre o Ibovespa, portanto, vem do teto, que limita os maiores pesos do índice, como o da Vale. O teto de 10\% também teve o maior retorno na \textit{Baseline} e na DSPy, enquanto a \textit{Combined} rende mais com 5\% (36,6\%), já que um teto menor limita o quanto as \textit{views} afastam a carteira da de mercado.
+
+Sem custo, a \textit{Baseline} e a DSPy acumulam 65,1\% e 63,4\%, acima dos 61,3\% do BL sem \textit{views}. Pela diferença de giro (0,23 e 0,12, contra 0,07), a vantagem da \textit{Baseline} desaparece já com 20 \textit{bps} (57,5\% contra 58,8\%), e a da DSPy, com 50 \textit{bps} (53,6\% contra 55,3\%). A \textit{Combined} fica abaixo da referência mesmo sem custo (46,5\% contra 61,3\%) e chega a $-$2,3\% com 100 \textit{bps}. A volatilidade das carteiras praticamente não muda com o custo. Nos três parâmetros, a ordem dos resultados da \textit{Baseline} e da DSPy com relação à referência varia, sempre com poucos pontos percentuais de diferença, enquanto a \textit{Combined} fica abaixo dela em todas as variações. Nenhuma alteração leva uma carteira com retorno acumulado maior que CDI (70,8\%) no período, ou altera as conclusões das subseções anteriores.
+
+
+\newpage
+
+% ============================================================
+% CONCLUSÃO
+% ============================================================
+
+\section{Conclusão}
+
+A demanda por métodos e soluções que entreguem rigor teórico e interpretabilidade prática no proveito da baixa latência e poder preditivo dos dados alternativos é real no mercado financeiro. A Greenwich Associates estimou que o orçamento anual do setor de gestão de investimentos para dados alternativos havia atingido US\$ 300 milhões em 2018 (JOHNSON, 2018 apud MCELHANEY, 2018), quase o dobro do ano anterior. A \textit{Alternative Data Dynamic Allocation} atende essa busca, ao passo que democratiza o acesso a esse tipo de solução a pequenos investidores, tendo em vista a disponibilidade e baixo custo dos dados utilizados. Além da carteira otimizada entregue, a execução de cada etapa do trabalho, desde a construção do painel de dados até os modelos de retornos e regimes, contribui de maneira significativa para a fundamentação de soluções e estudos a serem desenvolvidos posteriormente. Podendo ser tratados de forma isolada em cada aplicação, cada fase mostra a complexidade real de solucionar um problema, concomitante ao cuidado com a possível presença de vieses.
+
+A estratégia proposta apresenta relevante capacidade de incremento na utilidade do investidor, refletida nas métricas de retorno ajustado ao risco substancialmente maiores que as de outros métodos e índices do mercado. Mesmo considerando os custos de transação envolvidos, a esteira que utiliza métodos combinados de construção de \textit{features} e que aplica a influência dos regimes de mercado possui um \textit{Sharpe} de 0,32 contra -0,33 do índice Ibovespa no período de teste. Apesar do elevado turnover, a periodicidade mensal de rebalanceamento e o caráter \textit{long-only} da carteira resultante mantém a acessibilidade da aplicação prática da tese de investimentos. 
+
+\subsection{Limitações e trabalhos futuros}
+
+As principais restrições do sistema proposto reside no problema do acesso a dados confiáveis e de baixo custo no mercado brasileiro. Tal inacessibilidade faz com que os custos utilizados nos cálculos de performance líquida sejam estimados, ao invés de calculados de forma precisa a partir de informações reais de \textit{bid} e \textit{ask}. Além disso, a acurácia dos modelos de previsão é diretamente afetada pela associação entre a curta janela para treinamento e a periodicidade mensal de rebalanceamento.
+
+Ainda, a natureza do modelo de previsão de retornos com melhor a melhor performance nos critérios observados, a LSTM, é prejudicial para o entendimento de quais fatores de fato influenciam no retorno excessivo de um ativo. Isso se deve à limitação na sua transparência em termos de efeito das variáveis do painel de entrada e da matriz de pesos e vieses de suas camadas neuronais.
+
+A ausência de um estudo de \textit{slippage} da estratégia construída também é considerada uma de suas limitações, ainda que o impacto esperado seja pequeno, tendo em vista a liquidez elevada dos ativos que compõem o IBOV.
+
+Como melhorias futuras do projeto, os principais ganhos seriam em termos da customização dos processos que compõem a esteira. A possibilidade de mudança na frequência do rebalanceamento para diário e semanal, por exemplo, permite explorar com mais afinco os potenciais ganhos do caráter tempestivo dos dados de atenção, mesmo que exija uma reformulação completa de toda a estrutura da esteira.
+
+Além disso, a realização de testes com famílias de modelos generativos distintas, como a GPT da \textit{Open AI}, na etapa de construção das \textit{features}, também possibilita avaliar a variância dos algoritmos de previsão, considerando a potencial diferença das séries transformadas pelas diferentes LLMs. Tratando-se ainda das entradas dos estimadores de \textit{alpha} e de regimes, a inclusão de variáveis da escola técnica de análise de ativos, como a RSI e MACD, bem como de contratos futuros de dólar e de juros, também será objeto de desenvolvimentos futuros.
+
+Outro ponto a ser trabalhado subsequentemente é a realização de testes retroativos com carteira \textit{long-short}, na qual as \textit{views} pessimistas possam potencialmente originar percentuais de alocação negativos, gerando portanto mais um método capaz de embasar as decisões de alocação de investidores individuais e gestoras de patrimônio.
+
+
+% ============================================================
+% REFERÊNCIAS
+% ============================================================
+
+\newpage
+
+\phantomsection
+\addcontentsline{toc}{section}{REFERÊNCIAS}
+\begin{center}
+\textbf{REFERÊNCIAS}
+\end{center}
+
+\begingroup
+\raggedright
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5em}
+
+
+BARBER, B. M.; ODEAN, T. All that glitters: the effect of attention and news on the buying behavior of individual and institutional investors. \textit{The Review of Financial Studies}, v. 21, n. 2, p. 785-818, 2008.
+
+BEMPORAD, A.; BRESCHI, V.; PIGA, D.; BOYD, S. P. Fitting jump models. \textit{Automatica}, v. 96, p. 11-21, 2018.
+
+BLACK, F.; LITTERMAN, R. Global portfolio optimization. \textit{Financial Analysts Journal}, v. 48, n. 5, p. 28-43, 1992.
+
+CHOI, H.; VARIAN, H. Predicting the present with Google Trends. \textit{Economic Record}, v. 88, n. s1, p. 2-9, 2012.
+
+DA, Z.; ENGELBERG, J.; GAO, P. In search of attention. \textit{The Journal of Finance}, v. 66, n. 5, p. 1461-1499, 2011.
+
+GLASSERMAN, P.; LIN, C. Assessing look-ahead bias in stock return predictions generated by GPT sentiment analysis. \textit{arXiv preprint}, arXiv:2309.17322, 2023. Disponível em: \url{https://arxiv.org/abs/2309.17322}. Acesso em: 18 nov. 2026.
+
+GU, S.; KELLY, B.; XIU, D. Empirical asset pricing via machine learning. \textit{The Review of Financial Studies}, v. 33, n. 5, p. 2223-2273, 2020.
+
+HARVEY, C. R.; LIU, Y.; ZHU, H. ... and the cross-section of expected returns. \textit{The Review of Financial Studies}, v. 29, n. 1, p. 5-68, 2016.
+
+KAHNEMAN, D. \textit{Attention and effort}. Englewood Cliffs: Prentice-Hall, 1973.
+
+MARKOWITZ, H. Portfolio selection. \textit{The Journal of Finance}, v. 7, n. 1, p. 77-91, 1952.
+
+MCELHANEY, A. Big data too popular for its own good. \textit{Institutional Investor}, 9 ago. 2018. Disponível em: \url{https://www.institutionalinvestor.com/article/2bsxms6flv3x0d6wig8ao/portfolio/big-data-too-popular-for-its-own-good}. Acesso em: 22 nov. 2026.
+
+NYSTRUP, P.; KOLM, P. N.; LINDSTRÖM, E. Feature selection in jump models. \textit{Expert Systems with Applications}, v. 184, p. 115558, 2021.
+
+SHARPE, W. F. Capital asset prices: a theory of market equilibrium under conditions of risk. \textit{The Journal of Finance}, v. 19, n. 3, p. 425-442, 1964.
+
+SHARPE, W. F. Mutual fund performance. \textit{The Journal of Business}, v. 39, n. 1, p. 119-138, 1966.
+
+SHU, Y.; MULVEY, J. M. Dynamic factor allocation leveraging regime-switching signals. \textit{arXiv preprint}, arXiv:2410.14841, 2024. Disponível em: \url{https://arxiv.org/abs/2410.14841}. Acesso em: 14 ago. 2026.
+
+SIMON, H. A. Designing organizations for an information-rich world. In: GREENBERGER, M. (Ed.). \textit{Computers, communications, and the public interest}. Baltimore: The Johns Hopkins Press, 1971. p. 37-72.
+
+YOSHINAGA, C.; ROCCO, F. Investor attention: can Google search volumes predict stock returns? \textit{BBR. Brazilian Business Review}, v. 17, n. 5, p. 523-539, 2020.
+
+BLACK, F. Universal hedging: optimizing currency risk and reward in international equity portfolios. \textit{Financial Analysts Journal}, v. 45, n. 4, p. 16-22, 1989.
+
+BEST, M. J.; GRAUER, R. R. On the sensitivity of mean-variance-efficient portfolios to changes in asset means: some analytical and computational results. \textit{The Review of Financial Studies}, v. 4, n. 2, p. 315-342, 1991.
+
+CHOPRA, V. K.; ZIEMBA, W. T. The effect of errors in means, variances, and covariances on optimal portfolio choice. \textit{The Journal of Portfolio Management}, v. 19, n. 2, p. 6-11, 1993.
+
+GRINOLD, R. C.; KAHN, R. N. \textit{Active portfolio management}: a quantitative approach for producing superior returns and controlling risk. 2. ed. New York: McGraw-Hill, 2000.
+
+HE, G.; LITTERMAN, R. \textit{The intuition behind Black-Litterman model portfolios}. New York: Goldman Sachs Investment Management Research, 1999.
+
+IDZOREK, T. M. A step-by-step guide to the Black-Litterman model: incorporating user-specified confidence levels. In: SATCHELL, S. (Ed.). \textit{Forecasting expected returns in the financial markets}. Oxford: Academic Press, 2007. p. 17-38.
+
+BIJL, L.; KRINGHAUG, G.; MOLNÁR, P.; SANDVIK, E. Google searches and stock returns. \textit{International Review of Financial Analysis}, v. 45, p. 150-156, 2016.
+
+DESSAINT, O.; FOUCAULT, T.; FRÉSARD, L. Does alternative data improve financial forecasting? The horizon effect. \textit{The Journal of Finance}, v. 79, n. 3, p. 2237-2287, 2024.
+
+JOSEPH, K.; WINTOKI, M. B.; ZHANG, Z. Forecasting abnormal stock returns and trading volume using investor sentiment: evidence from online search. \textit{International Journal of Forecasting}, v. 27, n. 4, p. 1116-1127, 2011.
+
+HOLLMANN, N.; MÜLLER, S.; HUTTER, F. Large language models for automated data science: introducing CAAFE for context-aware automated feature engineering. In: CONFERENCE ON NEURAL INFORMATION PROCESSING SYSTEMS, 37., 2023, New Orleans. \textit{Advances in Neural Information Processing Systems}, v. 36, 2023.
+
+WANG, S.; YUAN, H.; ZHOU, L.; NI, L. M.; SHUM, H.-Y.; GUO, J. Alpha-GPT: human-AI interactive alpha mining for quantitative investment. \textit{arXiv preprint}, arXiv:2308.00016, 2023. Disponível em: \url{https://arxiv.org/abs/2308.00016}. Acesso em: 24 nov. 2026.
+
+ANG, A.; BEKAERT, G. International asset allocation with regime shifts. \textit{The Review of Financial Studies}, v. 15, n. 4, p. 1137-1187, 2002.
+
+AYDINHAN, A. O.; KOLM, P. N.; MULVEY, J. M.; SHU, Y. Identifying patterns in financial markets: extending the statistical jump model for regime identification. \textit{Annals of Operations Research}, 2024. DOI: 10.1007/s10479-024-06035-z.
+
+HAMILTON, J. D. A new approach to the economic analysis of nonstationary time series and the business cycle. \textit{Econometrica}, v. 57, n. 2, p. 357-384, 1989.
+
+MCLEAN, R. D.; PONTIFF, J. Does academic research destroy stock return predictability? \textit{The Journal of Finance}, v. 71, n. 1, p. 5-32, 2016.
+
+BREIMAN, L. Random forests. \textit{Machine Learning}, v. 45, n. 1, p. 5-32, 2001.
+
+CAJAS, D. \textit{Riskfolio-Lib}: versão 7.3. [S. l.], 2026. Disponível em: \url{https://github.com/dcajasn/Riskfolio-Lib}. Acesso em: 24 nov. 2026.
+
+CHEN, T.; GUESTRIN, C. XGBoost: a scalable tree boosting system. In: ACM SIGKDD INTERNATIONAL CONFERENCE ON KNOWLEDGE DISCOVERY AND DATA MINING, 22., 2016, San Francisco. \textit{Proceedings} [...]. New York: ACM, 2016. p. 785-794.
+
+CHO, K. et al. Learning phrase representations using RNN encoder-decoder for statistical machine translation. In: CONFERENCE ON EMPIRICAL METHODS IN NATURAL LANGUAGE PROCESSING, 2014, Doha. \textit{Proceedings} [...]. Doha: ACL, 2014. p. 1724-1734.
+
+DIAMOND, S.; BOYD, S. CVXPY: a Python-embedded modeling language for convex optimization. \textit{Journal of Machine Learning Research}, v. 17, n. 83, p. 1-5, 2016.
+
+HOCHREITER, S.; SCHMIDHUBER, J. Long short-term memory. \textit{Neural Computation}, v. 9, n. 8, p. 1735-1780, 1997.
+
+KHATTAB, O. et al. DSPy: compiling declarative language model calls into state-of-the-art pipelines. In: INTERNATIONAL CONFERENCE ON LEARNING REPRESENTATIONS, 12., 2024, Vienna. \textit{Proceedings} [...]. [S. l.]: ICLR, 2024.
+
+OPSAHL-ONG, K. et al. Optimizing instructions and demonstrations for multi-stage language model programs. In: CONFERENCE ON EMPIRICAL METHODS IN NATURAL LANGUAGE PROCESSING, 2024, Miami. \textit{Proceedings} [...]. Miami: ACL, 2024. p. 9340-9366.
+
+SHU, Y. \textit{jumpmodels}: statistical jump models in Python. Versão 0.1.1. [S. l.], 2024. Disponível em: \url{https://pypi.org/project/jumpmodels}. Acesso em: 24 nov. 2026.
+
+STELLATO, B. et al. OSQP: an operator splitting solver for quadratic programs. \textit{Mathematical Programming Computation}, v. 12, n. 4, p. 637-672, 2020.
+
+PASZKE, A. et al. PyTorch: an imperative style, high-performance deep learning library. In: CONFERENCE ON NEURAL INFORMATION PROCESSING SYSTEMS, 33., 2019, Vancouver. \textit{Advances in Neural Information Processing Systems}, v. 32, 2019.
+
+GOODFELLOW, I.; BENGIO, Y.; COURVILLE, A. \textit{Deep learning}. Cambridge: MIT Press, 2016.
+
+LÓPEZ DE PRADO, M. \textit{Advances in financial machine learning}. Hoboken: John Wiley \& Sons, 2018.
+
+REIS, J.; HOUSLEY, M. \textit{Fundamentals of data engineering}: plan and build robust data systems. Sebastopol: O'Reilly Media, 2022.
+
+DEMIGUEL, V.; GARLAPPI, L.; UPPAL, R. Optimal versus naive diversification: how inefficient is the 1/N portfolio strategy? \textit{The Review of Financial Studies}, v. 22, n. 5, p. 1915-1953, 2009.
+
+DICKEY, D. A.; FULLER, W. A. Distribution of the estimators for autoregressive time series with a unit root. \textit{Journal of the American Statistical Association}, v. 74, n. 366, p. 427-431, 1979.
+
+KWIATKOWSKI, D.; PHILLIPS, P. C. B.; SCHMIDT, P.; SHIN, Y. Testing the null hypothesis of stationarity against the alternative of a unit root: how sure are we that economic time series have a unit root? \textit{Journal of Econometrics}, v. 54, n. 1-3, p. 159-178, 1992.
+
+LEDOIT, O.; WOLF, M. A well-conditioned estimator for large-dimensional covariance matrices. \textit{Journal of Multivariate Analysis}, v. 88, n. 2, p. 365-411, 2004.
+
+NEWEY, W. K.; WEST, K. D. A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix. \textit{Econometrica}, v. 55, n. 3, p. 703-708, 1987.
+
+REBONATO, R.; JÄCKEL, P. The most general methodology for creating a valid correlation matrix for risk management and option pricing purposes. \textit{Journal of Risk}, v. 2, n. 2, p. 17-27, 2000.
+
+REY, H. Dilemma not trilemma: the global financial cycle and monetary policy independence. In: ECONOMIC POLICY SYMPOSIUM, 2013, Jackson Hole. \textit{Proceedings} [...]. Kansas City: Federal Reserve Bank of Kansas City, 2013. p. 285-333.
+
+CARHART, M. M. On persistence in mutual fund performance. \textit{The Journal of Finance}, v. 52, n. 1, p. 57-82, 1997.
+
+FAMA, E. F.; FRENCH, K. R. Common risk factors in the returns on stocks and bonds. \textit{Journal of Financial Economics}, v. 33, n. 1, p. 3-56, 1993.
+
+FRAZZINI, A.; PEDERSEN, L. H. Betting against beta. \textit{Journal of Financial Economics}, v. 111, n. 1, p. 1-25, 2014.
+
+\endgroup
+
+\end{document}
