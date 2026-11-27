@@ -26,11 +26,11 @@ def _painel_padrao() -> pd.DataFrame:
 OPT_TYPES = ["max_ret", "min_risk", "max_sharpe"]
 
 
-def min_risk(retorno_realizado: pd.DataFrame, retorno_ibov: pd.Series, teto: float = 0.10):
+def min_risk(retorno_realizado: pd.DataFrame, retorno_ibov: pd.Series, sigma: pd.DataFrame, teto: float = 0.10):
 
     model_risk = rp.Portfolio(returns=retorno_realizado)
     model_risk.mu = retorno_realizado.mean().to_frame().T
-    model_risk.cov = retorno_realizado.cov()
+    model_risk.cov = sigma
     obj_return = "MinRisk"
     model_risk.lowerret = retorno_ibov.mean()
     bound_limits_a, bound_limits_b = bound_limits(retorno_realizado, teto)
@@ -47,11 +47,11 @@ def min_risk(retorno_realizado: pd.DataFrame, retorno_ibov: pd.Series, teto: flo
 
 
 
-def max_ret(retorno_realizado: pd.DataFrame, retorno_ibov: pd.Series, teto: float = 0.10):
+def max_ret(retorno_realizado: pd.DataFrame, retorno_ibov: pd.Series, sigma: pd.DataFrame, teto: float = 0.10):
 
     model_ret = rp.Portfolio(returns=retorno_realizado)
     model_ret.mu = retorno_realizado.mean().to_frame().T
-    model_ret.cov = retorno_realizado.cov()
+    model_ret.cov = sigma
     obj_return = "MaxRet"
     model_ret.upperdev = retorno_ibov.std()
     bound_limits_a, bound_limits_b = bound_limits(retorno_realizado, teto)
@@ -67,14 +67,14 @@ def max_ret(retorno_realizado: pd.DataFrame, retorno_ibov: pd.Series, teto: floa
     return w_ret
 
 
-def max_sharpe(retorno_realizado: pd.DataFrame, 
-             cdi_mensal: pd.Series, teto: float = 0.10):
+def max_sharpe(retorno_realizado: pd.DataFrame,
+             cdi_mensal: pd.Series, sigma: pd.DataFrame, teto: float = 0.10):
 
     rf = cdi_mensal.mean()
 
     model_sharpe = rp.Portfolio(returns=retorno_realizado)
     model_sharpe.mu = retorno_realizado.mean().to_frame().T
-    model_sharpe.cov = retorno_realizado.cov()
+    model_sharpe.cov = sigma
     obj_return = "Sharpe"
     bound_limits_a, bound_limits_b = bound_limits(retorno_realizado, teto)
     model_sharpe.ainequality = bound_limits_a
@@ -130,12 +130,16 @@ def pesos_do_mes_mv(retorno_realizado, cdi_mensal, data_corte,
                                                           data_corte, params.historico_minimo_meses)
     retorno_valido = retorno_realizado[retorno_realizado.index.get_level_values("data") < data_corte].unstack(level="ativo")[membros_investiveis]
 
+    # mesma Σ do Black-Litterman (projeção PSD + encolhimento): a covariância par a par
+    # crua tem autovalores negativos e a Riskfolio passaria a otimizar com |autovalores|
+    sigma = covariancia.matriz_covariancia(retorno_realizado, panel_df, data_corte, params.historico_minimo_meses)
+
     if type == "max_sharpe":
-        opt_w = max_sharpe(retorno_valido, cdi_valido, params.teto_por_ativo)
+        opt_w = max_sharpe(retorno_valido, cdi_valido, sigma, params.teto_por_ativo)
     elif type == "max_ret":
-        opt_w = max_ret(retorno_valido, ibov_valido, params.teto_por_ativo)
+        opt_w = max_ret(retorno_valido, ibov_valido, sigma, params.teto_por_ativo)
     else:
-        opt_w = min_risk(retorno_valido, ibov_valido, params.teto_por_ativo)
+        opt_w = min_risk(retorno_valido, ibov_valido, sigma, params.teto_por_ativo)
 
     return opt_w["weights"] if opt_w is not None else None
 

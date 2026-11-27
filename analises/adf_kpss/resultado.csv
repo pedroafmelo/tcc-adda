@@ -1,9 +1,15 @@
-variavel,p_adf,p_kpss,conclusao
-vix,2.0787115114494555e-05,0.1,estacionária
-ipca,2.2493160792222684e-07,0.1,estacionária
-delta_cdi,0.5049681268957924,0.1,inconclusiva
-retorno_usd_brl,7.255016553736374e-23,0.1,estacionária
-delta_trends_crise,0.0008379022240285153,0.1,estacionária
-retorno_ibovespa,1.9867101347473559e-16,0.1,estacionária
-vol_mercado,4.308210624437742e-13,0.09672309564214912,estacionária
-wml,1.0495899798780229e-17,0.1,estacionária
+variavel,forma,especificacao,p_adf,lags_adf,p_kpss,lags_kpss,conclusao
+vix,entrada do SJM,constante,2.0787115114494555e-05,0,0.1,7,estacionária
+ipca,entrada do SJM,constante,2.2493160792222684e-07,0,0.1,6,estacionária
+delta_cdi,entrada do SJM,constante,0.5049681268957924,11,0.1,7,inconclusiva
+retorno_usd_brl,entrada do SJM,constante,7.255016553736374e-23,0,0.1,1,estacionária
+delta_trends_crise,entrada do SJM,constante,0.0008379022240285153,11,0.1,25,estacionária
+retorno_ibovespa,entrada do SJM,constante,1.9867101347473559e-16,1,0.1,8,estacionária
+vol_mercado,entrada do SJM,constante,4.308210624437742e-13,0,0.09672309564214912,4,estacionária
+wml,entrada do SJM,constante,1.0495899798780229e-17,0,0.1,2,estacionária
+cdi,nível (antes da variação),constante,0.04514788823610573,13,0.010039150902339958,8,inconclusiva
+cdi,nível (antes da variação),constante + tendência,0.23060739264050223,13,0.01,8,não estacionária
+usd_brl_ptax,nível (antes da variação),constante,0.9597873773592734,0,0.01,8,não estacionária
+usd_brl_ptax,nível (antes da variação),constante + tendência,0.32353688320284163,0,0.06645698064922184,8,inconclusiva
+trends_macro_crise,nível (antes da variação),constante,0.559348320540235,12,0.01,7,não estacionária
+trends_macro_crise,nível (antes da variação),constante + tendência,0.3567073036199846,12,0.1,5,inconclusiva

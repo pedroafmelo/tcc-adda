@@ -1,0 +1,185 @@
+% ============================================================
+% LISTAS PRÉ-TEXTUAIS — bloco pronto para colar no artigo.tex
+% ============================================================
+% O QUE SUBSTITUIR: no artigo.tex, apague da linha
+%     \section*{\centering LISTA DE FIGURAS}
+% até a linha
+%     \addcontentsline{toc}{section}{LISTA DE SÍMBOLOS}
+% (hoje linhas 243 a 259: as quatro seções vazias e os \newpage entre elas)
+% e cole este arquivo inteiro no lugar (ou use \input{listas}).
+% O \newpage que vem ANTES (linha 241) e o que vem DEPOIS (linha 266, antes do
+% sumário) continuam onde estão.
+%
+% Não exige pacote novo: usa \listoffigures e \listoftables (classe article) e
+% \listof (pacote float, já carregado; o float "quadro" já grava no arquivo .loq).
+% São necessárias duas compilações para as listas aparecerem.
+%
+% Como funciona:
+% - \listoffigures e \listoftables imprimem o próprio título com \section*{\listfigurename}
+%   e \section*{\listtablename}. Redefinir esses dois nomes com \centering dá o mesmo
+%   título centralizado das outras seções sem número, sem título duplicado.
+% - \listof{quadro}{...} recebe o título como argumento e também usa \section*.
+% - Nenhum dos três grava entrada no sumário; por isso o \addcontentsline, precedido de
+%   \phantomsection para o link do sumário cair na página certa.
+% - NÃO escreva \section*{...} antes de cada lista: o título sairia duas vezes.
+%
+% Não compilado nesta auditoria (não há TeX instalado na máquina): confira na primeira
+% compilação.
+
+% ---------- LISTA DE FIGURAS ----------
+\renewcommand{\listfigurename}{\centering LISTA DE FIGURAS}
+\phantomsection
+\addcontentsline{toc}{section}{LISTA DE FIGURAS}
+\listoffigures
+
+\newpage
+
+% ---------- LISTA DE QUADROS ----------
+\phantomsection
+\addcontentsline{toc}{section}{LISTA DE QUADROS}
+\listof{quadro}{\centering LISTA DE QUADROS}
+
+\newpage
+
+% ---------- LISTA DE TABELAS ----------
+\renewcommand{\listtablename}{\centering LISTA DE TABELAS}
+\phantomsection
+\addcontentsline{toc}{section}{LISTA DE TABELAS}
+\listoftables
+
+\newpage
+
+% ---------- LISTA DE SIGLAS ----------
+% Ordem alfabética. Cobre as siglas do corpo do texto, das tabelas, dos quadros e das
+% figuras (fora Resumo, Abstract e Conclusão, que serão reescritos). Nomes próprios de
+% bibliotecas sem expansão (NumPy, SciPy, PyTorch, cvxpy, SerpApi) ficaram de fora.
+\section*{\centering LISTA DE SIGLAS}
+\phantomsection
+\addcontentsline{toc}{section}{LISTA DE SIGLAS}
+
+\begin{list}{}{%
+  \setlength{\labelwidth}{2.6cm}%
+  \setlength{\labelsep}{0.4cm}%
+  \setlength{\leftmargin}{3.0cm}%
+  \setlength{\itemsep}{0pt}%
+  \setlength{\parsep}{0pt}%
+  \renewcommand{\makelabel}[1]{#1\hfill}}
+\item[ADDA] \textit{Alternative Data Dynamic Allocation}
+\item[ADF] \textit{Augmented Dickey-Fuller} (teste de Dickey-Fuller aumentado)
+\item[API] \textit{Application Programming Interface}
+\item[B3] Brasil, Bolsa, Balcão
+\item[BAB] \textit{Betting Against Beta} (fator de aposta contra o beta)
+\item[BCB] Banco Central do Brasil
+\item[BL] Black-Litterman
+\item[bps] \textit{basis points} (pontos-base; 1 bp = 0,01\%)
+\item[CAPM] \textit{Capital Asset Pricing Model} (modelo de precificação de ativos de capital)
+\item[CBOE] \textit{Chicago Board Options Exchange}
+\item[CDI] Certificado de Depósito Interbancário
+\item[DSPy] \textit{Declarative Self-improving Python}
+\item[ELT] \textit{Extract, Load, Transform} (extração, carga e transformação)
+\item[ES] \textit{Early Stopping} (parada antecipada)
+\item[ETL] \textit{Extract, Transform, Load} (extração, transformação e carga)
+\item[GPU] \textit{Graphics Processing Unit}
+\item[GRU] \textit{Gated Recurrent Unit}
+\item[HML] \textit{High Minus Low} (fator valor)
+\item[HTTP] \textit{Hypertext Transfer Protocol}
+\item[IA] Inteligência Artificial
+\item[IBOV] Índice Bovespa (Ibovespa)
+\item[IC] \textit{Information Coefficient} (coeficiente de informação)
+\item[IML] \textit{Illiquid Minus Liquid} (fator iliquidez)
+\item[IPCA] Índice Nacional de Preços ao Consumidor Amplo
+\item[KPSS] Kwiatkowski-Phillips-Schmidt-Shin (teste de estacionariedade)
+\item[LLM] \textit{Large Language Model} (modelo de linguagem de grande porte)
+\item[LSTM] \textit{Long Short-Term Memory}
+\item[MIPROv2] \textit{Multiprompt Instruction Proposal Optimizer}, versão 2
+\item[Mkt$-$Rf] Retorno do mercado em excesso à taxa livre de risco (fator mercado)
+\item[NEFIN] Núcleo de Pesquisa em Economia Financeira da Universidade de São Paulo
+\item[OSQP] \textit{Operator Splitting Quadratic Program}
+\item[PDF] \textit{Portable Document Format}
+\item[PTAX] Taxa de câmbio de referência do Banco Central do Brasil
+\item[RAM] \textit{Random Access Memory}
+\item[RF] \textit{Random Forest}
+\item[RNN] \textit{Recurrent Neural Network} (rede neural recorrente)
+\item[SDK] \textit{Software Development Kit}
+\item[Selic] Sistema Especial de Liquidação e de Custódia (taxa básica de juros)
+\item[SGS] Sistema Gerenciador de Séries Temporais
+\item[SJM] \textit{Sparse Jump Model}
+\item[SMB] \textit{Small Minus Big} (fator tamanho)
+\item[S\&P 500] \textit{Standard \& Poor's 500}
+\item[SVI] \textit{Search Volume Index} (índice de volume de buscas)
+\item[TMP] Teoria Moderna do Portfólio
+\item[VIX] \textit{CBOE Volatility Index} (índice de volatilidade implícita do S\&P 500)
+\item[WML] \textit{Winners Minus Losers} (fator \textit{momentum})
+\item[XGBoost] \textit{eXtreme Gradient Boosting}
+\end{list}
+
+\newpage
+
+% ---------- LISTA DE SÍMBOLOS ----------
+% Na ordem em que aparecem no texto. ATENÇÃO (ver relatorio.md, achados C-10 a C-13):
+% - $z_{i,t}$ tem hoje dois significados (seleção de features e Equação eq:views-gk).
+%   A lista abaixo já supõe a troca sugerida: $\tilde{y}_{i,t}$ na equação das views.
+%   Se a troca não for feita, apague a linha de $\tilde{y}_{i,t}$ e acrescente o segundo
+%   significado na linha de $z_{i,t}$.
+% - $t$ é índice de mês e também a estatística t; $\sigma$ aparece como $\sigma(\cdot)$
+%   e como $\sigma_{i,t}$; $g$ aparece com e sem o índice $t$.
+\section*{\centering LISTA DE SÍMBOLOS}
+\phantomsection
+\addcontentsline{toc}{section}{LISTA DE SÍMBOLOS}
+
+\begin{list}{}{%
+  \setlength{\labelwidth}{2.6cm}%
+  \setlength{\labelsep}{0.4cm}%
+  \setlength{\leftmargin}{3.0cm}%
+  \setlength{\itemsep}{0pt}%
+  \setlength{\parsep}{0pt}%
+  \renewcommand{\makelabel}[1]{#1\hfill}}
+\item[$\tau$] Escalar de incerteza do retorno de equilíbrio no Black-Litterman
+\item[$M$] Mês de referência de um dado divulgado com defasagem
+\item[$i$, $j$] Índices dos ativos
+\item[$t$] Índice do mês (mês de decisão)
+\item[$z_{i,t}$] Valor da \textit{feature} do ativo $i$ no mês $t$, padronizado entre os ativos do mês (\textit{z-score cross-sectional})
+\item[$r_{i,t+1}$] Retorno do ativo $i$ entre os meses $t$ e $t+1$
+\item[$r_{IBOV,t+1}$] Retorno do Ibovespa entre os meses $t$ e $t+1$
+\item[$r^e_{i,t+1}$] Retorno do ativo $i$ em excesso ao Ibovespa entre $t$ e $t+1$
+\item[$\text{posto}(\cdot)$] Posição do ativo na ordenação do mês
+\item[$\operatorname{corr}(\cdot,\cdot)$] Correlação de Pearson
+\item[$\rho_t$] Coeficiente de informação (IC) de Spearman no mês $t$
+\item[$w_{i,t}$] Peso do ativo $i$ na carteira dólar-neutra de uma \textit{feature} no mês $t$
+\item[$r_t$] Retorno da carteira dólar-neutra formada em $t$
+\item[$\overline{r_t}$] Média dos retornos mensais $r_t$ na janela
+\item[$\sigma(\cdot)$] Desvio-padrão
+\item[$y_{i,t+1}$] Alvo dos modelos: retorno excedente do ativo $i$ padronizado entre os ativos do mês
+\item[$\bar{r}^e_{t+1}$] Média dos retornos excedentes dos ativos no mês
+\item[$\hat{y}_{i,t+1}$] Previsão do modelo para o alvo do ativo $i$
+\item[$K$] Número de estados (regimes)
+\item[$T$] Número de meses da amostra de treino do modelo de regimes
+\item[$x_t$] Vetor das variáveis de entrada do modelo de regimes no mês $t$
+\item[$s_t$] Estado atribuído ao mês $t$; $s$ é a sequência de estados
+\item[$\theta_k$, $\Theta$] Parâmetros do estado $k$ e conjunto dos parâmetros de todos os estados
+\item[$\ell(\cdot,\cdot)$] Função de perda (distância entre $x_t$ e os parâmetros do seu estado)
+\item[$\lambda$] Penalidade por troca de estado
+\item[$\mathbf{1}(\cdot)$] Função indicadora
+\item[$\kappa^2$] Parâmetro de esparsidade do \textit{Sparse Jump Model}
+\item[$w_t^{mkt}$] Carteira de referência (pesos do Ibovespa entre os ativos elegíveis) no mês $t$
+\item[$\Sigma_t$] Matriz de covariância dos retornos estimada no mês $t$
+\item[$C_t$, $C_t^{enc}$] Matriz de correlações estimada e matriz de correlações após o encolhimento
+\item[$a_t$] Intensidade do encolhimento de Ledoit-Wolf no mês $t$
+\item[$I$] Matriz identidade
+\item[$\Pi_t$] Vetor dos retornos de equilíbrio; $\Pi_{i,t}$ é o do ativo $i$
+\item[$\delta_t$] Aversão ao risco implícita no Ibovespa
+\item[$Q_t$] Vetor das \textit{views}; $Q_{i,t}$ é a \textit{view} do ativo $i$
+\item[$IC$] IC de validação do modelo de previsão da configuração
+\item[$\sigma_{i,t}$] Desvio-padrão histórico dos retornos do ativo $i$
+\item[$\tilde{y}_{i,t}$] Previsão $\hat{y}_{i,t+1}$ padronizada entre os ativos com \textit{view} no mês
+\item[$P_t$] Matriz que seleciona os ativos com \textit{view}
+\item[$\Omega_t$] Matriz de incerteza das \textit{views}
+\item[$g_t$] Fator de regime (1 no estado calmo e 2 no de estresse); $g$ na análise de sensibilidade
+\item[$\mu_t^{BL}$] Vetor dos retornos esperados posteriores do Black-Litterman
+\item[$w_t^{MV}$] Carteira de mínima variância
+\item[$w_t^{*}$] Carteira ótima do mês $t$; $w_{i,t}^{*}$ é o peso do ativo $i$
+\item[$k$, $n$] Número de sementes com resultado igual ou melhor que o original e número de sementes, no p-valor empírico
+\item[$\alpha$] Intercepto da regressão de atribuição (retorno não explicado pelos fatores)
+\item[R²] Coeficiente de determinação
+\item[t, p] Estatística t e p-valor dos testes de hipóteses
+\end{list}

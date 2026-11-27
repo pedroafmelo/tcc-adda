@@ -128,6 +128,24 @@ def test_parametros_mudam_o_resultado():
         assert not np.allclose(outro.reindex(base.index).values, base.values)
 
 
+def test_regime_desligado_no_omega_e_no_delta_e_igual_a_sem_regime():
+    panel = _painel()
+    retorno = covariancia.retorno_realizado(panel)
+    ibov = _ibov(panel.index.get_level_values("data").unique())
+    previsoes = _previsoes(panel)
+
+    def pesos(regime, **troca):
+        p = backtest.detalhar_mes(previsoes, panel, retorno, ibov, DATA, regime, 0.05, ParametrosAlocacao(**troca)).pesos
+        return p.sort_index().values
+
+    sem_regime, com_regime = pesos(None), pesos(1)
+    assert np.allclose(pesos(1, regime_no_omega=False, regime_no_delta=False), sem_regime, atol=1e-6)
+    for parcial in (pesos(1, regime_no_delta=False), pesos(1, regime_no_omega=False)):
+        # cada metade muda a carteira e nenhuma sozinha é o efeito inteiro
+        assert not np.allclose(parcial, sem_regime, atol=1e-6)
+        assert not np.allclose(parcial, com_regime, atol=1e-6)
+
+
 def test_tau_nao_muda_os_pesos_porque_omega_e_proporcional_a_tau():
     """Ω = τ·diag(Σ) e o prior usa (τΣ)⁻¹: τ escala as duas precisões juntas e
     cancela no posterior -- a sensibilidade a τ é nula por construção."""

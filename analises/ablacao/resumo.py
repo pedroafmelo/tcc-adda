@@ -15,18 +15,22 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.ticker import FuncFormatter, MaxNLocator
 
+from adda import configuracao
+from alocacao import backtest
 from analises.ablacao import trends
+from analises.carteiras.rodar import estrategias
 from relatorio import estilo_tcc
 
 VERSOES = trends.RAIZ / "alocacao" / "resultados" / "versoes"
-# métricas em que "maior é melhor" (drawdown é negativo: maior = queda menor)
+# métricas em que "maior é melhor" (drawdown é negativo: maior = queda menor); acumulado, Sharpe e
+# drawdown sobre o retorno líquido de custo
 METRICAS = {
     "ic_medio": "IC médio",
     "ic_holdout": "IC holdout 2025–26",
     "acumulado_bruto": "Acum. bruto",
     "acumulado_liquido": "Acum. líquido",
     "sharpe_liquido": "Sharpe líquido",
-    "max_drawdown": "Máx. drawdown",
+    "max_drawdown_liquido": "Máx. drawdown líquido",
 }
 VARIANTES = {"por_ativo": "Atenção por ativo embaralhada", "macro": "Atenção macro embaralhada"}
 
@@ -46,6 +50,12 @@ def rodar() -> dict:
     original = regime["carteira"]["regime_original"]
     referencia = json.loads((VERSOES / f"{trends.VERSAO}_sem_views_referencia" / "comparacao_run_backtest.json").read_text())
     ref = referencia["estrategias"]["combined_com_regime"]
+    # o JSON da referência só guarda o retorno bruto: o líquido vem das séries da tabela principal das carteiras
+    series = estrategias(configuracao.carregar())
+    sem_views, combined = series[("BL sem views", "com")][1], series[("BL Combined", "com")][1]
+    assert abs((1 + sem_views).prod() - 1 - ref["acumulado_liquido"]) < 1e-9, "BL sem views difere da referência"
+    assert abs(backtest.drawdown_maximo(combined) - original["max_drawdown_liquido"]) < 1e-12, "original difere da Combined com regime"
+    ref = {**ref, "max_drawdown_liquido": float(backtest.drawdown_maximo(sem_views))}
 
     resumo = {"original": original, "variantes": {}, "regime": regime["carteira"], "meses_que_mudaram": regime["meses_que_mudaram"]}
     for variante in VARIANTES:
@@ -96,7 +106,7 @@ def _tabela(resumo: dict, ref: dict) -> None:
             estilo_tcc.numero(r[m], 4) if m.startswith("ic") else (estilo_tcc.numero(r[m], 2) if m.startswith("sharpe") else _pct(r[m]))
             for m in METRICAS) + " |")
     linhas.append("| BL sem views (referência) | — | — | " + " | ".join(
-        [_pct(ref["acumulado_bruto"]), _pct(ref["acumulado_liquido"]), estilo_tcc.numero(ref["sharpe_liquido"], 2), _pct(ref["max_drawdown"])]) + " |")
+        [_pct(ref["acumulado_bruto"]), _pct(ref["acumulado_liquido"]), estilo_tcc.numero(ref["sharpe_liquido"], 2), _pct(ref["max_drawdown_liquido"])]) + " |")
     linhas += ["", f"Meses em que o regime sem atenção a \"crise\" difere do original: {len(resumo['meses_que_mudaram'])}.", ""]
     (trends.RESULTADOS / "ablacoes.md").write_text("\n".join(linhas), encoding="utf-8")
 
@@ -105,7 +115,7 @@ def _figura() -> None:
     """Distribuição de 4 métricas nas sementes, por variante, com a linha do original."""
     estilo_tcc.aplicar_estilo()
     original = json.loads((trends.RESULTADOS / "resumo.json").read_text())["original"]
-    escolhidas = ["ic_medio", "acumulado_liquido", "sharpe_liquido", "max_drawdown"]
+    escolhidas = ["ic_medio", "acumulado_liquido", "sharpe_liquido", "max_drawdown_liquido"]
     fig, eixos = plt.subplots(2, 2, figsize=(estilo_tcc.LARGURA_TEXTO, 4.6))
     for eixo, m in zip(eixos.flat, escolhidas):
         for cor, (variante, nome) in zip(estilo_tcc.SERIES, VARIANTES.items()):
@@ -115,7 +125,7 @@ def _figura() -> None:
         eixo.set_title(METRICAS[m], loc="left")
         eixo.set_ylabel("Sementes")
         eixo.yaxis.set_major_locator(MaxNLocator(integer=True))  # contagem de sementes
-        if m in ("acumulado_liquido", "max_drawdown"):
+        if m in ("acumulado_liquido", "max_drawdown_liquido"):
             eixo.xaxis.set_major_formatter(FuncFormatter(lambda x, _: estilo_tcc.numero(100 * x, 0) + "%"))
     linhas, rotulos = eixos[0, 0].get_legend_handles_labels()
     fig.legend(linhas, rotulos, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.04))

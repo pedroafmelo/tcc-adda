@@ -16,7 +16,7 @@ CORES = ["#2a78d6", "#eb6834", "#7a7a7a", "#0b0b0b", "#3aa76d", "#a35cc8"]
 
 
 def _legenda_abaixo(ax, ncol: int) -> None:
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=ncol)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=min(ncol, 4))  # mais de 4 não cabe na largura do texto
 
 
 def retorno_acumulado(series: dict[str, pd.Series], destino: Path) -> None:

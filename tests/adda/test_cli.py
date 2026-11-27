@@ -67,3 +67,16 @@ def test_backtest_com_treino_diferente_dos_artefatos_manda_retreinar(tmp_path, c
     caminho.write_text(yaml.safe_dump(dados), encoding="utf-8")
     assert cli.main(["--config", str(caminho), "allocate", "--mes", "2026-06"]) == 2
     assert "outros `treino`/`dados`" in capsys.readouterr().err
+
+
+def test_pesos_csv_distingue_bl_com_e_sem_views():
+    import pandas as pd
+
+    from adda import backtest
+
+    pesos = pd.DataFrame({"A": [0.6, 0.5], "B": [0.4, 0.5]}, index=pd.date_range("2022-01-01", periods=2, freq="MS"))
+    tabela = backtest.pesos_longos({"bl": {"combined_com_regime": pesos}, "bl_sem_views": {"combined_com_regime": pesos},
+                                    "min_risk": {"min_risk": pesos}})
+    assert set(tabela["estrategia"]) == {"combined_com_regime", "combined_com_regime_sem_views", "min_risk"}
+    assert not tabela.duplicated(["estrategia", "data", "ativo"]).any()
+    assert tabela.groupby(["estrategia", "data"])["peso"].sum().eq(1.0).all()

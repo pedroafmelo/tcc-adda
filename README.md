@@ -33,7 +33,8 @@ O `backtest` usa só os artefatos e os dados incluídos (nenhuma chave). Ele esc
   a referência): BL nas 4 configurações (Baseline, Structured, DSPy, Combined), com e sem regime,
   média-variância (mínimo risco, máximo retorno, máximo Sharpe), pesos iguais e Ibovespa, na
   janela de avaliação (jan/2022–mai/2026) e no subperíodo jan/2025–mai/2026;
-- `tabelas/*.md|tex` (as `.tex` entram no artigo com `\input{}`), `figuras/*.pdf|png` e `pesos.csv`.
+- `tabelas/*.md|tex` (as `.tex` entram no artigo com `\input{}`), `figuras/*.pdf|png` e `pesos.csv`
+  (o BL sem views aparece com o sufixo `_sem_views`, ex.: `combined_com_regime_sem_views`).
 
 O teste compara cada número com `alocacao/resultados/versoes/v6_*/comparacao_run_backtest.json`
 (tolerância 1e-9; na máquina de referência a maior diferença é 2e-15, do Random Forest).

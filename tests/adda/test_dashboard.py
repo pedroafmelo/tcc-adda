@@ -140,10 +140,10 @@ def test_simulacao_com_teto_inviavel_avisa(estado):
 
 def test_linhas_da_ablacao_formatam_media_desvio_e_p():
     resumo = {
-        "original": {"ic_medio": -0.0054, "acumulado_bruto": 0.465, "acumulado_liquido": 0.351, "sharpe_liquido": -0.2, "max_drawdown": -0.181},
+        "original": {"ic_medio": -0.0054, "acumulado_bruto": 0.465, "acumulado_liquido": 0.351, "sharpe_liquido": -0.2, "max_drawdown_liquido": -0.181},
         "variantes": {"por_ativo": {"n_sementes": 100, **{m: {"media": 0.46, "desvio": 0.083, "p_valor": 0.4554} for m in
-                                                          ("ic_medio", "acumulado_bruto", "acumulado_liquido", "sharpe_liquido", "max_drawdown")}}},
-        "regime": {"sem_regime": {"ic_medio": -0.0054, "acumulado_bruto": 0.348, "acumulado_liquido": 0.234, "sharpe_liquido": -0.29, "max_drawdown": -0.244}},
+                                                          ("ic_medio", "acumulado_bruto", "acumulado_liquido", "sharpe_liquido", "max_drawdown_liquido")}}},
+        "regime": {"sem_regime": {"ic_medio": -0.0054, "acumulado_bruto": 0.348, "acumulado_liquido": 0.234, "sharpe_liquido": -0.29, "max_drawdown_liquido": -0.244}},
     }
     linhas = dados.linhas_ablacao(resumo)
     assert [linha["Versão"] for linha in linhas] == ["Original", "Atenção por ativo embaralhada (100 sementes)", "Sem regime"]
