@@ -1,4 +1,4 @@
-"""Carteiras da v6 com retorno anualizado, volatilidade e drawdown sobre o líquido (2026-11-23).
+"""Carteiras da configuração oficial (v7) com retorno anualizado, volatilidade e drawdown sobre o líquido (2026-11-23).
 
 Complementa a tabela de carteiras do backtest (`adda backtest`): para cada estratégia, com e
 sem regime, na janela de avaliação e em 2025–26, acrescenta o retorno anualizado como taxa

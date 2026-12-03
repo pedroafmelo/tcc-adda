@@ -308,3 +308,23 @@ def test_intensidade_sem_dados_suficientes_e_zero():
     """Janela comum sem ativos com histórico completo: não há como estimar,
     então não encolhe (em vez de quebrar)."""
     assert covariancia.intensidade_ledoit_wolf(pd.DataFrame(index=range(27))) == 0.0
+
+
+def test_volatilidade_residual_tira_o_mercado_e_so_usa_o_passado():
+    """ω = desvio do resíduo contra o Ibovespa: um ativo que é 1,5 × Ibov + ruído
+    tem ω ≈ desvio do ruído; meses >= data_corte não entram."""
+    rng = np.random.default_rng(0)
+    datas = pd.date_range("2010-01-01", periods=120, freq="MS")
+    ibov_realizado = pd.Series(rng.normal(0.01, 0.05, len(datas)), index=datas)
+    ruido = rng.normal(0, 0.02, len(datas))
+    retorno = pd.concat({"A": 1.5 * ibov_realizado + ruido, "B": pd.Series(ruido, index=datas)}, names=["ativo", "data"])
+    ibov_futuro = ibov_realizado.shift(-1)  # convenção do painel: retorno de t para t+1, indexado em t
+    corte = datas[100]
+
+    omega = covariancia.volatilidade_residual(retorno, ibov_futuro, pd.Index(["A", "B"]), corte)
+
+    assert omega["A"] == pytest.approx(ruido[1:100].std(ddof=1), rel=0.05)
+    assert omega["A"] < retorno["A"][retorno["A"].index < corte].std()
+    futuro_alterado = retorno.copy()
+    futuro_alterado[futuro_alterado.index.get_level_values("data") >= corte] = 9.9
+    pd.testing.assert_series_equal(covariancia.volatilidade_residual(futuro_alterado, ibov_futuro, pd.Index(["A", "B"]), corte), omega)

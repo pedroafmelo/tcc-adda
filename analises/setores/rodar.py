@@ -1,4 +1,4 @@
-"""Exposição setorial média da v6 (2026-11-26).
+"""Exposição setorial média da configuração oficial (v7) (2026-11-26).
 
 Peso médio por subsetor (classificação `termo_setorial` do universo, a mesma do relatório mensal)
 nos 53 meses da avaliação: BL Combined e BL sem views (com regime, pesos do backtest oficial),
@@ -24,7 +24,7 @@ from data_extraction import config as data_config
 from relatorio import tabelas
 
 AQUI = Path(__file__).resolve().parent
-OFICIAL = AQUI.parent.parent / "alocacao" / "resultados" / "versoes" / "v6_rede_calibrada" / "comparacao_run_backtest.json"
+OFICIAL = AQUI.parent.parent / "alocacao" / "resultados" / "versoes" / "v7_rede_calibrada" / "comparacao_run_backtest.json"
 
 
 def _por_setor(pesos: pd.DataFrame, setor: dict[str, str]) -> pd.DataFrame:

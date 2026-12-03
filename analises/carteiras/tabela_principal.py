@@ -1,4 +1,4 @@
-"""Tabela principal das carteiras da v6 para a Avaliação (2026-11-26).
+"""Tabela principal das carteiras da configuração oficial (v7) para a Avaliação (2026-11-26).
 
 Janela de avaliação (carteiras formadas de jan/2022 a mai/2026, 53 meses), tudo sobre o retorno
 líquido de custo: acumulado, anualizado (taxa composta, (1 + acum)^(12/meses) − 1), volatilidade
@@ -8,7 +8,7 @@ Informa também o CDI acumulado e anualizado nos mesmos meses de retorno (o CDI 
 carteira formada em t, o mesmo alinhamento do Sharpe).
 
 Séries de `analises.carteiras.rodar.estrategias` (pesos do backtest oficial, acumulados conferidos).
-Conferências: Sharpe líquido de cada estratégia = o do JSON oficial da v6; BL Structured = BL sem
+Conferências: Sharpe líquido de cada estratégia = o do JSON oficial da v7; BL Structured = BL sem
 views mês a mês (IC de validação da Structured <= 0). Saída: tabelas/carteiras_principal.{md,tex}.
 Uso (da raiz): uv run python -m analises.carteiras.tabela_principal"""
 
@@ -25,7 +25,7 @@ from analises.carteiras.rodar import AQUI, estrategias, metricas, vol
 from mega_brain import painel
 from relatorio import tabelas
 
-OFICIAL = AQUI.parent.parent / "alocacao" / "resultados" / "versoes" / "v6_rede_calibrada" / "comparacao_run_backtest.json"
+OFICIAL = AQUI.parent.parent / "alocacao" / "resultados" / "versoes" / "v7_rede_calibrada" / "comparacao_run_backtest.json"
 ORDEM = [("BL Baseline", "com"), ("BL Baseline", "sem"), ("BL sem views", "com"), ("BL sem views", "sem"),
          ("BL DSPy", "com"), ("BL DSPy", "sem"), ("BL Combined", "com"), ("BL Combined", "sem"),
          ("Markowitz mínimo risco", "—"), ("Markowitz máximo retorno", "—"), ("Markowitz máximo Sharpe", "—"),

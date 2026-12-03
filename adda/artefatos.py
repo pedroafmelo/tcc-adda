@@ -23,7 +23,7 @@ from pathlib import Path
 import joblib
 import pandas as pd
 
-from adda.configuracao import Configuracao, ErroConfiguracao, hash_treino_dados
+from adda.configuracao import CONFIG_V6, Configuracao, ErroConfiguracao, hash_treino_dados
 from mega_brain import consolidacao, runner
 from modelagem import dados, particao, persistencia
 from modelagem.particao import JanelaWalkForward
@@ -67,7 +67,7 @@ def _versoes() -> dict:
 
 
 def _proteger_oficiais(cfg: Configuracao) -> None:
-    if cfg.pasta_artefatos.name == "v6" and not cfg.oficial:
+    if cfg.pasta_artefatos.name == "v6" and cfg.caminho.resolve() != CONFIG_V6.resolve():
         raise ErroConfiguracao("os artefatos oficiais (artefatos/v6) só podem ser gerados com config/v6.yaml; "
                                "no seu YAML use outro `nome` e tire `artefatos: v6` para treinar")
 

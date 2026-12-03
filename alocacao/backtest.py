@@ -70,7 +70,10 @@ def detalhar_mes(previsoes, panel_df, retorno_realizado, ibov_futuro, data_corte
     if ic is None:
         q = views.views_do_mes(previsoes, data_corte, membros)
     else:
-        q = views.views_calibradas(previsoes, data_corte, membros, sigma, pi, ic)
+        volatilidade = None  # None = total (raiz da diagonal de Σ, oficial)
+        if params.volatilidade_views == "residual" and ic > 0:  # sem IC positivo não há view: não calcula
+            volatilidade = covariancia.volatilidade_residual(retorno_realizado, ibov_futuro, sigma.index, data_corte)
+        q = views.views_calibradas(previsoes, data_corte, membros, sigma, pi, ic, volatilidade)
     omega = views.omega_das_views(sigma, q, params.tau)
 
     fator = 1 if regime is None else regime_mod.fator_regime(regime, params.g_regime)

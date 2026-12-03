@@ -16,8 +16,8 @@ from alocacao import backtest as bl, executar_comparacao
 from relatorio import tabelas
 
 OFICIAIS = {
-    "calibradas": RAIZ / "alocacao/resultados/versoes/v6_rede_calibrada/comparacao_run_backtest.json",
-    "sem_views": RAIZ / "alocacao/resultados/versoes/v6_sem_views_referencia/comparacao_run_backtest.json",
+    "calibradas": RAIZ / "alocacao/resultados/versoes/v7_rede_calibrada/comparacao_run_backtest.json",
+    "sem_views": RAIZ / "alocacao/resultados/versoes/v7_sem_views_referencia/comparacao_run_backtest.json",
 }
 ABLACOES = RAIZ / "analises/ablacao/resultados"
 NOMES = {"baseline": "Baseline", "structured": "Structured", "dspy": "DSPy", "combined": "Combined"}
@@ -48,7 +48,7 @@ class Estado:
 
 
 def documentos(cfg: Configuracao, ctx: backtest.Contexto | None) -> dict:
-    """Oficial: os JSONs versionados (iguais ao `backtest`, ver test_reproducao_v6).
+    """Oficial: os JSONs versionados (iguais ao `backtest`, ver test_reproducao_v7).
     Outra configuração: calcula em memória -- `saidas/` podia estar desatualizada
     em relação ao YAML."""
     if cfg.oficial:
@@ -137,7 +137,8 @@ def linhas_ablacao(resumo: dict) -> list[dict]:
 
 def simular(estado: Estado, config: str, com_regime: bool, g: float, teto: float, custo_bps: float) -> dict:
     """BL com views e BL sem views na janela de avaliação com outros g, teto e custo
-    (o custo só muda o líquido). Teto inviável em algum mês: ValueError."""
+    (o custo só muda o líquido; a volatilidade das views é a do YAML). Teto inviável
+    em algum mês: ValueError."""
     chave = (config, com_regime, g, teto, custo_bps)
     if chave in estado.cache:
         return estado.cache[chave]

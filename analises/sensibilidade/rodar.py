@@ -7,6 +7,9 @@ mesma chamada do BL da simulação do dashboard (`adda.dashboard.dados.simular`:
 `alocacao.backtest.run_backtest` com `ParametrosAlocacao` trocados). O custo não muda os
 pesos, só o líquido. Volatilidade e drawdown sobre o líquido (ver analises/carteiras).
 
+Volatilidade nas views (2026-12-03): residual (contra o Ibovespa, como em Grinold e Kahn; oficial
+desde a v7) contra total (raiz da diagonal de Σ, a da v6) -- `ParametrosAlocacao.volatilidade_views`.
+
 Decomposição do regime (2026-11-26): o g ligado só no Ω, só no δ, nos dois (oficial) e em
 nenhum (sem regime), com g = 2 (`ParametrosAlocacao.regime_no_omega` / `regime_no_delta`).
 
@@ -32,6 +35,7 @@ GRADES = {
     "g_regime": ("Fator de regime g", [1.0, 1.5, 2.0, 3.0, 4.0], lambda v: tabelas.num(v, 1, sinal=False)),
     "teto_por_ativo": ("Teto por ativo", [0.05, 0.10, 0.15, 0.20], lambda v: f"{v:.0%}"),
     "custo_por_perna": ("Custo por perna", [0.0, 0.0020, 0.0050, 0.0100], lambda v: f"{v * 1e4:.0f} bps"),
+    "volatilidade_views": ("Volatilidade nas views", ["total", "residual"], str),
 }
 CABECALHO = ["Carteira", "{}", "Acum. líq.", "Vol. anual. (líq.)", "Máx. DD (líq.)", "Giro"]
 
@@ -98,6 +102,8 @@ def rodar() -> dict:
                    - doc_sem["acumulado_liquido"]) < 1e-12, nome
         g1 = pesos(config, replace(oficial, g_regime=1.0))
         assert (sem_regime[config] - g1).abs().max().max() < 1e-12, f"{nome}: g = 1 deveria ser igual a sem regime"
+    # sem views não há σ de view: a volatilidade residual não pode mudar o BL sem views
+    assert resumo[("volatilidade_views", CONFIGS[None], "residual")] == resumo[("volatilidade_views", CONFIGS[None], "total")]
     return resumo
 
 

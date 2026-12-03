@@ -1,8 +1,8 @@
 """Parâmetros da alocação (Black-Litterman + Markowitz) num só lugar.
 
-Os defaults são exatamente os valores da configuração oficial (v6); quem não
-passa parâmetros (ablações, testes antigos) continua com o mesmo cálculo. O YAML
-de configuração (`config/v6.yaml`, via `adda.configuracao`) monta uma instância
+Os defaults são exatamente os valores da configuração v6 (volatilidade total nas
+views); a oficial v7 só muda `volatilidade_views` para "residual". Quem reproduz a
+oficial passa os parâmetros do YAML (`config/v7.yaml`, via `adda.configuracao`), que monta uma instância
 com os valores do usuário -- as travas de valores absurdos ficam lá."""
 
 from __future__ import annotations
@@ -22,3 +22,5 @@ class ParametrosAlocacao:
     # onde o g atua (oficial: nos dois); desligar um só serve à decomposição do efeito do regime
     regime_no_omega: bool = True
     regime_no_delta: bool = True
+    # σ das views de Grinold-Kahn: "total" (raiz da diagonal de Σ, oficial) ou "residual" (contra o Ibovespa, como no livro)
+    volatilidade_views: str = "total"

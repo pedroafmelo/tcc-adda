@@ -313,7 +313,7 @@ def test_simulacao_mostra_instrucao_mensagem_ou_resultado(estado):
 
     assert "Simular" in _textos(app.tela_simulacao(estado, None, "combined", "com", 2.0, 10, 20))
     assert "não permite investir 100%" in _textos(app.tela_simulacao(estado, 1, "combined", "com", 2.0, 1, 20))
-    assert "+46,5%" in _textos(app.tela_simulacao(estado, 1, "combined", "com", 2.0, 10, 20))
+    assert "+49,5%" in _textos(app.tela_simulacao(estado, 1, "combined", "com", 2.0, 10, 20))
 
 
 @pytest.mark.reproducao
@@ -329,6 +329,6 @@ def test_pdf_do_mes_para_download(estado):
 
 @pytest.mark.reproducao
 def test_oficial_usa_os_jsons_versionados_e_as_ablacoes(estado):
-    assert estado.documentos["calibradas"]["estrategias"]["combined_com_regime"]["acumulado_bruto"] == pytest.approx(0.4651517762)
+    assert estado.documentos["calibradas"]["estrategias"]["combined_com_regime"]["acumulado_bruto"] == pytest.approx(0.4948235336)
     assert len(estado.ablacoes["permutacoes"]["por_ativo"]) == 100 and len(estado.ablacoes["permutacoes"]["macro"]) == 100
-    assert estado.ablacoes["resumo"]["original"]["acumulado_liquido"] == pytest.approx(0.3514453255)
+    assert estado.ablacoes["resumo"]["original"]["acumulado_liquido"] == pytest.approx(0.3891883115)

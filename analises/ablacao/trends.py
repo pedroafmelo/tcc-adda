@@ -15,6 +15,7 @@ from typing import Callable
 
 import pandas as pd
 
+from adda import configuracao
 from analises.ablacao import permutacao
 from alocacao import backtest, covariancia, executar_comparacao, previsoes_finais
 from mega_brain import painel, runner
@@ -23,7 +24,7 @@ from relatorio.tempos import cronometro
 
 RAIZ = Path(__file__).resolve().parents[2]  # raiz do repositório (este arquivo: analises/ablacao/trends.py)
 RESULTADOS = Path(__file__).resolve().parent / "resultados"  # v4 guardada em resultados_v4/
-VERSAO = "v6"  # configuração avaliada (pasta em alocacao/resultados/versoes)
+VERSAO = "v7"  # configuração avaliada (pasta em alocacao/resultados/versoes); v6 guardada em resultados_v6/
 REGIME_V2 = RAIZ / "regime" / "resultados_v2"
 INICIO_HOLDOUT = "2025-01-01"
 CONFIG = "combined"
@@ -47,6 +48,7 @@ def avaliar(
     pesos = backtest.run_backtest(
         previsoes, panel_base, com_regime=com_regime, peso_maximo=0.10,
         regime_resultados_dir=regime_dir if com_regime else None, ic=ic_congelado(),
+        params=configuracao.carregar().alocacao,  # oficial (v7): volatilidade residual nas views
     )
     retorno_futuro = covariancia.retorno_futuro_bruto(panel_base)
     cdi = panel_base["cdi"].groupby(level="data").first() / 100

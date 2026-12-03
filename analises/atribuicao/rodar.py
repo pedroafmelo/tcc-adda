@@ -26,6 +26,7 @@ import pandas as pd
 import statsmodels.api as sm
 
 import run_backtest
+from adda import configuracao as cfgmod
 from alocacao import backtest, covariancia, executar_comparacao, previsoes_finais
 from mega_brain import painel
 from relatorio import tempos
@@ -56,6 +57,7 @@ def regredir(y: pd.Series, X: pd.DataFrame) -> dict:
 def carteiras(panel: pd.DataFrame) -> dict[str, dict[str, pd.Series]]:
     """Retorno bruto e líquido de cada carteira BL (4 configs + referência sem views, com e sem regime)."""
     configuracao = json.loads(previsoes_finais.CONFIGURACAO_FINAL.read_text(encoding="utf-8"))
+    params = cfgmod.carregar().alocacao  # oficial (v7): volatilidade residual nas views
     oficial = json.loads(run_backtest.RESULTADOS_JSON.read_text(encoding="utf-8"))["estrategias"]
     previsoes = previsoes_finais.gerar_previsoes(panel)
     retorno_futuro = covariancia.retorno_futuro_bruto(panel)
@@ -66,7 +68,7 @@ def carteiras(panel: pd.DataFrame) -> dict[str, dict[str, pd.Series]]:
             pesos = backtest.run_backtest(
                 None if sem_views else previsoes[config], panel, com_regime=com_regime, peso_maximo=0.10,
                 regime_resultados_dir=run_backtest.REGIME_V2 if com_regime else None,
-                ic=0.0 if sem_views else configuracao["modelos"][config]["ic_validacao"],
+                ic=0.0 if sem_views else configuracao["modelos"][config]["ic_validacao"], params=params,
             )
             bruto = backtest.retorno_carteira(pesos, retorno_futuro)
             liquido = backtest.retorno_liquido_de_custo(bruto, backtest.turnover_mensal(pesos), executar_comparacao.CUSTO_BPS)
@@ -122,7 +124,7 @@ def escrever(t: pd.DataFrame, r2_certo: float, r2_errado: float) -> None:
     filtro = lambda **kw: t.loc[np.logical_and.reduce([t[k] == val for k, val in kw.items()])]  # noqa: E731
 
     md = [
-        "# Atribuição de performance por fatores (v6)", "",
+        "# Atribuição de performance por fatores (v7)", "",
         "Gerado por `rodar.py`. Retorno mensal em excesso ao CDI regredido nos fatores próprios (metodologia",
         f"NEFIN, `{FATORES.relative_to(AQUI.parent.parent)}`). Carteiras formadas de jan/2022 a mai/2026",
         "(retornos de fev/2022 a jun/2026, 53 meses). Coeficiente (t de Newey-West); α em % ao mês.",

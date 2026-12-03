@@ -80,6 +80,7 @@ def test_janela_alem_do_ultimo_retorno_e_recusada(tmp_path, capsys):
 
     def mudar(d):
         d["nome"] = "janela_longa"
+        d.pop("artefatos", None)  # modelos próprios: a oficial (v7) usa os da v6, que o train recusa refazer
         d["treino"]["janela_avaliacao"] = ["2022-01-01", "2026-07-31"]  # jul/2026 não tem retorno seguinte
 
     caminho = _yaml(tmp_path, mudar)

@@ -180,3 +180,20 @@ def test_import_de_backtest_alternativos_nao_monta_painel(monkeypatch):
 
     monkeypatch.setattr(painel, "construir_painel", explode)
     importlib.reload(backtest_alternativos)
+
+
+def test_volatilidade_residual_encolhe_as_views_e_nao_mexe_no_bl_sem_views():
+    panel = _painel()
+    retorno = covariancia.retorno_realizado(panel)
+    ibov = _ibov(panel.index.get_level_values("data").unique())
+    previsoes = _previsoes(panel)
+    residual = ParametrosAlocacao(volatilidade_views="residual")
+
+    total = backtest.detalhar_mes(previsoes, panel, retorno, ibov, DATA, 1, 0.05)
+    outro = backtest.detalhar_mes(previsoes, panel, retorno, ibov, DATA, 1, 0.05, residual)
+
+    afastamento = lambda r: (r.views - r.pi.loc[r.views.index]).abs()
+    assert (afastamento(outro) <= afastamento(total) + 1e-12).all()  # ω <= σ: views menores ou iguais
+    assert not np.allclose(afastamento(outro), afastamento(total))
+    sem_views = backtest.detalhar_mes(None, panel, retorno, ibov, DATA, 1, 0.0, residual)
+    pd.testing.assert_series_equal(sem_views.pesos, backtest.detalhar_mes(None, panel, retorno, ibov, DATA, 1, 0.0).pesos)
