@@ -1,6 +1,6 @@
-# Camada de extração de dados — ADFS
+# Camada de extração de dados — ADDA
 
-Scripts de extração de dados brutos para a estratégia ADFS (universo Ibovespa).
+Scripts de extração de dados brutos para a estratégia ADDA (universo Ibovespa).
 Cada script roda de forma independente e salva parquet em `data/raw/{fonte}/`.
 
 ## Instalação

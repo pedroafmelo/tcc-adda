@@ -293,7 +293,7 @@ def _layout(estado: dados.Estado) -> html.Div:
 
     return html.Div(className="pagina", children=[
         html.Header(className="topo", children=[
-            html.Div([html.H1("ADDA"), html.P("Attention Driven Dynamic Allocation · Black-Litterman com views de atenção "
+            html.Div([html.H1("ADDA"), html.P("Alternative Driven Dynamic Allocation · Black-Litterman com views de atenção "
                                               "do investidor e regime de mercado", className="subtitulo")]),
             html.Span(f"configuração {cfg.nome}" + (" · oficial" if cfg.oficial else ""), className="selo"),
         ]),
