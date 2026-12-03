@@ -38,13 +38,15 @@ def views_calibradas(
     sigma: pd.DataFrame,
     pi: pd.Series,
     ic: float,
+    volatilidade: pd.Series | None = None,
 ) -> pd.Series:
     """Views calibradas (Grinold & Kahn): Q = Π + IC · σ_i · z_i.
 
     z_i é o z-score cross-sectional da previsão do modelo no mês (entre os
     ativos com view) -- descarta o nível e a escala crus da previsão, que não
     são retornos esperados calibrados (um modelo pode ordenar bem e errar o
-    número). σ_i = desvio do ativo (raiz da diagonal de Sigma). IC = IC de
+    número). σ_i = `volatilidade` do ativo; None = volatilidade total (raiz da
+    diagonal de Sigma, oficial). IC = IC de
     validação do modelo (<= 2021). Sem informação aproveitável -- IC <= 0 ou
     indefinido, ou previsão sem dispersão no mês -- não há view NENHUMA: uma
     view igual ao prior ainda reduziria a incerteza dos ativos com previsão e
@@ -57,5 +59,6 @@ def views_calibradas(
     if not np.isfinite(desvio) or desvio < 1e-12:  # 0 "de verdade" vira ~1e-17 em ponto flutuante
         return sem_views
     z = (brutas - brutas.mean()) / desvio
-    volatilidade = pd.Series(np.sqrt(np.diag(sigma)), index=sigma.index).loc[brutas.index]
-    return pi.loc[brutas.index] + ic * volatilidade * z
+    if volatilidade is None:
+        volatilidade = pd.Series(np.sqrt(np.diag(sigma)), index=sigma.index)
+    return pi.loc[brutas.index] + ic * volatilidade.loc[brutas.index] * z

@@ -1,13 +1,13 @@
-# ADDA — Attention Driven Dynamic Allocation
+# ADDA — Alternative Data Dynamic Allocation
 
 Alocação dinâmica de carteiras no Ibovespa com **Black-Litterman**: as *views* vêm de modelos
 de machine learning treinados sobre *features* de atenção do investidor (Google Trends) e de
 fundamentos, geradas e selecionadas com LLMs; a aversão a risco e a confiança nas views são
-moduladas pelo **regime de mercado** (Sparse Jump Model). Projeto original do Itaú Quant AI,
-adaptado como TCC (artigo tecnológico). Referências centrais: Da, Engelberg e Gao (2011);
+moduladas pelo **regime de mercado** (Sparse Jump Model). Referências centrais: Da, Engelberg e Gao (2011);
 Shu e Mulvey (2024); Black e Litterman (1992); Idzorek (2005).
 
-O repositório entrega a configuração oficial **v6** (congelada) empacotada em artefatos, com
+O repositório entrega a configuração oficial **v7** (congelada: os modelos da v6 com a volatilidade
+residual nas views, como em Grinold e Kahn) empacotada em artefatos, com
 uma CLI que reproduz os resultados do artigo e gera a carteira de um mês com relatório em PDF.
 
 ## Instalação
@@ -23,11 +23,11 @@ uv sync --frozen
 
 ```bash
 uv run python -m adda backtest          # ~1 min
-uv run pytest -m reproducao             # confere contra os resultados oficiais da v6
+uv run pytest -m reproducao             # confere contra os resultados oficiais da v7 (e os da v6)
 ```
 
 O `backtest` usa só os artefatos e os dados incluídos (nenhuma chave). Ele escreve em
-`saidas/v6/backtest/`:
+`saidas/v7/backtest/`:
 
 - `comparacao_run_backtest.json` (views calibradas) e `comparacao_sem_views.json` (BL sem views,
   a referência): BL nas 4 configurações (Baseline, Structured, DSPy, Combined), com e sem regime,
@@ -36,7 +36,7 @@ O `backtest` usa só os artefatos e os dados incluídos (nenhuma chave). Ele esc
 - `tabelas/*.md|tex` (as `.tex` entram no artigo com `\input{}`), `figuras/*.pdf|png` e `pesos.csv`
   (o BL sem views aparece com o sufixo `_sem_views`, ex.: `combined_com_regime_sem_views`).
 
-O teste compara cada número com `alocacao/resultados/versoes/v6_*/comparacao_run_backtest.json`
+O teste compara cada número com `alocacao/resultados/versoes/v7_*/comparacao_run_backtest.json`
 (tolerância 1e-9; na máquina de referência a maior diferença é 2e-15, do Random Forest).
 
 ## Carteira do mês
@@ -46,7 +46,7 @@ uv run python -m adda allocate --mes 2026-05
 ```
 
 O mês é o **mês de decisão**: usa os dados até o fim de maio/2026 e a carteira vale para junho.
-Saída em `saidas/v6/2026-05/`: `carteira.json` e `relatorio.pdf` (regime, carteira contra o
+Saída em `saidas/v7/2026-05/`: `carteira.json` e `relatorio.pdf` (regime, carteira contra o
 benchmark, mudanças contra o mês anterior, exposição setorial e avisos — δ de contingência,
 ativos excluídos por liquidez ou histórico, ausência de views ou de regime). Por padrão usa a
 configuração Combined com regime (`--configuracao` e `--sem-regime` mudam isso). Dentro da
@@ -75,9 +75,9 @@ Economatica: proteja com senha antes de publicar.
 
 ## Parâmetros
 
-Tudo fica num YAML. O oficial é `config/v6.yaml` — **não edite**; copie e rode com
+Tudo fica num YAML. O oficial é `config/v7.yaml` — **não edite**; copie e rode com
 `--config meu.yaml`, mudando sempre `nome` (pasta `saidas/<nome>/`). Para testar só parâmetros
-de alocação (g, teto, custo...) sem retreinar, acrescente `artefatos: v6`:
+de alocação (g, teto, custo...) sem retreinar, mantenha `artefatos: v6` (os modelos oficiais):
 
 ```yaml
 nome: sensibilidade_g3
@@ -92,7 +92,7 @@ uv run python -m adda backtest --config sensibilidade_g3.yaml   # grava em saida
 
 | Bloco | Conteúdo | Mudou? |
 |---|---|---|
-| `alocacao` | configuração do allocate, regime on/off, fator de regime g, τ, teto por ativo, custo por perna, volume mínimo, δ de contingência, histórico mínimo | refaz só o BL (segundos) |
+| `alocacao` | configuração do allocate, regime on/off, fator de regime g, τ, teto por ativo, custo por perna, volume mínimo, δ de contingência, histórico mínimo, volatilidade das views (`residual`; `total` só para reproduzir a v6) | refaz só o BL (segundos) |
 | `treino` | janelas de descoberta, seleção e avaliação; início do holdout; fim do treino do SJM | `adda train` (e `adda regime`) |
 | `dados` | snapshots usados (Economatica, Trends, macro, VIX, fatores, universo) | `adda train` e `adda regime` |
 | `avaliacao` | estratégias, tabelas e figuras do backtest | — |
@@ -108,7 +108,7 @@ retreinar. Observação: com Ω = τ·diag(Σ), τ se cancela no posterior — m
 ```bash
 cp .env.example .env                                   # chaves (ver abaixo)
 uv run python -m adda update-data --fontes macro vix trends fatores economatica --economatica-csv <pasta>
-# copie config/v6.yaml para meu.yaml, mude `nome`, aponte `dados` para os snapshots impressos
+# copie config/v7.yaml para meu.yaml, mude `nome`, tire `artefatos: v6`, aponte `dados` para os snapshots impressos
 # e, se quiser avaliar os meses novos, estenda `treino.janela_avaliacao` até o último mês que
 # já tem o retorno do mês seguinte completo (a CLI recusa se passar disso)
 uv run python -m adda train --config meu.yaml
@@ -119,7 +119,7 @@ uv run python -m adda allocate --config meu.yaml --mes 2026-12
 O `update-data` grava arquivos novos e datados; nada do que o YAML oficial usa é sobrescrito.
 
 O export da Economatica é **conferido** antes de entrar, contra o snapshot do YAML usado
-(`--config`, padrão v6), no período em comum: mesmas colunas na mesma ordem, cobertura de ativos
+(`--config`, padrão v7), no período em comum: mesmas colunas na mesma ordem, cobertura de ativos
 e meses, retorno mensal de cada ativo (até 0,1 p.p.), volume (até 1%), Ibovespa (até 0,01 p.p.),
 pesos no índice (até 0,01 p.p.) e fundamentos (até 1%); o último mês do snapshot antigo fica de
 fora, porque pode ter sido exportado incompleto. Se não bater, a importação é recusada e nada fica
@@ -131,14 +131,14 @@ o do bloco anual (treinado com todos os meses até dezembro do ano anterior).
 
 ## Ciclo de pesquisa (offline)
 
-Não faz parte da decisão mensal; a v6 usa as features já aprovadas
+Não faz parte da decisão mensal; a oficial (v7) usa as features já aprovadas na v6
 (`artefatos/v6/features_aprovadas.json`).
 
 ```bash
 uv run python -m adda features --config meu.yaml --confirmar   # LLM gera candidatas e refaz o Top-10 (pago)
 uv run python -m adda select   --config meu.yaml               # escolhe modelo e hiperparâmetros (~25 min)
 uv run python -m adda train    --config meu.yaml --sobrescrever
-uv run python -m adda ablate trends_macro --sementes 100       # ablações (só v6; pesado)
+uv run python -m adda ablate trends_macro --sementes 100       # ablações (só a oficial; pesado)
 ```
 
 ## Dados
@@ -157,7 +157,7 @@ Credenciais ficam só no `.env` (modelo em `.env.example`): `SERPAPI_KEY` e `ANT
 
 ```
 adda/            CLI (python -m adda), configuração/travas, artefatos, backtest, allocate, update-data, dashboard
-config/v6.yaml   configuração oficial congelada
+config/v7.yaml   configuração oficial congelada (v6.yaml: a anterior, que gerou artefatos/v6)
 artefatos/v6/    features aprovadas, modelos por bloco anual (ensemble de 10), SJM, manifesto
 alocacao/        Black-Litterman, covariância, views calibradas, Markowitz, estratégias de comparação
 modelagem/       modelos (RF, XGBoost, LSTM, GRU), walk-forward, seleção, persistência

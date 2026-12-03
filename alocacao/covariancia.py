@@ -167,6 +167,24 @@ def delta_mercado_detalhado(retorno_ibov_futuro: pd.Series, panel: pd.DataFrame,
     return (delta, delta, False) if delta > 0 else (contingencia, delta, True)
 
 
+def volatilidade_residual(retorno: pd.Series, retorno_ibov_futuro: pd.Series, ativos: pd.Index,
+                          data_corte: pd.Timestamp) -> pd.Series:
+    """Risco residual de cada ativo (o ω de Grinold e Kahn): desvio-padrão do resíduo
+    da regressão do retorno mensal do ativo no do Ibovespa (β por MQO), com os meses
+    < data_corte que os dois têm em comum -- o mesmo histórico expansivo de Σ, cuja
+    diagonal dá a volatilidade total."""
+    retorno_ibov_realizado = retorno_ibov_futuro.shift(1)  # mesma convenção de delta_mercado_detalhado
+    historico = retorno[retorno.index.get_level_values("data") < data_corte].unstack(level="ativo")
+    mercado = retorno_ibov_realizado.reindex(historico.index)
+
+    def omega(serie: pd.Series) -> float:
+        par = pd.concat([serie, mercado], axis=1).dropna()
+        y, x = par.iloc[:, 0], par.iloc[:, 1]
+        return (y - y.cov(x) / x.var() * x).std()
+
+    return historico.reindex(columns=ativos).apply(omega)
+
+
 def prior_equilibrio(sigma: pd.DataFrame, pesos_mkt: pd.Series, delta: float) -> pd.Series:
     """Pi = delta * Sigma * w_mkt -- retorno de equilibrio implicito por
     ativo, via reverse-optimization."""

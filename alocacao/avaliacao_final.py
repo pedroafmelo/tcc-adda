@@ -18,6 +18,7 @@ HISTORICO = [  # (versão, pasta com a BL Combined, o que mudou)
     ("v4", "v4_rede_calibrada", "+ Black-Litterman corrigido"),
     ("v5", "v5_rede_calibrada", "+ só features invariantes à escala do SVI"),
     ("v6", "v6_rede_calibrada", "+ alvo z, early stopping, seleção com sementes, ensemble de 10"),
+    ("v7", "v7_rede_calibrada", "+ volatilidade residual nas views (Grinold e Kahn)"),
 ]
 
 
@@ -44,7 +45,7 @@ def _linha_carteira(nome: str, m: dict, holdout: dict | None) -> str:
     )
 
 
-def gerar(versao: str = "v6", destino: Path = RESULTADOS / "avaliacao_final.md") -> str:
+def gerar(versao: str = "v7", destino: Path = RESULTADOS / "avaliacao_final.md") -> str:
     final = _ler(f"{versao}_rede_calibrada")
     referencia = _ler(f"{versao}_sem_views_referencia")
     config = json.loads((VERSOES / f"{versao}_rede_calibrada" / "configuracao_final.json").read_text(encoding="utf-8"))
@@ -92,6 +93,8 @@ def gerar(versao: str = "v6", destino: Path = RESULTADOS / "avaliacao_final.md")
         "- Seleção de modelo: grades de tamanhos diferentes (árvores 18, redes 36) e nota dominada pelo Sharpe; o IC que calibra as views é o máximo da grade e, nas configs da LLM, sobrepõe a janela de descoberta (2019–2021).",
         *(["- O método da v6 (alvo z do mês, early stopping, seleção com 3 sementes, ensemble de 10) foi decidido depois de ver a v5 em 2022+, com diagnóstico que também olhou 2022+ (`analises/estabilidade_modelos/`); a v6 é a oficial qualquer que fosse o resultado e a v5 é reportada como configuração inicial."]
           if depois_v5 else []),
+        *(["- A volatilidade residual nas views de Grinold e Kahn (v7, como no livro; a v6 usava a total) foi adotada depois de ver as duas na janela de avaliação (análise de sensibilidade); mesmos modelos da v6 e a v6 é reportada."]
+          if versao == "v7" else []),
         "- Variância da LLM entre rodadas (similaridade 0,24 (Structured) / 0,13 (DSPy) entre os Top-10 das rodadas).",
         "- Escala do Trends: só entram features invariantes à normalização do Google (regra adotada depois de ver a v4, decidida antes de rodar a v5; Top-10 refeito do mesmo pool); o ruído entre coletas (correlação 0,94–0,998) permanece."
         if depois_v4 else

@@ -19,14 +19,25 @@ def _gravar(tmp_path, dados: dict):
     return caminho
 
 
-def test_oficial_carrega_valores_v6():
-    cfg = configuracao.carregar()
-    assert cfg.nome == "v6"
-    assert cfg.alocacao == ParametrosAlocacao()  # defaults do código = v6
+def test_oficial_e_a_v7_com_os_modelos_da_v6():
+    cfg, v6 = configuracao.carregar(), configuracao.carregar(configuracao.CONFIG_V6)
+    assert cfg.nome == "v7" and cfg.pasta_artefatos.name == "v6" and cfg.oficial and not v6.oficial
+    assert cfg.alocacao == ParametrosAlocacao(volatilidade_views="residual")  # só isso muda da v6
+    assert v6.nome == "v6" and v6.alocacao == ParametrosAlocacao()  # defaults do código = v6
+    assert (cfg.treino, cfg.dados, cfg.avaliacao) == (v6.treino, v6.dados, v6.avaliacao)
+    assert configuracao.hash_treino_dados(cfg) == configuracao.hash_treino_dados(v6)  # vale para artefatos/v6
     assert cfg.configuracao == "combined" and cfg.com_regime is True
     assert cfg.treino["janela_avaliacao"] == ("2022-01-01", "2026-05-31")
     assert cfg.treino["janela_selecao"] == ("2016-01-01", "2021-12-31")
     assert cfg.treino["janela_descoberta"] == ("2019-01-01", "2021-12-31")
+
+
+def test_volatilidade_views_aceita_residual_e_e_opcional(tmp_path):
+    dados = _oficial()
+    dados["alocacao"]["volatilidade_views"] = "residual"
+    assert configuracao.carregar(_gravar(tmp_path, dados)).alocacao.volatilidade_views == "residual"
+    del dados["alocacao"]["volatilidade_views"]  # YAML anterior ao campo: total, o que valia quando ele foi escrito
+    assert configuracao.carregar(_gravar(tmp_path, dados)).alocacao.volatilidade_views == "total"
 
 
 def test_janelas_oficiais_iguais_as_do_codigo():
@@ -60,6 +71,7 @@ def test_janelas_oficiais_iguais_as_do_codigo():
         ("alocacao", "volume_minimo", float("inf")),
         ("alocacao", "configuracao", "xyz"),
         ("alocacao", "com_regime", "sim"),
+        ("alocacao", "volatilidade_views", "idiossincratica"),
         ("treino", "janela_selecao", ["2016-01-01", "2022-06-30"]),
         ("treino", "janela_descoberta", ["2019-01-01", "2022-03-31"]),
         ("treino", "janela_avaliacao", ["2026-05-31", "2022-01-01"]),

@@ -1,6 +1,7 @@
 """Critério de aceite do entregável: o backtest da CLI, feito a partir dos artefatos
-com `config/v6.yaml`, reproduz os resultados oficiais da v6 (todas as configurações,
-com e sem regime, BL sem views, média-variância, pesos iguais e Ibovespa).
+com `config/v6.yaml`, reproduz os resultados da v6 (todas as configurações, com e sem
+regime, BL sem views, média-variância, pesos iguais e Ibovespa). A oficial agora é a v7
+(tests/test_reproducao_v7.py), com os mesmos modelos; a v6 continua reproduzível.
 
 Tolerância: 1e-9 em todo número (na máquina de referência, macOS arm64, sai bit a
 bit ou no último dígito); 1e-6 em `retorno_mensal`, que o JSON grava arredondado em
@@ -49,7 +50,7 @@ def diferencas(obtido, esperado, caminho="") -> list[str]:
 def bruto():
     from adda import backtest, configuracao
 
-    return backtest.rodar(configuracao.carregar(configuracao.CONFIG_OFICIAL))
+    return backtest.rodar(configuracao.carregar(configuracao.CONFIG_V6))
 
 
 @pytest.fixture(scope="module")
@@ -69,7 +70,7 @@ def test_sjm_persistido_reproduz_o_regime_oficial():
     from adda import artefatos, configuracao
     from mega_brain import painel
 
-    cfg = configuracao.carregar(configuracao.CONFIG_OFICIAL)
+    cfg = configuracao.carregar(configuracao.CONFIG_V6)
     configuracao.aplicar(cfg)
     panel = painel.construir_painel()
     regime = artefatos.regime_por_mes(artefatos.carregar(cfg), panel)
@@ -82,7 +83,7 @@ def test_sjm_persistido_reproduz_o_regime_oficial():
 def test_allocate_igual_a_linha_do_backtest(bruto, mes):
     from adda import alocar, configuracao
 
-    cfg = configuracao.carregar(configuracao.CONFIG_OFICIAL)
+    cfg = configuracao.carregar(configuracao.CONFIG_V6)
     a = alocar.calcular(cfg, mes)
     linha = bruto["_pesos"]["bl"]["combined_com_regime"].loc[pd.Timestamp(f"{mes}-01")]
     obtido = a.atual.pesos.reindex(linha.index, fill_value=0.0)
@@ -94,7 +95,7 @@ def test_allocate_igual_ao_backtest_nas_outras_configuracoes(bruto, config, mes)
     """dspy é GRU (float32 depende do lote): o allocate tem de prever o bloco anual inteiro."""
     from adda import alocar, configuracao
 
-    cfg = configuracao.carregar(configuracao.CONFIG_OFICIAL)
+    cfg = configuracao.carregar(configuracao.CONFIG_V6)
     a = alocar.calcular(cfg, mes, configuracao=config)
     linha = bruto["_pesos"]["bl"][f"{config}_com_regime"].loc[pd.Timestamp(f"{mes}-01")]
     pd.testing.assert_series_equal(a.atual.pesos.reindex(linha.index, fill_value=0.0), linha,
@@ -111,7 +112,7 @@ def test_markowitz_recebe_covariancia_positiva_semidefinida(monkeypatch, tipo):
     from alocacao import backtest_alternativos, covariancia
     from mega_brain import painel
 
-    cfg = configuracao.carregar(configuracao.CONFIG_OFICIAL)
+    cfg = configuracao.carregar(configuracao.CONFIG_V6)
     configuracao.aplicar(cfg)
     panel = painel.construir_painel()
     retornos = covariancia.retorno_realizado(panel, cfg.alocacao.volume_minimo)

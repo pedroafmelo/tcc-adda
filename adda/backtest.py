@@ -3,8 +3,8 @@ janela de avaliação do YAML, e escreve JSONs, tabelas (.md e .tex) e figuras.
 
 Os dois JSONs têm a mesma estrutura do `run_backtest.py` da pesquisa:
 `comparacao_run_backtest.json` (views calibradas) e `comparacao_sem_views.json`
-(BL sem views = referência). Com `config/v6.yaml` eles são iguais aos oficiais em
-`alocacao/resultados/versoes/v6_*` (tests/test_reproducao_v6.py).
+(BL sem views = referência). Com `config/v7.yaml` (oficial) eles são iguais aos de
+`alocacao/resultados/versoes/v7_*` (tests/test_reproducao_v7.py); com `config/v6.yaml`, aos de `v6_*`.
 
 Registros (o YAML escolhe quais rodam em `avaliacao`): para uma estratégia nova
 (ex.: o BL otimizando mínimo risco), escreva uma função `fn(ctx) -> {chave:

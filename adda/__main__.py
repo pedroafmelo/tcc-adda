@@ -1,4 +1,4 @@
-"""CLI do ADDA: `uv run python -m adda <comando> [--config config/v6.yaml]`.
+"""CLI do ADDA: `uv run python -m adda <comando> [--config config/v7.yaml]`.
 
 Ciclo de decisão (mensal):  update-data -> train (ano novo) -> allocate --mes AAAA-MM
 Reprodução do artigo:       backtest
@@ -90,7 +90,7 @@ def cmd_dashboard(cfg, args):
 
 def montar_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="adda", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--config", default=str(CONFIG_OFICIAL), help="YAML de configuração (padrão: config/v6.yaml, o oficial)")
+    parser.add_argument("--config", default=str(CONFIG_OFICIAL), help="YAML de configuração (padrão: config/v7.yaml, o oficial)")
     sub = parser.add_subparsers(dest="comando", required=True, metavar="comando")
 
     p = sub.add_parser("train", help="treina e salva os modelos por bloco anual")
@@ -120,7 +120,7 @@ def montar_parser() -> argparse.ArgumentParser:
     p.add_argument("--confirmar", action="store_true", help="confirma o custo (~US$ 6 por rodada completa)")
     p.set_defaults(fn=cmd_features)
 
-    p = sub.add_parser("ablate", help="ablações da v6 (pesado)")
+    p = sub.add_parser("ablate", help="ablações da configuração oficial (pesado)")
     p.add_argument("tipo", choices=["trends_por_ativo", "trends_macro", "regime", "resumo"])
     p.add_argument("--sementes", type=int, default=100)
     p.set_defaults(fn=cmd_ablate)

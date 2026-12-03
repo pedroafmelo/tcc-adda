@@ -1,7 +1,7 @@
 """Atalhos da CLI para as fases do ciclo de pesquisa (offline): gerar features com
 LLM, selecionar modelo e rodar as ablações. Reaproveitam os scripts da pesquisa;
 o que muda é que gravam na pasta da versão do YAML (`artefatos/<nome>/`) e nunca
-sobrescrevem a configuração oficial congelada (v6)."""
+sobrescrevem os modelos congelados da v6 (`artefatos/v6`, usados pela oficial v7)."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ CUSTO_ESTIMADO_RODADA_USD = 6.0  # ordem de grandeza observada na v3 (estimativa
 
 def _nao_oficial(cfg: Configuracao, fase: str) -> None:
     if cfg.pasta_artefatos.name == "v6":
-        raise ErroConfiguracao(f"`{fase}` refaria a configuração oficial congelada (v6); copie o YAML, mude `nome` "
+        raise ErroConfiguracao(f"`{fase}` refaria artefatos/v6, os modelos da configuração oficial congelada (v7); copie o YAML, mude `nome` "
                                "e não use `artefatos: v6`")
 
 
@@ -87,11 +87,11 @@ def gerar_features(cfg: Configuracao, panel: pd.DataFrame, rodadas: int = 2, con
 
 def ablar(cfg: Configuracao, tipo: str, sementes: int) -> None:
     """`adda ablate`: as ablações da v6 (permutação do Trends e regime sem atenção).
-    Só para a configuração oficial: os scripts estão presos à v6."""
+    Só para a configuração oficial (v7): os scripts estão presos a ela."""
     from analises.ablacao import regime as ablacao_regime, resumo, trends
 
     if not cfg.oficial:
-        raise ErroConfiguracao("as ablações estão implementadas só para a configuração oficial (config/v6.yaml)")
+        raise ErroConfiguracao("as ablações estão implementadas só para a configuração oficial (config/v7.yaml)")
     if tipo.startswith("trends_"):
         variante = tipo.removeprefix("trends_")
         trends.rodar_variante(variante, list(range(sementes)), trends.RESULTADOS / f"trends_{variante}.jsonl")
