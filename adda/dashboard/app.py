@@ -3,11 +3,13 @@ que devolve componentes -- testável sem navegador (tests/adda/test_dashboard.py
 
 from __future__ import annotations
 
+import hmac
 import tempfile
 from pathlib import Path
 
 import pandas as pd
 from dash import Dash, Input, Output, State, dcc, html, no_update
+from flask import Flask, Response, request
 
 from adda import alocar
 from adda.configuracao import Configuracao, ErroConfiguracao
@@ -324,3 +326,21 @@ def criar_app(cfg: Configuracao, estado: dados.Estado | None = None) -> Dash:
                  State("sim-config", "value"), State("sim-regime", "value"), State("sim-g", "value"),
                  State("sim-teto", "value"), State("sim-custo", "value"))(lambda *a: tela_simulacao(estado, *a))
     return app
+
+
+USUARIO = "adda"
+
+
+def proteger(server: Flask, senha: str) -> None:
+    """Exige usuário `adda` e a senha em toda rota (páginas, callbacks, PDF) via HTTP Basic.
+    Só faz sentido atrás de HTTPS (o Railway já serve assim)."""
+
+    def _exigir():
+        auth = request.authorization
+        usuario_ok = hmac.compare_digest((auth and auth.username or "").encode(), USUARIO.encode())
+        senha_ok = hmac.compare_digest((auth and auth.password or "").encode(), senha.encode())
+        if not (usuario_ok and senha_ok):
+            return Response("Senha necessária.", 401, {"WWW-Authenticate": 'Basic realm="ADDA", charset="UTF-8"'})
+        return None
+
+    server.before_request(_exigir)
