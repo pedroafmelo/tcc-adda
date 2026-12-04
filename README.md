@@ -91,7 +91,10 @@ subida, ~1 min). Num servidor (ex.: Railway): `gunicorn adda.dashboard.wsgi:serv
 0.0.0.0:$PORT --workers 1 --timeout 180` (prefixado com `uv run`), com o YAML em `ADDA_CONFIG`.
 O dashboard não grava nada em disco. O `--timeout` é necessário: a carga leva de 20 s a ~1 min, e com o padrão de 30 s o
 gunicorn mata o processo antes de ele subir. Carteiras e retornos derivam de dados licenciados da
-Economatica: proteja com senha antes de publicar.
+Economatica, então o servidor exige senha: defina `ADDA_SENHA` (no Railway, em *Variables*) e
+entre com o usuário `adda`. Sem a variável o processo nem sobe. No Railway o comando de início já
+vem do `railway.json` (o gunicorn escuta na `PORT` que o Railway define). O `python -m adda dashboard` local
+continua sem senha.
 
 ## Parâmetros
 
