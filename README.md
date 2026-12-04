@@ -12,12 +12,32 @@ uma CLI que reproduz os resultados do artigo e gera a carteira de um mês com re
 
 ## Instalação
 
-Requer [uv](https://docs.astral.sh/uv/) (ele instala o Python 3.13 se preciso).
+Requer **Python 3.13** (as versões dos pacotes foram fixadas e testadas com ele). Duas rotas,
+com as mesmas versões (`requirements.txt` é exportado do `uv.lock`):
+
+**uv (recomendada)** — [uv](https://docs.astral.sh/uv/) instala o Python 3.13 se preciso:
 
 ```bash
 git clone <url-do-repositorio> adda && cd adda
-uv sync --frozen
+uv sync --frozen --python 3.13
+uv run python -m adda backtest                 # reproduz o artigo (~1 min)
+uv run python -m adda allocate --mes 2026-05   # carteira do mês + PDF
 ```
+
+**pip com venv** — com um Python 3.13 já instalado:
+
+```bash
+git clone <url-do-repositorio> adda && cd adda
+python3.13 -m venv .venv
+source .venv/bin/activate                      # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python -m adda backtest                        # reproduz o artigo (~1 min)
+python -m adda allocate --mes 2026-05          # carteira do mês + PDF
+```
+
+Nessa rota, troque `uv run python` por `python` nos comandos abaixo. Os testes usam o `pytest`
+(`pip install pytest`). Para regenerar o `requirements.txt` depois de mudar dependências:
+`uv export --format requirements.txt --frozen --no-dev --no-emit-project -o requirements.txt`.
 
 ## Reproduzir o artigo
 
