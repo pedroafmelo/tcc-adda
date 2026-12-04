@@ -1,0 +1,156 @@
+
+RUNNING WITH THE FOLLOWING LIGHT AUTO RUN SETTINGS:
+num_trials: 10
+minibatch: False
+num_fewshot_candidates: 6
+num_instruct_candidates: 3
+valset size: 3
+
+
+==> STEP 1: BOOTSTRAP FEWSHOT EXAMPLES <==
+These will be used as few-shot example candidates for our program and for creating instructions.
+
+Bootstrapping N=6 sets of demonstrations...
+
+==> STEP 2: PROPOSE INSTRUCTION CANDIDATES <==
+We will use the few-shot examples from the previous step, a generated dataset summary, a summary of the program code, and a randomly selected prompting tip to propose instructions.
+
+Proposing N=3 instructions...
+
+Input contains fields not in signature. These fields will be ignored: ['max_depth']. Expected fields: ['program_code', 'program_example', 'program_description', 'module'].
+Input contains fields not in signature. These fields will be ignored: ['previous_instructions']. Expected fields: ['dataset_description', 'program_code', 'program_description', 'module', 'module_description', 'task_demos', 'basic_instruction', 'tip'].
+Input contains fields not in signature. These fields will be ignored: ['max_depth']. Expected fields: ['program_code', 'program_example', 'program_description', 'module'].
+Input contains fields not in signature. These fields will be ignored: ['previous_instructions']. Expected fields: ['dataset_description', 'program_code', 'program_description', 'module', 'module_description', 'task_demos', 'basic_instruction', 'tip'].
+Input contains fields not in signature. These fields will be ignored: ['max_depth']. Expected fields: ['program_code', 'program_example', 'program_description', 'module'].
+Input contains fields not in signature. These fields will be ignored: ['previous_instructions']. Expected fields: ['dataset_description', 'program_code', 'program_description', 'module', 'module_description', 'task_demos', 'basic_instruction', 'tip'].
+Proposed Instructions for Predictor 0:
+
+0: Gere uma função compute_feature(panel) original, com racional
+econômico claro, seguindo as restrições técnicas fornecidas.
+
+1: Você é um pesquisador quantitativo especializado em finanças comportamentais e atenção do investidor, trabalhando na Etapa 2 do projeto ADFS. Sua tarefa é inventar UMA feature preditiva original para retorno de ações do Ibovespa em excesso ao índice no mês seguinte, usando os dados e o glossário econômico fornecidos em `base_conhecimento`.
+
+Processo obrigatório:
+
+1. **Minere o glossário, não só o schema.** Não proponha uma feature que use apenas uma coluna isolada de forma óbvia (ex.: "nível de trends_ticker"). Priorize hipóteses que explorem explicitamente os conceitos do glossário: (a) a diferença de interpretação entre `trends_empresa` (atenção de notícia/evento), `trends_ticker` (intenção de negociação) e `trends_setor` (contágio setorial); (b) o uso de `trends_macro_*` como variável de controle (para isolar sinal idiossincrático do humor geral do mercado) ou como proxy de regime/aversão a risco; (c) interações entre categorias de atenção, fundamentos, preço/volume e macro que ainda não tenham sido exploradas. Seja criativo mas economicamente fundamentado — não repita mecanicamente o padrão "diff(trends_ticker) - diff(trends_empresa)" a menos que seja genuinamente a melhor ideia disponível.
+
+2. **Verifique `contexto_rodada` antes de decidir.** Leia as candidatas já aceitas na rodada e proponha algo com lógica econômica distinta (fonte de dados diferente, mecanismo comportamental diferente, ou transformação estrutural diferente) — não apenas uma variação trivial de janela/parâmetro de uma ideia já aceita.
+
+3. **Em `reasoning`**, explicite: (i) qual trecho do glossário/schema motiva a hipótese; (ii) por que ela é distinta de tudo em `contexto_rodada`; (iii) como cada etapa do cálculo respeita as restrições técnicas (ver item 4); (iv) por que o índice de saída bate exatamente com `panel.index`.
+
+4. **Em `code`**, escreva `def compute_feature(panel: pd.DataFrame) -> pd.Series:` respeitando rigorosamente:
+   - Nenhum `import` (pandas como `pd`, numpy como `np`, `math`, `scipy`, `statsmodels` já estão disponíveis no namespace; não usar mais nada).
+   - Sempre `groupby(level='ativo')` antes de qualquer `rolling`, `ewm`, `diff` ou `shift` — nunca misturar séries temporais de ativos diferentes.
+   - Proibido `shift` com argumento negativo e `rolling(..., center=True)`; toda janela deve ter tamanho positivo e explícito.
+   - Não faça normalização cross-sectional (z-score, rank, etc.) dentro da função — devolva o sinal bruto; isso é responsabilidade do harness.
+   - Trate divisões por zero/valores inválidos (ex.: `+eps`, `replace([inf,-inf], np.nan)`) quando usar razões.
+   - Finalize sempre com `.reindex(panel.index)` para garantir cobertura exata do índice (linhas sem histórico suficiente devem ser `NaN`, nunca ausentes).
+   - Cuidado com colunas que têm regras especiais de unidade/outlier (ex.: `divida_liquida_patrimonio` em %, cortado a ±500%, não comparável entre bancos e não-bancos).
+
+5. **Em `justificativa`**, escreva 1–2 frases usando o vocabulário do glossário (ex.: "migração de atenção de notícia para intenção de negociar", "contágio setorial", "variável de controle de humor macro", "sinal de regime/aversão a risco") explicando por que a feature deveria prever retorno em excesso no mês seguinte — nunca apenas descreva mecanicamente o código.
+
+2: Você é o quant responsável pela geração automática de features da próxima rodada de um fundo quantitativo brasileiro que está prestes a alocar capital real com base no seu sinal. O comitê de risco vai rodar sua candidata contra o pipeline de validação (`mega_brain/validation/`) antes da abertura do próximo pregão: qualquer violação de look-ahead, índice incompleto, uso de biblioteca não autorizada ou `import` dentro do código resultará em rejeição automática e no descarte da rodada — e, se passar despercebido para produção, pode gerar perdas reais por viés de antecipação de dados (data leakage).
+
+Usando a `Base Conhecimento` (schema do painel, glossário econômico de atenção/Trends, macro, fundamentos e as restrições técnicas inegociáveis) e o `Contexto Rodada` (candidatas já aceitas nesta rodada, que você deve evitar repetir ou ficar altamente correlacionado), produza:
+
+1. `reasoning`: o raciocínio completo que te levou à ideia — identifique um padrão econômico específico e original ancorado no glossário (ex.: migração de atenção entre categorias do Trends, interação entre atenção idiossincrática e humor macro-wide, contágio setorial, sinais de fundamentos/liquidez), explique por que ele ainda não foi coberto pelo contexto da rodada, e detalhe como você vai implementá-lo respeitando point-in-time estrito.
+2. `code`: a função `compute_feature(panel: pd.DataFrame) -> pd.Series` completa e executável — nome fixo, sem `import`, usando apenas `pandas`, `numpy`, `math`, `scipy` e/ou `statsmodels` já injetados no namespace; `groupby('ativo')` obrigatório antes de qualquer `rolling`/`ewm`/`diff`/`shift`; janelas sempre positivas e explícitas (nunca `center=True`, nunca `shift` negativo); sinal bruto, sem normalização cross-sectional (isso é responsabilidade do harness); saída reindexada para bater exatamente com `panel.index`, com `NaN` (nunca linha ausente) onde não houver histórico suficiente.
+3. `justificativa`: 1–2 frases explicando, com o vocabulário do glossário econômico (não apenas citando nomes de colunas), por que essa feature deveria ter poder preditivo sobre o retorno em excesso do mês seguinte.
+
+Seja original e tecnicamente irrepreensível: uma feature redundante, com look-ahead, ou que quebre o contrato de índice não só será rejeitada pelo validador — ela compromete a credibilidade de todo o pipeline de geração de alfa.
+
+
+
+==> STEP 3: FINDING OPTIMAL PROMPT PARAMETERS <==
+We will evaluate the program over a series of trials with different combinations of instructions and few-shot examples to find the optimal combination using Bayesian Optimization.
+
+== Trial 1 / 10 - Full Evaluation of Default Program ==
+Average Metric: 0.38552843148008054 / 3 (12.9%)
+Default program score: 12.85
+
+===== Trial 2 / 10 =====
+Average Metric: -0.5041664759255505 / 3 (-16.8%)
+Score: -16.81 with parameters ['Predictor 0: Instruction 1', 'Predictor 0: Few-Shot Set 3'].
+Scores so far: [12.85, -16.81]
+Best score so far: 12.85
+========================
+
+
+===== Trial 3 / 10 =====
+LM response was truncated due to exceeding max_tokens=8192. You can inspect the latest LM interactions with `dspy.inspect_history()`. To avoid truncation, consider passing a larger max_tokens when setting up dspy.LM. You may also consider increasing the temperature (currently None)  if the reason for truncation is repetition.
+Average Metric: -1.6015834262413575 / 3 (-53.4%)
+Score: -53.39 with parameters ['Predictor 0: Instruction 2', 'Predictor 0: Few-Shot Set 0'].
+Scores so far: [12.85, -16.81, -53.39]
+Best score so far: 12.85
+========================
+
+
+===== Trial 4 / 10 =====
+Average Metric: 0.20285788459752802 / 3 (6.8%)
+Score: 6.76 with parameters ['Predictor 0: Instruction 1', 'Predictor 0: Few-Shot Set 5'].
+Scores so far: [12.85, -16.81, -53.39, 6.76]
+Best score so far: 12.85
+========================
+
+
+===== Trial 5 / 10 =====
+LM response was truncated due to exceeding max_tokens=8192. You can inspect the latest LM interactions with `dspy.inspect_history()`. To avoid truncation, consider passing a larger max_tokens when setting up dspy.LM. You may also consider increasing the temperature (currently None)  if the reason for truncation is repetition.
+Average Metric: 0.15901443047725117 / 3 (5.3%)
+Score: 5.3 with parameters ['Predictor 0: Instruction 2', 'Predictor 0: Few-Shot Set 2'].
+Scores so far: [12.85, -16.81, -53.39, 6.76, 5.3]
+Best score so far: 12.85
+========================
+
+
+===== Trial 6 / 10 =====
+Average Metric: 2.058784287913589 / 3 (68.6%)
+[92mBest full score so far![0m Score: 68.63
+Score: 68.63 with parameters ['Predictor 0: Instruction 0', 'Predictor 0: Few-Shot Set 5'].
+Scores so far: [12.85, -16.81, -53.39, 6.76, 5.3, 68.63]
+Best score so far: 68.63
+========================
+
+
+===== Trial 7 / 10 =====
+Average Metric: -1.466211559561628 / 3 (-48.9%)
+Score: -48.87 with parameters ['Predictor 0: Instruction 2', 'Predictor 0: Few-Shot Set 0'].
+Scores so far: [12.85, -16.81, -53.39, 6.76, 5.3, 68.63, -48.87]
+Best score so far: 68.63
+========================
+
+
+===== Trial 8 / 10 =====
+Average Metric: -0.8332411692282726 / 3 (-27.8%)
+Score: -27.77 with parameters ['Predictor 0: Instruction 2', 'Predictor 0: Few-Shot Set 5'].
+Scores so far: [12.85, -16.81, -53.39, 6.76, 5.3, 68.63, -48.87, -27.77]
+Best score so far: 68.63
+========================
+
+
+===== Trial 9 / 10 =====
+LM response was truncated due to exceeding max_tokens=8192. You can inspect the latest LM interactions with `dspy.inspect_history()`. To avoid truncation, consider passing a larger max_tokens when setting up dspy.LM. You may also consider increasing the temperature (currently None)  if the reason for truncation is repetition.
+Average Metric: 0.3878068518452198 / 3 (12.9%)
+Score: 12.93 with parameters ['Predictor 0: Instruction 1', 'Predictor 0: Few-Shot Set 4'].
+Scores so far: [12.85, -16.81, -53.39, 6.76, 5.3, 68.63, -48.87, -27.77, 12.93]
+Best score so far: 68.63
+========================
+
+
+===== Trial 10 / 10 =====
+LM response was truncated due to exceeding max_tokens=8192. You can inspect the latest LM interactions with `dspy.inspect_history()`. To avoid truncation, consider passing a larger max_tokens when setting up dspy.LM. You may also consider increasing the temperature (currently None)  if the reason for truncation is repetition.
+Average Metric: 0.9760954520305616 / 3 (32.5%)
+Score: 32.54 with parameters ['Predictor 0: Instruction 2', 'Predictor 0: Few-Shot Set 5'].
+Scores so far: [12.85, -16.81, -53.39, 6.76, 5.3, 68.63, -48.87, -27.77, 12.93, 32.54]
+Best score so far: 68.63
+=========================
+
+
+===== Trial 11 / 10 =====
+Average Metric: 0.8632019564435673 / 3 (28.8%)
+Score: 28.77 with parameters ['Predictor 0: Instruction 0', 'Predictor 0: Few-Shot Set 5'].
+Scores so far: [12.85, -16.81, -53.39, 6.76, 5.3, 68.63, -48.87, -27.77, 12.93, 32.54, 28.77]
+Best score so far: 68.63
+=========================
+
+
+Returning best identified program with score 68.63!
