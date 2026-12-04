@@ -101,10 +101,10 @@ def rodar() -> str:
           "Gerado por `rodar.py` (fases) e `relatorio.py`. **Não substitui a v7.** A única diferença em relação à rodada 2 oficial "
           "(21/11/2026) é a otimização MIPROv2 completa (na oficial, 7 das 10 avaliações falharam por falta de crédito na API).", "",
           "## Protocolo (igual ao oficial)", "",
-          "- **Base de conhecimento:** a do commit `08067a2` (a mesma do commit das rodadas, `edf69b8`), copiada em "
-          "`base_conhecimento_08067a2/`: nome ADFS no schema, **sem** a seção \"Invariância à escala do Google Trends\" e sem a "
-          "orientação sobre os zeros (incluídas depois, no commit `91c5817`, de 23/11/2026).",
-          "- **Validação na geração e na métrica do MIPRO:** a das rodadas oficiais (`edf69b8`): sem o teste de escala, redundância "
+          "- **Base de conhecimento:** a do commit `b5e5784` (a mesma do commit das rodadas, `91849e4`), copiada em "
+          "`base_conhecimento_b5e5784/`: nome ADFS no schema, **sem** a seção \"Invariância à escala do Google Trends\" e sem a "
+          "orientação sobre os zeros (incluídas depois, no commit `5ada2e1`, de 23/11/2026).",
+          "- **Validação na geração e na métrica do MIPRO:** a das rodadas oficiais (`91849e4`): sem o teste de escala, redundância "
           "contra as aceitas na amostra toda. A regra de escala do Trends entra na seleção do Top-10, como na v5/v6/v7.",
           "- **MIPROv2:** `auto=\"light\"`, métrica IC médio + Sharpe na descoberta (2019–2021), `anthropic/claude-sonnet-5` "
           "(max_tokens 8192, sem cache), trainset com as justificativas da Structured da rodada 2 oficial.",

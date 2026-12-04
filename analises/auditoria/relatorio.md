@@ -739,7 +739,7 @@ Faixas reais da validação (para a linha 526): τ (0, 1]; g [1, 10]; teto (0, 1
 | 536 | 21/jul/2026, 17 termos | `trends_2026-07-21.parquet` | 304 termos; 304 − 287 = 17 novos (9 códigos, 7 empresas, 1 subsetor) | bate |
 | 536 | 21/nov/2026, 41 termos | `trends_2026-11-21.parquet`; `_cache` com 41 arquivos de 21/11 | 345 termos; 345 − 304 = 41 novos (25 códigos, 16 empresas) | bate |
 | 536 | total 345 termos | `trends_2026-11-21.parquet` | 345 (141 empresa, 168 código, 30 subsetor, 6 macro); 287 + 17 + 41 = 345 | bate |
-| 538 | cinco termos recoletados em 21/nov/2026 | `data/raw/trends/ruido_entre_coletas.json` (commit `08067a2`, 21/11/2026); `data_extraction/ruido_trends.py:23` | 5 termos: Petrobras, Vale, Alpargatas, Ecorodovias, crise | bate |
+| 538 | cinco termos recoletados em 21/nov/2026 | `data/raw/trends/ruido_entre_coletas.json` (commit `b5e5784`, 21/11/2026); `data_extraction/ruido_trends.py:23` | 5 termos: Petrobras, Vale, Alpargatas, Ecorodovias, crise | bate |
 | 538 | 0,94 (Ecorodovias) | `ruido_entre_coletas.json` | 0,9371 | bate |
 | 538 | 0,998 (Petrobras) | `ruido_entre_coletas.json` | 0,9982 | bate |
 | 542 | correlação entre 0,85 e 0,98 | `regime/resultados_v2/fatores_vs_nefin.md`; recalculado | SMB 0,852; WML 0,910; HML 0,926; Mkt-Rf 0,983 (só 4 fatores) | bate (ver B2) |
