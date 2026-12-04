@@ -1,6 +1,8 @@
-# Configuração OFICIAL do ADDA (v6, congelada). Não edite este arquivo: o teste de
-# reprodução (tests/test_reproducao_v6.py) compara o backtest feito com ele contra os
-# resultados oficiais. Para testar outros valores, copie para outro arquivo e rode
+# Configuração v6 do ADDA (congelada; a OFICIAL agora é config/v7.yaml, que só troca a
+# volatilidade das views para a residual). Não edite este arquivo: ele gerou artefatos/v6
+# (os modelos que a v7 usa) e o teste de reprodução (tests/test_reproducao_v6.py) compara o
+# backtest feito com ele contra os resultados da v6. Para testar outros valores, copie
+# config/v7.yaml para outro arquivo e rode
 #   uv run python -m adda <comando> --config meu.yaml
 # Mude sempre `nome` (pasta das saídas). Para testar só parâmetros de `alocacao`
 # (g, teto, custo...) sem retreinar, acrescente `artefatos: v6` -- usa os modelos
@@ -19,6 +21,7 @@ alocacao:
   volume_minimo: 50000       # filtro de liquidez: volume financeiro do mês anterior (R$ mil, como na Economatica)
   delta_contingencia: 2.5    # aversão a risco usada quando a implícita sai <= 0; > 0
   historico_minimo_meses: 24 # meses de retorno exigidos para o ativo entrar; >= 12
+  volatilidade_views: total  # σ das views (Grinold-Kahn): total (raiz da diagonal de Σ) | residual (contra o Ibovespa)
 
 # Mudar este bloco exige retreinar (`adda train`; janelas de seleção/descoberta também `adda select`).
 treino:

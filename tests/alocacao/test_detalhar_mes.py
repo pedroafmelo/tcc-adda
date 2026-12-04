@@ -128,6 +128,24 @@ def test_parametros_mudam_o_resultado():
         assert not np.allclose(outro.reindex(base.index).values, base.values)
 
 
+def test_regime_desligado_no_omega_e_no_delta_e_igual_a_sem_regime():
+    panel = _painel()
+    retorno = covariancia.retorno_realizado(panel)
+    ibov = _ibov(panel.index.get_level_values("data").unique())
+    previsoes = _previsoes(panel)
+
+    def pesos(regime, **troca):
+        p = backtest.detalhar_mes(previsoes, panel, retorno, ibov, DATA, regime, 0.05, ParametrosAlocacao(**troca)).pesos
+        return p.sort_index().values
+
+    sem_regime, com_regime = pesos(None), pesos(1)
+    assert np.allclose(pesos(1, regime_no_omega=False, regime_no_delta=False), sem_regime, atol=1e-6)
+    for parcial in (pesos(1, regime_no_delta=False), pesos(1, regime_no_omega=False)):
+        # cada metade muda a carteira e nenhuma sozinha é o efeito inteiro
+        assert not np.allclose(parcial, sem_regime, atol=1e-6)
+        assert not np.allclose(parcial, com_regime, atol=1e-6)
+
+
 def test_tau_nao_muda_os_pesos_porque_omega_e_proporcional_a_tau():
     """Ω = τ·diag(Σ) e o prior usa (τΣ)⁻¹: τ escala as duas precisões juntas e
     cancela no posterior -- a sensibilidade a τ é nula por construção."""
@@ -162,3 +180,20 @@ def test_import_de_backtest_alternativos_nao_monta_painel(monkeypatch):
 
     monkeypatch.setattr(painel, "construir_painel", explode)
     importlib.reload(backtest_alternativos)
+
+
+def test_volatilidade_residual_encolhe_as_views_e_nao_mexe_no_bl_sem_views():
+    panel = _painel()
+    retorno = covariancia.retorno_realizado(panel)
+    ibov = _ibov(panel.index.get_level_values("data").unique())
+    previsoes = _previsoes(panel)
+    residual = ParametrosAlocacao(volatilidade_views="residual")
+
+    total = backtest.detalhar_mes(previsoes, panel, retorno, ibov, DATA, 1, 0.05)
+    outro = backtest.detalhar_mes(previsoes, panel, retorno, ibov, DATA, 1, 0.05, residual)
+
+    afastamento = lambda r: (r.views - r.pi.loc[r.views.index]).abs()
+    assert (afastamento(outro) <= afastamento(total) + 1e-12).all()  # ω <= σ: views menores ou iguais
+    assert not np.allclose(afastamento(outro), afastamento(total))
+    sem_views = backtest.detalhar_mes(None, panel, retorno, ibov, DATA, 1, 0.0, residual)
+    pd.testing.assert_series_equal(sem_views.pesos, backtest.detalhar_mes(None, panel, retorno, ibov, DATA, 1, 0.0).pesos)

@@ -11,6 +11,7 @@ from pathlib import Path
 import matplotlib
 
 matplotlib.use("Agg")
+import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
 import pandas as pd
 
@@ -19,7 +20,7 @@ from relatorio import estilo_tcc
 
 SAIDA = Path(__file__).resolve().parent / "resultados_v2"
 NEFIN_CSV = painel_mod.DATA_RAW / "others" / "nefin_factors.csv"
-FATORES = ["Mkt-Rf", "SMB", "HML", "WML"]
+FATORES = ["Mkt-Rf", "SMB", "HML", "WML", "IML"]  # o NEFIN não publica o BAB
 
 
 def _mensal(diario: pd.DataFrame) -> pd.DataFrame:
@@ -29,7 +30,7 @@ def _mensal(diario: pd.DataFrame) -> pd.DataFrame:
 
 
 def carregar_pares() -> tuple[pd.DataFrame, pd.DataFrame]:
-    """(próprio, nefin) mensais, só Mkt-Rf/SMB/HML/WML, no período em comum.
+    """(próprio, nefin) mensais, só os fatores de FATORES, no período em comum.
     O último mês da série que termina antes é descartado (pode estar parcial)."""
     bruto = pd.read_parquet(painel_mod._ultimo_arquivo(painel_mod.DATA_RAW / "fatores", "fatores_*.parquet"))
     proprio = bruto.pivot(index="data", columns="fator", values="retorno")[FATORES]
@@ -45,14 +46,18 @@ def carregar_pares() -> tuple[pd.DataFrame, pd.DataFrame]:
 
 
 def grafico_acumulado(proprio: pd.DataFrame, nefin: pd.DataFrame, caminho: Path) -> None:
-    """Painel 2x2, um fator por painel: valor de R$ 1 aplicado no fator, próprio vs NEFIN."""
+    """Um fator por painel: valor de R$ 1 aplicado no fator, próprio vs NEFIN."""
     estilo_tcc.aplicar_estilo()
-    fig, eixos = plt.subplots(2, 2, figsize=(estilo_tcc.LARGURA_TEXTO, 4.6), sharex=True)
+    fig, eixos = plt.subplots(2, 3, figsize=(estilo_tcc.LARGURA_TEXTO, 4.6), sharex=True)
     for eixo, fator in zip(eixos.flat, FATORES):
         eixo.axhline(1, color=estilo_tcc.TEXTO_SECUNDARIO, lw=0.6)
         eixo.plot((1 + proprio[fator]).cumprod(), color=estilo_tcc.SERIES[0], label="Fatores próprios")
         eixo.plot((1 + nefin[fator]).cumprod(), color=estilo_tcc.SERIES[1], ls="--", label="NEFIN")
         eixo.set_title(fator, loc="left")
+    for eixo in eixos.flat[len(FATORES):]:
+        eixo.set_visible(False)
+    eixos[0, 2].tick_params(labelbottom=True)  # sem painel embaixo dele
+    eixos[0, 0].xaxis.set_major_locator(mdates.YearLocator(4))  # três colunas: rótulo a cada 4 anos (eixo x compartilhado)
     for eixo in eixos[:, 0]:
         eixo.set_ylabel("Valor acumulado (R\\$ 1)")
     linhas, rotulos = eixos[0, 0].get_legend_handles_labels()
@@ -73,7 +78,7 @@ def grafico_heatmap(corr: pd.DataFrame, caminho: Path) -> None:
     """Correlação dos retornos mensais: próprios nas linhas, NEFIN nas colunas
     (diagonal em negrito = cada fator contra o seu par)."""
     estilo_tcc.aplicar_estilo()
-    fig, eixo = plt.subplots(figsize=(4.0, 3.3))
+    fig, eixo = plt.subplots(figsize=(4.6, 3.8))
     img = eixo.imshow(corr.values, cmap=estilo_tcc.DIVERGENTE, vmin=-1, vmax=1)
     eixo.grid(False)
     eixo.set_xticks(range(len(FATORES)), FATORES)

@@ -3,13 +3,11 @@ que devolve componentes -- testável sem navegador (tests/adda/test_dashboard.py
 
 from __future__ import annotations
 
-import hmac
 import tempfile
 from pathlib import Path
 
 import pandas as pd
 from dash import Dash, Input, Output, State, dcc, html, no_update
-from flask import Flask, Response, request
 
 from adda import alocar
 from adda.configuracao import Configuracao, ErroConfiguracao
@@ -295,7 +293,7 @@ def _layout(estado: dados.Estado) -> html.Div:
 
     return html.Div(className="pagina", children=[
         html.Header(className="topo", children=[
-            html.Div([html.H1("ADDA"), html.P("Attention Driven Dynamic Allocation · Black-Litterman com views de atenção "
+            html.Div([html.H1("ADDA"), html.P("Alternative Driven Dynamic Allocation · Black-Litterman com views de atenção "
                                               "do investidor e regime de mercado", className="subtitulo")]),
             html.Span(f"configuração {cfg.nome}" + (" · oficial" if cfg.oficial else ""), className="selo"),
         ]),
@@ -327,20 +325,3 @@ def criar_app(cfg: Configuracao, estado: dados.Estado | None = None) -> Dash:
                  State("sim-teto", "value"), State("sim-custo", "value"))(lambda *a: tela_simulacao(estado, *a))
     return app
 
-
-USUARIO = "adda"
-
-
-def proteger(server: Flask, senha: str) -> None:
-    """Exige usuário `adda` e a senha em toda rota (páginas, callbacks, PDF) via HTTP Basic.
-    Só faz sentido atrás de HTTPS (o Railway já serve assim)."""
-
-    def _exigir():
-        auth = request.authorization
-        usuario_ok = hmac.compare_digest((auth and auth.username or "").encode(), USUARIO.encode())
-        senha_ok = hmac.compare_digest((auth and auth.password or "").encode(), senha.encode())
-        if not (usuario_ok and senha_ok):
-            return Response("Senha necessária.", 401, {"WWW-Authenticate": 'Basic realm="ADDA", charset="UTF-8"'})
-        return None
-
-    server.before_request(_exigir)

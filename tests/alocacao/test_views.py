@@ -117,3 +117,13 @@ def test_views_calibradas_sem_informacao_nao_geram_view_nenhuma():
 
     constantes, *_ = _mes_com_tres_ativos([0.05, 0.05, 0.05])  # previsão sem dispersão
     assert views.views_calibradas(constantes, data, ativos, sigma, pi, ic=0.05).empty
+
+
+def test_views_calibradas_usam_a_volatilidade_informada():
+    """Com `volatilidade` (ex.: a residual), ela entra no lugar da raiz da diagonal de Σ."""
+    previsoes, data, ativos, sigma, pi = _mes_com_tres_ativos([0.10, 0.20, 0.30])  # z = -1, 0, 1
+    residual = pd.Series([0.1, 0.15, 0.2], index=ativos)
+
+    q = views.views_calibradas(previsoes, data, ativos, sigma, pi, ic=0.05, volatilidade=residual)
+
+    assert q.loc[["A", "B", "C"]].tolist() == pytest.approx([0.01 - 0.05 * 0.1, 0.01, 0.01 + 0.05 * 0.2])

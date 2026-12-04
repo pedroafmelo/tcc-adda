@@ -129,7 +129,7 @@ def atualizar(fontes: list[str], economatica_csv: str | None = None, hoje: date 
         except Exception as erro:  # uma fonte fora do ar não impede as outras
             erros.append(f"{fonte}: {erro}")
     if novos:
-        print("\nSnapshots novos -- para usá-los, copie config/v6.yaml, mude `nome` e ponha no bloco `dados`:")
+        print("\nSnapshots novos -- para usá-los, copie config/v7.yaml, mude `nome` e ponha no bloco `dados`:")
         for campo, valor in novos.items():
             print(f"  {campo}: {valor}")
     for erro in erros:

@@ -3,8 +3,8 @@ janela de avaliação do YAML, e escreve JSONs, tabelas (.md e .tex) e figuras.
 
 Os dois JSONs têm a mesma estrutura do `run_backtest.py` da pesquisa:
 `comparacao_run_backtest.json` (views calibradas) e `comparacao_sem_views.json`
-(BL sem views = referência). Com `config/v6.yaml` eles são iguais aos oficiais em
-`alocacao/resultados/versoes/v6_*` (tests/test_reproducao_v6.py).
+(BL sem views = referência). Com `config/v7.yaml` (oficial) eles são iguais aos de
+`alocacao/resultados/versoes/v7_*` (tests/test_reproducao_v7.py); com `config/v6.yaml`, aos de `v6_*`.
 
 Registros (o YAML escolhe quais rodam em `avaliacao`): para uma estratégia nova
 (ex.: o BL otimizando mínimo risco), escreva uma função `fn(ctx) -> {chave:
@@ -174,6 +174,20 @@ def rodar(cfg: Configuracao, ctx: Contexto | None = None) -> dict[str, dict]:
     return saida
 
 
+def pesos_longos(pesos_por_nome: dict[str, dict[str, pd.DataFrame]]) -> pd.DataFrame:
+    """Pesos positivos de todas as carteiras (estrategia, data, ativo, peso). O BL sem
+    views tem as mesmas chaves do BL com views: ganha o sufixo `_sem_views`."""
+    longos = [
+        pesos.stack().rename("peso").reset_index().set_axis(["data", "ativo", "peso"], axis=1)
+        .assign(estrategia=chave + ("_sem_views" if nome == "bl_sem_views" else ""))
+        for nome, grupo in pesos_por_nome.items() for chave, pesos in grupo.items()
+    ]
+    if not longos:
+        return pd.DataFrame(columns=["estrategia", "data", "ativo", "peso"])
+    tabela = pd.concat(longos)
+    return tabela[tabela["peso"] > 0][["estrategia", "data", "ativo", "peso"]]
+
+
 def escrever(cfg: Configuracao, resultado: dict, ctx: Contexto, destino: Path | None = None) -> Path:
     """Grava JSONs, pesos, tabelas e figuras em `saidas/<nome>/backtest/`."""
     from relatorio import figuras, tabelas
@@ -184,13 +198,9 @@ def escrever(cfg: Configuracao, resultado: dict, ctx: Contexto, destino: Path | 
         if doc in resultado:
             with open(destino / arquivo, "w", encoding="utf-8") as f:
                 json.dump(resultado[doc], f, ensure_ascii=False, indent=2, default=str)
-    longos = [
-        pesos.stack().rename("peso").reset_index().set_axis(["data", "ativo", "peso"], axis=1).assign(estrategia=chave)
-        for grupo in resultado["_pesos"].values() for chave, pesos in grupo.items()
-    ]
-    if longos:
-        tabela = pd.concat(longos)
-        tabela[tabela["peso"] > 0][["estrategia", "data", "ativo", "peso"]].to_csv(destino / "pesos.csv", index=False)
+    tabela = pesos_longos(resultado["_pesos"])
+    if not tabela.empty:
+        tabela.to_csv(destino / "pesos.csv", index=False)
     for nome in cfg.avaliacao["tabelas"]:
         TABELAS[nome](resultado, ctx, destino / "tabelas")
     for nome in cfg.avaliacao["figuras"]:

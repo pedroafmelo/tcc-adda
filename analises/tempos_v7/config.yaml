@@ -1,0 +1,36 @@
+# Cópia de config/v7.yaml com outro `nome` (treina em artefatos/tempos_v7, grava em saidas/tempos_v7):
+# usada só para medir o tempo do ciclo de decisão (analises/tempos_v7/rodar.py).
+
+nome: tempos_v7
+
+alocacao:
+  configuracao: combined     # carteira gerada pelo allocate: baseline | structured | dspy | combined
+  com_regime: true           # modula δ e Ω pelo regime (SJM)
+  g_regime: 2.0              # fator do regime de estresse (1 = sem efeito); faixa [1, 10]
+  tau: 0.05                  # incerteza do prior; faixa (0, 1]
+  teto_por_ativo: 0.10       # peso máximo por ativo; faixa (0, 1]
+  custo_por_perna: 0.0020    # custo de transação por perna (20 bps); faixa [0, 0,05)
+  volume_minimo: 50000       # filtro de liquidez: volume financeiro do mês anterior (R$ mil, como na Economatica)
+  delta_contingencia: 2.5    # aversão a risco usada quando a implícita sai <= 0; > 0
+  historico_minimo_meses: 24 # meses de retorno exigidos para o ativo entrar; >= 12
+  volatilidade_views: residual  # σ das views (Grinold-Kahn): residual contra o Ibovespa; total só reproduz a v6
+
+treino:
+  janela_descoberta: ["2019-01-01", "2021-12-31"]  # pontuação das features da LLM
+  janela_selecao: ["2016-01-01", "2021-12-31"]     # escolha de modelo e hiperparâmetros
+  janela_avaliacao: ["2022-01-01", "2026-05-31"]   # backtest (blocos anuais de treino/teste)
+  inicio_holdout: "2025-01-01"                     # subperíodo reportado à parte
+  fim_treino_sjm: "2021-12-01"                     # último mês usado para ajustar o regime
+
+dados:
+  economatica: economatica             # pasta em data/raw/ com os parquets da Economatica
+  trends: trends_2026-11-21.parquet    # data/raw/trends/
+  macro: "2026-07-07"                  # sufixo de data dos parquets em data/raw/macro/
+  vix: vix_2026-07-07.parquet          # data/raw/vix/
+  fatores: fatores_2026-11-21.parquet  # data/raw/fatores/
+  universo: data_extraction/universo_ibovespa.csv  # ativos (ticker, empresa, setor), relativo à raiz
+
+avaliacao:
+  estrategias: [bl, bl_sem_views, min_risk, max_ret, max_sharpe, equal_weighted, ibovespa]
+  tabelas: [configuracao, qualidade_previsoes, carteiras]
+  figuras: [retorno_acumulado, drawdown, pesos_top10]

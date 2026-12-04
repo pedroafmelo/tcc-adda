@@ -1,4 +1,4 @@
-"""Carrega e valida o YAML de configuração do ADDA (`config/v6.yaml` é o oficial).
+"""Carrega e valida o YAML de configuração do ADDA (`config/v7.yaml` é o oficial).
 
 Travas: valores absurdos (negativos, zero onde não pode, fora da faixa, janelas
 que vazariam o futuro, arquivos de dados inexistentes) viram `ErroConfiguracao`
@@ -21,7 +21,8 @@ import yaml
 from alocacao.parametros import ParametrosAlocacao
 
 RAIZ = Path(__file__).resolve().parent.parent
-CONFIG_OFICIAL = RAIZ / "config" / "v6.yaml"
+CONFIG_OFICIAL = RAIZ / "config" / "v7.yaml"
+CONFIG_V6 = RAIZ / "config" / "v6.yaml"  # congelada; a única que pode gerar artefatos/v6 (os modelos da v7)
 DATA_RAW = RAIZ / "data" / "raw"
 CONFIGURACOES = ("baseline", "structured", "dspy", "combined")
 
@@ -35,6 +36,7 @@ FAIXAS = {
     "delta_contingencia": (0, False, float("inf"), False, "> 0"),
     "historico_minimo_meses": (12, True, float("inf"), False, ">= 12 (janela mínima do Ledoit-Wolf)"),
 }
+VOLATILIDADES_VIEWS = ("total", "residual")
 JANELAS = ("janela_descoberta", "janela_selecao", "janela_avaliacao")
 
 
@@ -126,10 +128,13 @@ def _validar_alocacao(bloco: dict, erros: list[str]) -> tuple[ParametrosAlocacao
     com_regime = bloco.get("com_regime")
     if not isinstance(com_regime, bool):
         erros.append(f"alocacao.com_regime = {com_regime!r}: use true ou false")
-    if len(valores) < len(FAIXAS):
+    volatilidade = bloco.get("volatilidade_views", "total")  # opcional: YAMLs antigos seguem valendo
+    if volatilidade not in VOLATILIDADES_VIEWS:
+        erros.append(f"alocacao.volatilidade_views = {volatilidade!r}: use {' ou '.join(VOLATILIDADES_VIEWS)}")
+    if len(valores) < len(FAIXAS) or volatilidade not in VOLATILIDADES_VIEWS:
         return None, configuracao, bool(com_regime)
     valores["historico_minimo_meses"] = int(valores["historico_minimo_meses"])
-    return ParametrosAlocacao(**valores), configuracao, com_regime
+    return ParametrosAlocacao(**valores, volatilidade_views=volatilidade), configuracao, com_regime
 
 
 def _data(valor, campo: str, erros: list[str]) -> pd.Timestamp | None:

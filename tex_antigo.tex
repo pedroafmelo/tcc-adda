@@ -1,0 +1,582 @@
+
+\subsubsection{Resultados da etapa}
+
+O resultado inicial foi a criação de 60 candidatas. Destas, 55 foram geradas com o uso da Inteligência Artificial, enquanto 5 foram construídas manualmente e servem de \textit{baseline} para a avaliação da efetividade da estratégia de síntese com LLMs no enriquecimento da solução. Vale ressaltar que as 5 manuais passam por todas as áreas do painel de dados (dados de atenção, fundamentalistas e de preço e volume). O resumo do total de \textit{features} geradas ao fim da etapa se encontra abaixo, com o respectivo percentual de utilização dos dados de Google Trends.
+
+\begin{table}[H]
+\caption{Composição do pool de candidatas por tipo de dado utilizado na feature}
+\label{tab:composicao-pool}
+\centering
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Rota} & \textbf{n} & \textbf{Só Trends} & \textbf{Trends + outra fonte} & \textbf{Sem Trends} \\
+\midrule
+Structured & 33 & 15 (45\%) & 17 (52\%) & 1 (3\%) \\
+DSPy & 22 & 11 (50\%) & 7 (32\%) & 4 (18\%) \\
+\midrule
+Total (LLM) & 55 & 26 (47\%) & 24 (44\%) & 5 (9\%) \\
+\midrule
+Baseline\footnote{Conjunto fixo de 5 fatores manuais (não gerados por LLM), incluído aqui apenas como referência de comparação.} & 5 & 1 (20\%) & 0 (0\%) & 4 (80\%) \\
+\bottomrule
+\end{tabular}
+\fonte{Elaborado pelo autor.}
+\end{table}
+
+No intuito de expor o \textit{output} real da etapa, o quadro construído abaixo conta com exemplos das candidatas geradas e aprovadas, com as suas justificativas econômicas e valores dos \textit{scores} de avaliação.
+
+\begin{quadro}[H]
+\caption{Exemplo de candidata representativa por abordagem de síntese (melhor de cada rota, janela de descoberta 2019--2021)}
+\label{quadro:exemplo-por-abordagem}
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{1.6cm}p{2.6cm}Xp{1.1cm}p{1.1cm}@{}}
+\toprule
+\textbf{Abordagem} & \textbf{Feature exemplo} & \textbf{Racional econômico (justificativa)} & \textbf{IC médio} & \textbf{Sharpe} \\
+\midrule
+Baseline &
+Size (log do valor de mercado, invertido) &
+Empresas menores tendem a apresentar retorno esperado maior que empresas grandes (fator de risco SMB). &
++0,0359 & +0,9665 \\
+\addlinespace
+Structured Prompting &
+Descasamento fundamento $\times$ atenção de notícia &
+Mede o descasamento entre o crescimento real de receita e a atenção de notícia (atenção à empresa); quando o fundamento melhora sem acompanhamento proporcional da atenção, indica subreação por atenção limitada -- sinal de retorno futuro positivo à medida que o mercado "descobre" a informação com atraso. &
++0,0321 & +0,9238 \\
+\addlinespace
+DSPy/MIPRO &
+Alavancagem $\times$ choque cambial &
+Empresas mais alavancadas (dívida líquida sobre patrimônio) sofrem reprecificação de risco de crédito desproporcional diante de choques de valorização do dólar (variação do dólar) -- um canal de exposição de balanço a um fator macro, independente de atenção de busca de varejo. &
++0,0696 & +1,5215 \\
+\bottomrule
+\end{tabularx}
+\fonte{Elaborado pelo autor.}
+\end{quadro}
+
+Ainda, em uma análise mais pontual das diferenças entre as abordagens utilizadas para o processo, o quadro a seguir consolida bem o resultado das \textit{features} construídas por cada rota de síntese do ponto de vista da utilização de diferentes grupos temáticos dos dados disponíveis.
+
+\begin{quadro}[H]
+\caption{Padrão de construção predominante por rota de síntese (candidatas selecionadas, Top-10)}
+\label{quadro:temas-por-rota}
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{1.8cm}p{2.4cm}Xp{3.4cm}@{}}
+\toprule
+\textbf{Rota} & \textbf{Padrão predominante} & \textbf{Exemplo característico} & \textbf{Interpretação} \\
+\midrule
+Baseline &
+5 fatores clássicos independentes, sem processamento de atenção &
+Momentum 12m-1m (2º melhor IC do pool inteiro) vs.\ atenção bruta do Trends (pior feature da etapa de construção) &
+Fatores consagrados da literatura competem de igual para igual com as features sintetizadas; atenção sem processamento não carrega sinal por si só. \\
+\addlinespace
+Structured Prompting &
+8 de 10 selecionadas giram em torno de atenção pura do Trends &
+Aceleração da atenção ao ticker; correlação entre atenção ao setor e VIX &
+O prompt fixo ancora a instrução em "atenção antecipando fluxo", levando o modelo a convergir repetidamente para variações do mesmo tipo de ideia. \\
+\addlinespace
+DSPy/MIPRO &
+9 de 10 selecionadas combinam atenção com outra fonte de dado; só 1 é atenção pura &
+Alavancagem $\times$ choque cambial (melhor da rodada); atenção limitada aplicada a surpresa de ROE &
+A instrução otimizada pelo MIPRO pedia explicitamente para combinar sinais e evitar features de uma coluna só -- maior diversidade de canais econômicos. \\
+\addlinespace
+Combined &
+União das duas Top-10 (20 no total) &
+-- &
+Herda a diversidade do DSPy e a concentração em atenção do Structured; fica estatisticamente no meio dos dois, como esperado de uma união simples sem re-ranquear. \\
+\bottomrule
+\end{tabularx}
+\fonte{Elaborado pelo autor.}
+\end{quadro}
+
+Por fim, após o rankeamento e seleção das melhores candidatas, a distribuição das que avançaram para a etapa de modelagem de alpha, para cada abordagem utilizada, está disposta na Tabela~\ref{tab:comparacao-4-configs}.
+
+\begin{table}[H]
+\caption{Comparação das quatro configurações após filtragem e seleção Top-10 (janela de descoberta)}
+\label{tab:comparacao-4-configs}
+\centering
+\begin{tabular}{@{}lcrr@{}}
+\toprule
+\textbf{Configuração} & \textbf{Total} & \textbf{IC médio} & \textbf{Sharpe médio} \\
+\midrule
+Baseline & 5 & +0,0229 & -0,1060 \\
+Structured (Top-10) & 10 & +0,0063 & +0,4333 \\
+DSPy (Top-10) & 10 & +0,0221 & +0,7690 \\
+Combined (união) & 20 & +0,0142 & +0,6011 \\
+\bottomrule
+\end{tabular}
+\fonte{Elaborado pelo autor.}
+\end{table}
+
+
+
+No modelo original, as views são formadas a partir do julgamento do gestor. A sua formu-
+lação, porém, aceita views geradas por modelos quantitativos, desde que a previsão seja conver-
+tida em retorno esperado e acompanhada de uma medida de confiança. Grinold e Kahn (2000)
+propõem uma regra para essa conversão, em que o retorno esperado de um ativo é proporcional
+ao seu sinal padronizado, à sua volatilidade e ao coeficiente de informação (IC) do mo
+
+
+
+
+\subsection{Alocação dinâmica e construção da carteira}
+\label{sec:alocacao}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{relatorio_mensal.png}
+    \caption{Enter Caption}
+    \label{fig:placeholder}
+\end{figure}
+O último passo da \textit{pipeline} desenvolvida é a aplicação de um modelo de alocação que permite, por construção, converter os \textit{outputs} das etapas anteriores — os alphas/\textit{scores} estimados e os regimes identificados — em pesos de carteira. A escolha do modelo de Black-Litterman (BL) decorre da sua capacidade de combinar uma carteira de referência, que representa o equilíbrio ou a alocação estratégica inicial, com \textit{views} específicas sobre ativos ou combinações deles. Diferentemente de uma otimização média-variância tradicional, a técnica em questão não se restringe ao uso de retornos esperados estimados, permitindo que a magnitude dos desvios em relação à carteira de referência seja condicionada à incerteza associada às \textit{views}.
+
+Dessa forma, essa etapa consolida a solução proposta, aplicando os alphas previstos a partir dos dados de atenção não como recomendações determinísticas de compra ou venda, mas como evidências quantitativas para um modelo de alocação bem fundamentado, permitindo o seu uso para uma tomada de decisão de investimentos de forma sistemática.
+
+\subsubsection{O modelo Black-Litterman}
+
+Mesmo as mais contemporâneas discussões sobre a alocação ótima de ativos possuem, no geral, uma única base em comum: a Teoria Moderna do Portfólio proposta por Markowitz (1952). Essa técnica, a otimização média-variância, consiste na combinação do retorno esperado e do risco de uma carteira, para a determinação dos pesos ótimos para um portfólio. Entretanto, a aplicação direta desse modelo é sensível às estimativas do retorno esperado e da matriz de covariância dos ativos, na qual pequenas alterações nas estimações podem produzir concentrações excessivas ou pesos pouco intuitivos. O BL, proposto por Black e Litterman (1992), busca reduzir esse problema ao partir de uma carteira de referência e permitir que novas informações sejam incorporadas de forma gradual, conforme o grau de confiança atribuído a elas.
+
+\paragraph{Retornos de equilíbrio e otimização reversa} Em uma estrutura \textit{bayesiana}, o BL proposto no estudo original possui retornos esperados \textit{a priori} que são combinados com as expectativas dos gestores para dar origem a retornos \textit{a posteriori}. Os retornos esperados iniciais não são estimados diretamente a partir de médias históricas, mas são obtidos por meio de um processo de otimização reversa, que infere os retornos de equilíbrio implícitos nos pesos de uma carteira de referência. Esse processo parte do princípio de que os pesos dessa carteira de mercado observada contêm informação sobre os retornos esperados dos ativos, evitando o processo frequentemente instável de modelos de média-variância. Sendo \(w_t^{mkt}\) o vetor de pesos do \textit{benchmark} e \(\Sigma_t\) a matriz de covariância dos retornos dos ativos em determinada data de corte $t$, o vetor de retornos de equilíbrio é definido por:
+
+\begin{equation}
+\Pi_t = \delta \Sigma_t w_t^{mkt},
+\label{eq:retorno-equilibrio-geral}
+\end{equation}
+
+Em que \(\delta\) representa o coeficiente de aversão ao risco e o vetor $\Pi_t$ funciona como a distribuição \textit{a priori} do modelo, isto é, como a expectativa de prêmios de risco implícita na carteira de referência antes da incorporação dos sinais gerados pelo \textit{pipeline}.
+
+\paragraph{\textit{Views}, incerteza e retornos posteriores} A segunda fonte de informação do Black-Litterman é formada pelas \textit{views}, isto é, expectativas adicionais sobre o retorno futuro dos ativos ou de combinações de ativos, que podem ter origem arbitrária ou sistemática/quantitativa. Em termos gerais, são representadas por:
+
+\begin{equation}
+P_t\mu_{t+1} = Q_t + \varepsilon_t,
+\label{eq:views-gerais}
+\end{equation}
+
+Em que $\mu_{t+1}$ representa o vetor desconhecido de retornos esperados, $P_t$ é a matriz que define os ativos ou combinações de ativos envolvidos em cada \textit{view}, $Q_t$ é o vetor de expectativas e $\varepsilon_t$ simboliza o erro associado a essas expectativas.
+
+Um importante componente do modelo que ajuda a calibrar a influência das \textit{views} nas alocações é a sua incerteza, representada pela matriz $\Omega_t$. Quanto maior a incerteza atribuída a determinada expectativa, menor é a sua influência sobre os retornos posteriores, uma característica essencialmente importante no presente trabalho, pois garante uma estrutura de controle de risco das previsões quantitativas geradas.
+
+A combinação entre os retornos de equilíbrio e as \textit{views} produz o vetor de retornos a posteriori do modelo:
+
+\begin{equation}
+\mu_t^{BL} =
+\left[
+(\tau\Sigma_t)^{-1} +
+P_t^{\top}\Omega_t^{-1}P_t
+\right]^{-1}
+\left[
+(\tau\Sigma_t)^{-1}\Pi_t +
+P_t^{\top}\Omega_t^{-1}Q_t
+\right],
+\label{eq:posterior-bl-geral}
+\end{equation}
+
+em que $\tau$ representa a escala de incerteza associada ao \textit{prior}. O retorno posterior ($\mu_t^{BL}$) pode ser interpretado como a média ponderada entre a expectativa implícita na carteira de referência e as informações adicionais expressas pelas visões.
+
+\paragraph{Otimização média-variância dos pesos}
+
+Após a obtenção dos retornos posteriores, o modelo utiliza uma etapa de otimização média-variância para definir os pesos da carteira. Formalmente, o problema pode ser definido por:
+
+\begin{equation}
+w_t^{*} =
+\arg\max_{w_t}
+\left[
+w_t^{\top}\mu_t^{BL}
+-
+\frac{\delta_t}{2}
+w_t^{\top}\Sigma_t^{post}w_t
+\right],
+\label{eq:otimizacao-media-variancia-geral}
+\end{equation}
+
+em que \(w_t\) representa o vetor de pesos da carteira e \(\Sigma_t^{post}\) representa a matriz de risco utilizada após a incorporação da incerteza associada às expectativas posteriores. O primeiro termo do problema representa o retorno esperado da carteira, enquanto o segundo penaliza a exposição ao risco, configurando portanto uma função utilidade.
+
+Ou seja, o BL não substitui a otimização média-variância, mas fornece estimativas de retorno mais estruturadas para essa etapa. A carteira final resulta da combinação entre a alocação de referência, as expectativas adicionadas, a incerteza das \textit{views} e as restrições práticas de investimento.
+
+\subsubsection{Aplicação do modelo à \textit{pipeline}}
+
+O modelo definido foi considerado apropriado para a aplicação na solução desenvolvida, com algumas adaptações pontuais para uma melhor adequação ao problema proposto. Em razão das adaptações realizadas e de algumas especificidades relevantes ao estudo, o processo de incorporação do modelo à \textit{pipeline} é descrito de forma detalhada nesta subseção.
+
+\paragraph{Universo investível e carteira de referência.}
+
+A \textit{pipeline} desenvolvida aplica o modelo dinâmico em uma periodicidade mensal onde, em cada mês de rebalanceamento, o universo investível é constituído de todas as ações que passaram pela etapa de modelagem das \textit{views}. Ou seja, os pesos são distribuídos entre os ativos que compõem o Índice Ibovespa daquele mês e que possuíam, no mínimo, 24 meses de histórico de retornos anteriores ao período de corte. Esse critério busca assegurar uma quantidade suficiente de observações para a estimação da matriz de covariância representativa, evitando que ativos recém-listados em bolsa sejam utilizados na estratégia. 
+
+Além disso, o mesmo critério de liquidez aplicado na fase preditiva é também utilizado nesta etapa, onde o retorno de um ativo $i$ em um mês $t$, oriundo do seu preço em um mês $t-1$, cujo volume financeiro negociado soma menos de cinquenta milhões de reais, é excluído da amostra. Depois dos filtros realizados, os pesos do Ibovespa são restritos aos ativos elegíveis e passam por um processo de renormalização, formando o vetor $w_t^{mkt}$ usado como carteira de referência.
+
+\paragraph{Cálculo do \textit{prior} de equilíbrio.}
+
+A matriz de covariância $\Sigma_t$ é estimada com base nos retornos históricos disponíveis até o momento de formação da carteira, sem utilização de informações futuras. O coeficiente de aversão ao risco $\delta$ é calculado mensalmente por meio da relação entre o prêmio de risco histórico do IBOV e sua variância:
+
+\begin{equation}
+\delta_t =
+\frac{
+\overline{r}^{IBOV}_t -
+\overline{r}^{CDI}_t
+}{
+\sigma_{IBOV,t}^{2}
+}.
+\label{eq:aversao-risco-delta}
+\end{equation}
+
+Em períodos nos quais a estimativa resulta em valor não positivo, é adotado o valor de contingência $\delta_t = 2{,}5$. Tal procedimento evita que uma estimativa negativa da aversão a risco, comum no contexto brasileiro em função das altas taxas básicas de juros, gere uma solução economicamente inconsistente na etapa de otimização. Com os parâmetros necessários para o cálculo do \textit{prior} de equilíbrio estimados, este pode ser obtido por:
+
+\begin{equation}
+\Pi_t = \delta_t\Sigma_t w_t^{mkt}.
+\label{eq:prior-equilibrio-aplicado}
+\end{equation}
+
+\paragraph{Incorporação dos sinais preditivos e dos regimes de mercado.}
+
+Nessa subseção, é detalhada a forma como os \textit{outputs} das etapas anteriores entram na esteira de alocação, sem apresentar ainda a sua utilização nos cálculos do modelo.
+Os modelos preditivos estimados na etapa de modelagem das \textit{views} produzem \textit{scores} mensais para os ativos do universo investível. Tais métricas são interpretadas como previsões de retorno excedente sobre o IBOV e compõem o vetor $Q_t$ utilizado como fonte de informação adicional no modelo BL, para cálculo do \textit{posterior}. As previsões são então filtradas para que apenas os ativos elegíveis no mês de rebalanceamento sejam considerados, garantindo que vetores tenham dimensões compatíveis com o restante dessa etapa.
+
+O módulo de identificação de regimes é incorporado como mecanismo de controle de risco. Em meses classificados como calmos, utiliza-se o fator de regime igual a $1{,}0$, enquanto em meses classificados como turbulentos, utiliza-se o valor $2{,}0$ para este fator. Estes valores, até o momento sem grande significado, serão utilizados na elevação da incerteza das \textit{views} e no aumento da aversão ao risco empregada na otimização, o que torna a carteira proposta mais próxima da de referência. Os valores para os fatores foram definidos de forma arbitrária pelo pesquisador, e cabe um teste mais robusto na seção futura de avaliação da solução e testes de robustez.
+
+\paragraph{Construção das \textit{views}.}
+
+Na implementação atual, cada ativo elegível recebe uma \textit{view} individual. Tal especificação equivale à adoção de uma matriz de seleção identidade que atrela cada visão ao seu ativo, \(P_t = I_{N_t}\), em que \(N_t\) representa o número de ativos elegíveis no período. Dessa forma, o vetor \(Q_t\) contém diretamente os \textit{scores} preditivos associados aos ativos:
+
+\begin{equation}
+Q_t =
+\left(
+\widehat{\alpha}_{1,t+1},
+\widehat{\alpha}_{2,t+1},
+\ldots,
+\widehat{\alpha}_{N_t,t+1}
+\right)^{\top}.
+\label{eq:vetor-views-aplicado}
+\end{equation}
+
+Já a incerteza inicial das projeções é representada por uma matriz diagonal proporcional à variância histórica de cada ativo, formalizada abaixo:
+
+\begin{equation}
+\Omega_t =
+\tau\operatorname{diag}(\Sigma_t),
+\label{eq:incerteza-inicial-omega}
+\end{equation}
+
+em que $\tau=0{,}05$ representa a escala de incerteza associada ao \textit{prior}. Como descrito anteriormente, a matriz $\Omega_t$ é calibrada pelo fator de regime $g_t$:
+
+\begin{equation}
+\Omega_t^{reg} = g_t\Omega_t,
+\label{eq:incerteza-regime}
+\end{equation}
+
+com \(g_t=1{,}0\) em períodos calmos e \(g_t=2{,}0\) em períodos de
+estresse.
+
+\paragraph{Retornos posteriores e risco total.} Considerando a especificação $P_t = I_{N_t}$, esta etapa realiza dois cálculos a serem utilizados no processo de otimização das alocações: a determinação da incerteza e dos retornos posteriores, formalizados nas equações abaixo:
+
+\begin{equation}
+M_t =
+\left[
+(\tau\Sigma_t)^{-1}
++
+(\Omega_t^{reg})^{-1}
+\right]^{-1},
+\label{eq:matriz-incerteza-posterior}
+\end{equation}
+
+\begin{equation}
+\mu_t^{BL} =
+M_t
+\left[
+(\tau\Sigma_t)^{-1}\Pi_t
++
+(\Omega_t^{reg})^{-1}Q_t
+\right].
+\label{eq:retorno-posterior-aplicado}
+\end{equation}
+
+Assim, a matriz de risco utilizada na otimização é definida como:
+
+\begin{equation}
+\Sigma_t^{total} = \Sigma_t + M_t.
+\label{eq:matriz-risco-total}
+\end{equation}
+
+A inclusão de $M_t$ procura incorporar à matriz de covariância a incerteza residual associada à estimação dos retornos posteriores, evitando que a otimização trate as previsões combinadas como parâmetros conhecidos com certeza.
+
+\paragraph{Decisões de implementação e oportunidades de melhoria}
+
+A implementação atual privilegia uma formulação operacionalmente simples, em que todos os ativos elegíveis recebem \textit{views} individuais e a incerteza é determinada principalmente pela volatilidade histórica dos ativos e pelo regime de mercado. Essa escolha permite integrar a \textit{pipeline} preditiva ao Black-Litterman de forma direta e reproduzível.
+
+Entretanto, existem alguns pontos a serem aperfeiçoados. Primeiramente, versões futuras devem incorporar medidas individualizadas de confiança nas visões, considerando métricas de desempenho recente dos modelos, magnitude dos \textit{scores} e estabilidade temporal dos sinais. Em um segundo momento, como os modelos preditivos são treinados para estimar retornos excedentes em relação ao Ibovespa, uma extensão metodológica consiste em formular explicitamente \textit{views} relativas ao \textit{benchmark} por meio de uma matriz $P_t \neq I_t$, que represente a diferença entre a exposição a cada ativo e a exposição da carteira de referência. Essa adaptação pode ampliar a harmonia entre a variável-alvo do modelo preditivo e a formulação das expectativas no BL. 
+
+\newpage
+
+\subsection{Construção da carteira}
+
+As saídas do modelo de alocação disponíveis até o momento são utilizadas na etapa final de otimização média-variância. Os retornos posteriores ($\mu_t^{BL}$), a matriz de risco total ($\Sigma_t^{total}$) e o fator de regime ($g_t$) compõem o problema final. A aversão ao risco que controla a exposição ao risco é ponderada pelo fator:
+
+\begin{equation}
+\delta_t^{reg} = g_t\delta_t.
+\label{eq:aversao-risco-regime}
+\end{equation}
+
+Com isso, os pesos finais são obtidos pela solução da seguinte formulação matemática:
+
+\begin{equation}
+w_t^{*} =
+\arg\max_{w_t}
+\left[
+w_t^{\top}\mu_t^{BL}
+-
+\frac{\delta_t^{reg}}{2}
+w_t^{\top}\Sigma_t^{total}w_t
+\right],
+\label{eq:otimizacao-pesos-finais}
+\end{equation}
+
+sujeito a:
+
+\begin{equation}
+\sum_{i=1}^{N_t}w_{i,t}=1,
+\label{eq:restricao-soma-pesos}
+\end{equation}
+
+\begin{equation}
+0 \leq w_{i,t}\leq 0{,}10,
+\qquad
+\forall i \in \{1,\ldots,N_t\}.
+\label{eq:restricao-limites-pesos}
+\end{equation}
+
+Postas as restrições, a carteira resultante desta etapa é \textit{long-only}, inteiramente investida e limitada a uma exposição máxima de 10\% por ativo. O teto de concentração busca reduzir a sensibilidade da otimização média-variância a erros de estimação, evitando alocações excessivamente altas em poucos ativos. Para versões futuras, consideram-se mudanças também na fase de alocação final. A primeira delas é a restrição da alocação final a apenas um grupo seleto de ativos, por exemplo, os que possuem os 10 maiores \textit{scores} preditivos. A segunda delas é a inclusão da possibilidade do uso de uma carteira \textit{long-short} na pipeline, onde os ativos com os maiores valores de retorno excedente previstos são comprados, enquanto os com os menores são vendidos.
+
+Os pesos $w_t^{*}$ simbolizam o vetor ótimo de pesos a ser utilizado como referência para a alocação no mês em questão, com o retorno sendo medido portanto pela média ponderada dos retornos dos ativos que a compõem no mês subsequente.
+
+\subsubsection{Resultados da etapa}
+
+Essa seção apresenta os resultados da última etapa de desenvolvimento da solução proposta, que integra os modelos preditivos, a identificação de regimes e a alocação Black-Litterman. Por se tratar de uma estratégia de alocação de ativos, o \textit{output} dessa etapa consiste nos vetores de pesos otimizados na determinada data de corte. Para a avaliação da consistência da etapa, isto é, verificar se elas atendem às restrições e se são sensíveis às alterações dos sinais preditivos e dos regimes de mercado dos pesos determinados, essa seção contempla a evolução dos pesos da carteira, a diferença em relação aos pesos do Ibovespa, o número de ativos elegíveis, o grau de concentração, o giro mensal e a frequência dos regimes identificados. 
+
+Ainda, como avaliação econômica e de viabilidade da solução, serão averiguadas métricas de retorno e risco, bem como a comparação com \textit{benchmarks}. A comparação com outras estratégias de alocação e a atribuição de performance por fatores de risco será realizada na etapa de avaliação da solução.
+
+Vale ressaltar que, para a avaliação dos resultados, a etapa de alocação foi executada e avaliada ao longo dos 36 meses da janela de apuração da \textit{pipeline}, com as 4 combinações de modelos selecionados na modelagem das \textit{views}:
+
+\begin{table}[htbp]
+\centering
+\caption{Combinações de modelo e configuração de síntese de \textit{features} usados na avaliação}
+\begin{tabular}{llll}
+\toprule
+Configuração & Modelo & Versão \\
+\midrule
+Baseline    & Random Forest & De fábrica \\
+Structured  & Random Forest & De fábrica \\
+DSPy        & LSTM          & Otimizado \\
+Combined    & XGBoost       & Otimizado \\
+\bottomrule
+\end{tabular}
+\fonte{Elaborado pelo autor.}
+\end{table}
+
+Diante disso, as análises mais pontuais são realizadas sempre com a combinação \textit{Combined + XGboost, com influência de regime}
+
+\paragraph{Avaliação operacional.} O conjunto de resultados avaliados nessa seção respondem a algumas principais perguntas:
+\begin{itemize}
+    \item O modelo de alocação é sensível às \textit{views} que são incorporadas nele?
+    \item O método responde aos diferentes regimes econômicos inserido nele?
+    \item A técnica atende às restrições propostas e é viável?
+\end{itemize}
+
+De início, cabe uma análise dos filtros imposto ao universo de ativos:
+
+\begin{table}[htbp]
+\centering
+\caption{Ativos elegíveis por mês na otimização, janela de avaliação (36 meses)}
+\begin{tabular}{lc}
+\toprule
+Estatística & Valor \\
+\midrule
+Média & 84,50 \\
+Mínimo & 81 \\
+Máximo & 87 \\
+Desvio-padrão & 1,44 \\
+\bottomrule
+\end{tabular}
+\fonte{Elaborado pelo autor.}
+\end{table}
+
+A tabela mostra que a exclusão de ativos por não possuírem um histórico de 24 meses de retorno não nulos e o filtro de liquidez cumpre bem o seu papel de remoção de observações pontuais que causavam problemas nas estimações, podendo ser inclusive inconsistências nos dados.
+
+A próxima discussão envolve a influência dos regimes identificados pelo SJM:
+
+\begin{table}[H]
+\centering
+\caption{Meses no regime e confiança média das views (Combined, com regime; mesma métrica vale para as outras 3 configs, pois $\Sigma$ é compartilhada)}
+\begin{tabular}{lccc}
+\toprule
+Regime & Nº de meses & $\Omega$ médio & Confiança média (1/$\Omega$) \\
+\midrule
+Calmo (0)     & 25 & 0,000740 & 2023,59 \\
+Estresse (1)  & 11 & 0,001544 & 1000,39 \\
+\bottomrule
+\end{tabular}
+\fonte{Elaborado pelo autor.}
+\end{table}
+
+A tabela mostra que a ponderação da confiança por regimes de estresse está sendo aplicada no modelo da forma esperada, com o estado calmo permitindo uma confiança maior nas expectativas de entrada, e o oposto para o estado turbulento.
+
+O gráfico abaixo mostra a evolução do peso dos 10 ativos com maior peso médio na janela de avaliação:
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar stacked,
+    bar width=5pt,
+    width=\textwidth, height=6.5cm,
+    ylabel={Peso na carteira},
+    ymin=0, ymax=1,
+    symbolic x coords={2022-01,2022-02,2022-03,2022-04,2022-05,2022-06,2022-07,2022-08,2022-09,2022-10,2022-11,2022-12,2023-01,2023-02,2023-03,2023-04,2023-05,2023-06,2023-07,2023-08,2023-09,2023-10,2023-11,2023-12,2024-01,2024-02,2024-03,2024-04,2024-05,2024-06,2024-07,2024-08,2024-09,2024-10,2024-11,2024-12},
+    xtick={2022-01,2022-04,2022-07,2022-10,2023-01,2023-04,2023-07,2023-10,2024-01,2024-04,2024-07,2024-10},
+    x tick label style={rotate=60, anchor=east, font=\tiny},
+    legend style={at={(0.5,-0.32)}, anchor=north, legend columns=4, font=\tiny},
+    legend cell align=left,
+    axis on top,
+]
+\addplot+[] coordinates {(2022-01,0.1000) (2022-02,0.1000) (2022-03,0.1000) (2022-04,0.0000) (2022-05,0.1000) (2022-06,0.0000) (2022-07,0.1000) (2022-08,0.1000) (2022-09,0.1000) (2022-10,0.1000) (2022-11,0.1000) (2022-12,0.1000) (2023-01,0.0280) (2023-02,0.0000) (2023-03,0.0087) (2023-04,0.1000) (2023-05,0.0000) (2023-06,0.0000) (2023-07,0.0000) (2023-08,0.1000) (2023-09,0.1000) (2023-10,0.0000) (2023-11,0.0996) (2023-12,0.0000) (2024-01,0.0000) (2024-02,0.0000) (2024-03,0.0000) (2024-04,0.0000) (2024-05,0.0000) (2024-06,0.0761) (2024-07,0.0547) (2024-08,0.0000) (2024-09,0.1000) (2024-10,0.0000) (2024-11,0.0000) (2024-12,0.0000)};
+\addplot+[] coordinates {(2022-01,0.1000) (2022-02,0.0000) (2022-03,0.0000) (2022-04,0.0000) (2022-05,0.0000) (2022-06,0.0000) (2022-07,0.0000) (2022-08,0.0000) (2022-09,0.0000) (2022-10,0.0000) (2022-11,0.0000) (2022-12,0.0000) (2023-01,0.0000) (2023-02,0.1000) (2023-03,0.0965) (2023-04,0.1000) (2023-05,0.1000) (2023-06,0.1000) (2023-07,0.0000) (2023-08,0.0000) (2023-09,0.0000) (2023-10,0.0000) (2023-11,0.1000) (2023-12,0.1000) (2024-01,0.0866) (2024-02,0.0000) (2024-03,0.1000) (2024-04,0.1000) (2024-05,0.1000) (2024-06,0.0000) (2024-07,0.0000) (2024-08,0.0000) (2024-09,0.1000) (2024-10,0.0000) (2024-11,0.1000) (2024-12,0.1000)};
+\addplot+[] coordinates {(2022-01,0.0066) (2022-02,0.0820) (2022-03,0.0000) (2022-04,0.0303) (2022-05,0.0000) (2022-06,0.1000) (2022-07,0.1000) (2022-08,0.1000) (2022-09,0.1000) (2022-10,0.0000) (2022-11,0.1000) (2022-12,0.0000) (2023-01,0.0000) (2023-02,0.0000) (2023-03,0.0000) (2023-04,0.0000) (2023-05,0.0000) (2023-06,0.0000) (2023-07,0.0534) (2023-08,0.1000) (2023-09,0.1000) (2023-10,0.1000) (2023-11,0.0000) (2023-12,0.0000) (2024-01,0.0000) (2024-02,0.0000) (2024-03,0.0000) (2024-04,0.1000) (2024-05,0.0000) (2024-06,0.0000) (2024-07,0.0000) (2024-08,0.1000) (2024-09,0.0000) (2024-10,0.1000) (2024-11,0.0000) (2024-12,0.0000)};
+\addplot+[] coordinates {(2022-01,0.0000) (2022-02,0.0577) (2022-03,0.0138) (2022-04,0.1000) (2022-05,0.1000) (2022-06,0.1000) (2022-07,0.1000) (2022-08,0.0961) (2022-09,0.1000) (2022-10,0.0000) (2022-11,0.0020) (2022-12,0.0000) (2023-01,0.0000) (2023-02,0.0000) (2023-03,0.0000) (2023-04,0.0000) (2023-05,0.0000) (2023-06,0.0000) (2023-07,0.1000) (2023-08,0.0000) (2023-09,0.1000) (2023-10,0.1000) (2023-11,0.0000) (2023-12,0.0000) (2024-01,0.0000) (2024-02,0.0000) (2024-03,0.0000) (2024-04,0.0000) (2024-05,0.0000) (2024-06,0.0000) (2024-07,0.1000) (2024-08,0.1000) (2024-09,0.0000) (2024-10,0.1000) (2024-11,0.0000) (2024-12,0.0000)};
+\addplot+[] coordinates {(2022-01,0.0000) (2022-02,0.0000) (2022-03,0.0000) (2022-04,0.0000) (2022-05,0.0000) (2022-06,0.0000) (2022-07,0.0000) (2022-08,0.0000) (2022-09,0.0000) (2022-10,0.1000) (2022-11,0.0000) (2022-12,0.1000) (2023-01,0.0000) (2023-02,0.1000) (2023-03,0.0000) (2023-04,0.0000) (2023-05,0.0302) (2023-06,0.0736) (2023-07,0.0000) (2023-08,0.0052) (2023-09,0.0000) (2023-10,0.0000) (2023-11,0.1000) (2023-12,0.1000) (2024-01,0.0000) (2024-02,0.1000) (2024-03,0.1000) (2024-04,0.1000) (2024-05,0.0000) (2024-06,0.1000) (2024-07,0.0000) (2024-08,0.0000) (2024-09,0.1000) (2024-10,0.0000) (2024-11,0.0000) (2024-12,0.1000)};
+\addplot+[] coordinates {(2022-01,0.0000) (2022-02,0.0000) (2022-03,0.0000) (2022-04,0.0000) (2022-05,0.0000) (2022-06,0.0000) (2022-07,0.0000) (2022-08,0.0000) (2022-09,0.0000) (2022-10,0.0000) (2022-11,0.0373) (2022-12,0.0000) (2023-01,0.0000) (2023-02,0.0000) (2023-03,0.0000) (2023-04,0.0000) (2023-05,0.0000) (2023-06,0.0602) (2023-07,0.0000) (2023-08,0.1000) (2023-09,0.0000) (2023-10,0.0000) (2023-11,0.0000) (2023-12,0.0000) (2024-01,0.0280) (2024-02,0.1000) (2024-03,0.1000) (2024-04,0.0000) (2024-05,0.0000) (2024-06,0.1000) (2024-07,0.1000) (2024-08,0.0000) (2024-09,0.0511) (2024-10,0.0722) (2024-11,0.1000) (2024-12,0.1000)};
+\addplot+[] coordinates {(2022-01,0.0266) (2022-02,0.0000) (2022-03,0.1000) (2022-04,0.0000) (2022-05,0.1000) (2022-06,0.0000) (2022-07,0.0000) (2022-08,0.0000) (2022-09,0.0000) (2022-10,0.1000) (2022-11,0.0000) (2022-12,0.1000) (2023-01,0.0279) (2023-02,0.0000) (2023-03,0.1000) (2023-04,0.1000) (2023-05,0.0000) (2023-06,0.0000) (2023-07,0.0579) (2023-08,0.1000) (2023-09,0.0000) (2023-10,0.0000) (2023-11,0.0000) (2023-12,0.0000) (2024-01,0.0000) (2024-02,0.0000) (2024-03,0.0000) (2024-04,0.1000) (2024-05,0.0000) (2024-06,0.0000) (2024-07,0.0000) (2024-08,0.0000) (2024-09,0.0000) (2024-10,0.0000) (2024-11,0.0000) (2024-12,0.0352)};
+\addplot+[] coordinates {(2022-01,0.0000) (2022-02,0.0254) (2022-03,0.0000) (2022-04,0.0483) (2022-05,0.0000) (2022-06,0.0929) (2022-07,0.1000) (2022-08,0.0985) (2022-09,0.0834) (2022-10,0.0384) (2022-11,0.0000) (2022-12,0.0000) (2023-01,0.0000) (2023-02,0.0000) (2023-03,0.0000) (2023-04,0.0000) (2023-05,0.0000) (2023-06,0.0000) (2023-07,0.1000) (2023-08,0.0587) (2023-09,0.0000) (2023-10,0.0994) (2023-11,0.0000) (2023-12,0.0000) (2024-01,0.0000) (2024-02,0.0000) (2024-03,0.0000) (2024-04,0.0000) (2024-05,0.0000) (2024-06,0.0000) (2024-07,0.1000) (2024-08,0.0000) (2024-09,0.0000) (2024-10,0.1000) (2024-11,0.0000) (2024-12,0.0000)};
+\addplot+[] coordinates {(2022-01,0.0000) (2022-02,0.0000) (2022-03,0.0000) (2022-04,0.0000) (2022-05,0.0000) (2022-06,0.0000) (2022-07,0.0000) (2022-08,0.0000) (2022-09,0.0000) (2022-10,0.0000) (2022-11,0.0000) (2022-12,0.0000) (2023-01,0.0000) (2023-02,0.1000) (2023-03,0.0000) (2023-04,0.1000) (2023-05,0.1000) (2023-06,0.1000) (2023-07,0.0000) (2023-08,0.0000) (2023-09,0.0000) (2023-10,0.0000) (2023-11,0.0000) (2023-12,0.0129) (2024-01,0.0719) (2024-02,0.0000) (2024-03,0.0000) (2024-04,0.0000) (2024-05,0.0812) (2024-06,0.1000) (2024-07,0.0000) (2024-08,0.0000) (2024-09,0.0672) (2024-10,0.0000) (2024-11,0.1000) (2024-12,0.1000)};
+\addplot+[] coordinates {(2022-01,0.0000) (2022-02,0.1000) (2022-03,0.0000) (2022-04,0.0925) (2022-05,0.0000) (2022-06,0.0865) (2022-07,0.0000) (2022-08,0.1000) (2022-09,0.0056) (2022-10,0.0000) (2022-11,0.0000) (2022-12,0.0000) (2023-01,0.0000) (2023-02,0.0000) (2023-03,0.0000) (2023-04,0.0000) (2023-05,0.0000) (2023-06,0.0000) (2023-07,0.1000) (2023-08,0.0000) (2023-09,0.1000) (2023-10,0.0918) (2023-11,0.0000) (2023-12,0.0000) (2024-01,0.0000) (2024-02,0.0000) (2024-03,0.0000) (2024-04,0.0000) (2024-05,0.0000) (2024-06,0.0000) (2024-07,0.1000) (2024-08,0.0000) (2024-09,0.0000) (2024-10,0.1000) (2024-11,0.0000) (2024-12,0.0000)};
+\addplot+[fill=gray!30] coordinates {(2022-01,0.7668) (2022-02,0.6349) (2022-03,0.7862) (2022-04,0.7288) (2022-05,0.7000) (2022-06,0.6207) (2022-07,0.6000) (2022-08,0.5054) (2022-09,0.6110) (2022-10,0.6616) (2022-11,0.7607) (2022-12,0.7000) (2023-01,0.9441) (2023-02,0.7000) (2023-03,0.7947) (2023-04,0.6000) (2023-05,0.7698) (2023-06,0.6663) (2023-07,0.5887) (2023-08,0.5361) (2023-09,0.6000) (2023-10,0.6088) (2023-11,0.7004) (2023-12,0.7871) (2024-01,0.8136) (2024-02,0.8000) (2024-03,0.7000) (2024-04,0.6000) (2024-05,0.8188) (2024-06,0.6239) (2024-07,0.5453) (2024-08,0.8000) (2024-09,0.5817) (2024-10,0.5278) (2024-11,0.7000) (2024-12,0.5648)};
+\legend{VIVT3,VBBR3,BEEF3,EMBJ3,BBSE3,JBSS3,RAIL3,MBRF3,LWSA3,BRFS3,Outros}
+\end{axis}
+\end{tikzpicture}
+\caption{Evolução mensal dos pesos da carteira (\textit{Combined}, com modulação de regime), Top 10 ativos por peso médio na janela 2022-2024.}
+\fonte{Elaborado pelo autor.}
+\end{figure}
+
+Visualmente, nota-se uma significante variação nos pesos ao longo do tempo, o que prova que os pesos estão sendo alterados ao longo das datas de construção de carteira, apesar de demonstrar um provável \textit{turnover} elevado. Ainda, os \textit{top} 10 ativos da carteira correspondem a, em média, um total de $32{,}09\%$ do peso da carteira ao longo dos 36 meses, com um desvio padrão de $10,24$ pontos percentuais.
+
+A exposição setorial média na janela de avaliação expõe a concentração do modelo nos 10 setores com maior média de pesos e está detalhada na tabela abaixo:
+
+\begin{table}[H]
+\centering
+\caption{Exposição setorial média, 2022-2024}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Setor & Baseline & Structured & DSPy & Combined & Equal-weighted \\
+\midrule
+Energia elétrica                    & 15,10\% & 7,42\%  & 10,65\% & 11,53\% & 13,02\% \\
+Petróleo, gás e biocombustíveis     & 4,65\%  & 10,66\% & 10,54\% & 10,47\% & 8,44\%  \\
+Alimentos processados               & 5,38\%  & 9,91\%  & 7,25\%  & 12,02\% & 5,65\%  \\
+Previdência e seguros               & 9,39\%  & 8,00\%  & 7,28\%  & 6,45\%  & 2,76\%  \\
+Comércio                            & 3,17\%  & 7,56\%  & 10,93\% & 5,92\%  & 6,21\%  \\
+Telecomunicações                    & 9,44\%  & 6,09\%  & 6,01\%  & 6,41\%  & 2,37\%  \\
+Comércio e distribuição             & 5,07\%  & 4,16\%  & 5,94\%  & 5,05\%  & 5,32\%  \\
+Transporte                          & 5,58\%  & 3,06\%  & 6,95\%  & 4,74\%  & 5,01\%  \\
+Intermediários financeiros          & 1,85\%  & 4,69\%  & 5,56\%  & 3,78\%  & 7,77\%  \\
+Madeira e papel                     & 7,83\%  & 2,93\%  & 5,03\%  & 2,86\%  & 3,39\%  \\
+\midrule
+Outros (19 setores)                 & 32,55\% & 35,52\% & 23,86\% & 30,76\% & 40,07\% \\
+\bottomrule
+\end{tabular}}
+\fonte{Elaborado pelo autor.}
+\end{table}
+
+Os números refletem boa distribuição de alocação, controlada em partes pelas restrições de peso máximo impostas. Apesar da difusão, há um certo predomínio nos setores de \textit{Utilities} e fontes energéticas, algo esperado devido à alta concentração destes setores na carteira de referência.
+
+
+O \textit{turnover} mede o quanto de capital precisou ser realocado de um mês para o outro. Um \textit{turnover} alto pode tornar uma estratégia extremamente custosa e difícil de ser aplicada por investidores comuns. A tabela abaixo detalha os números do modelo:
+
+\begin{table}[H]
+\centering
+\caption{Turnover e concentração da carteira, 2022-2024 (média (mín-máx), quando aplicável)}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Config & Turnover médio\textsuperscript{1} & Peso máx./mês & HHI médio & $N_{ef}$ médio & Top-5 médio \\
+\midrule
+Baseline        & 44,88\% & 10,00\% (constante) & 0,0857 (0,0768--0,1000) & 11,72 (10,0--13,0) & 49,93\% (48,9\%--50,0\%) \\
+Structured      & 60,96\% & 10,00\% (constante) & 0,0861 (0,0676--0,1000) & 11,75 (10,0--14,8) & 49,50\% (46,7\%--50,0\%) \\
+DSPy            & 62,65\% & 10,00\% (constante) & 0,0917 (0,0837--0,1000) & 10,92 (10,0--12,0) & 50,00\% (49,9\%--50,0\%) \\
+Combined        & 69,12\% & 10,00\% (constante) & 0,0885 (0,0792--0,1000) & 11,34 (10,0--12,6) & 49,97\% (49,0\%--50,0\%) \\
+Equal-weighted  & 1,08\%  & 1,18\% (1,15\%--1,23\%) & 0,0118 (0,0115--0,0123) & 84,50 (81,0--87,0) & 5,92\% (5,75\%--6,17\%) \\
+\bottomrule
+\end{tabular}}
+\fonte{Elaborado pelo autor.}
+\end{table}
+\footnotetext{\textsuperscript{1}Turnover de uma perna: $\frac{1}{2}\sum_i|w_{i,t}-w_{i,t-1}|$, média sobre os 36 meses.}
+
+O resultado de todas as combinações é extremamente elevado, um problema conhecido dos modelos de alocação com base na otimização média-variância. Em uma análise mais palpável, caso a reciclagem fosse constante na configuração \textit{Combined}, os ativos permaneceriam em média $1/0{,}69 = 1{,}4$ meses em carteira. 
+
+Os valores médios do Índice de Herfindahl-Hirschman ($HHI$) médio e do número efeito de ativos ($N_{ef}$) médio são mais duas medidas de concentração. O $HHI$ das estratégias, de forma absoluta, não é grande, tendo em vista que pode ir de $1/N$ até 1, mas ainda pode ser, no caso do \textit{Combined}, por exemplo, mais de 7 vezes maior que na estratégia \textit{equal-weighted}. O $N_ef$ é o inverso do $HHI$, podendo ser interpretado a partir de uma pergunta: Quantos ativos, com pesos iguais, resultariam na concentração desse HHI? Os resultados mostram, mais uma vez, uma diferença substancialmente grande para a carteira igualmente ponderada. 
+
+Por último, o Top-5 médio mostra que, em média, os top 5 ativos são limitados pela restrição de $10\%$ de peso máximo.
+
+A análise da tabela abaixo permite visualizar de forma mais detalhada os resultados do modelo em determinado mês:
+
+\begin{table}[H]
+\centering
+\caption{Estudo de caso: alocação de setembro/2022 (Combined, com regime de estresse)}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+Ativo & Peso benchmark\textsuperscript{1} & Alpha previsto\textsuperscript{2} & View relativa\textsuperscript{3} & Confiança\textsuperscript{4} & Peso BL & Ret. prior\textsuperscript{5} & Ret. posterior\textsuperscript{6} \\
+\midrule
+CPFE3  & 0,32\% & 0,44\%  & -0,22\% & 2,22 & 10,00\% & -3,46\%  & +4,92\%  \\
+EQTL3  & 1,47\% & -0,03\% & -0,77\% & 1,93 & 10,00\% & +11,25\% & +11,64\% \\
+TAEE11 & 0,42\% & -0,60\% & -1,19\% & 2,06 & 10,00\% & -6,55\%  & +3,18\%  \\
+VIVT3  & 0,87\% & -0,73\% & -0,92\% & 3,22 & 10,00\% & -1,15\%  & +2,03\%  \\
+BEEF3  & 0,16\% & +5,12\% & +4,44\% & 0,68 & 10,00\% & -18,83\% & +9,09\%  \\
+PCAR3  & 0,15\% & +0,03\% & -0,77\% & 0,44 & 10,00\% & -10,60\% & +13,72\% \\
+MULT3  & 0,32\% & -0,77\% & -1,62\% & 1,66 & 6,97\%  & +1,02\%  & +9,06\%  \\
+KLBN11 & 0,64\% & -0,05\% & -0,29\% & 1,82 & 4,84\%  & -3,61\%  & +19,12\% \\
+BRKM5  & 0,35\% & -1,38\% & -2,00\% & 0,63 & 4,11\%  & -13,83\% & +28,47\% \\
+PETR3  & 4,42\% & +1,03\% & -0,83\% & 0,58 & 1,63\%  & -11,00\% & +0,54\%  \\
+EGIE3  & 0,49\% & +0,28\% & -0,27\% & 3,15 & 1,20\%  & -4,91\%  & +4,44\%  \\
+BRFS3  & 0,69\% & +0,15\% & -0,75\% & 0,83 & 0,56\%  & -18,74\% & -2,48\%  \\
+\bottomrule
+\end{tabular}}
+\fonte{Elaborado pelo autor.}
+\end{table}
+\footnotetext{\textsuperscript{1}Peso do ativo no benchmark ($w_{mkt}$), renormalizado entre os ativos elegíveis do mês.}
+\footnotetext{\textsuperscript{2}$Q_i$: previsão bruta do modelo (retorno excedente), sem transformação.}
+\footnotetext{\textsuperscript{3}View relativa $=Q_i-\Pi_i$: o quanto a previsão do modelo diverge do retorno de equilíbrio já implícito no peso de mercado do ativo — é essa diferença, ponderada pela confiança, que efetivamente move a carteira em relação ao benchmark.}
+\footnotetext{\textsuperscript{4}$1/\Omega_i$, em milhares; escala arbitrária, só a ordem relativa importa.}
+\footnotetext{\textsuperscript{5}Retorno do ativo no mês anterior à decisão (t-1$\to$t).}
+\footnotetext{\textsuperscript{6}Retorno do ativo no mês da decisão (t$\to$t+1) — o que a carteira formada em t de fato capturou. Ibovespa no mesmo período posterior: +5,45\% (prior, t-1$\to$t: +0,47\%). Retorno realizado da carteira Combined nesse mês: +9,64\%.}
+
+Nota-se a sensibilidade real do modelo às \textit{views} e ao nível de confiança, com os \textit{priors} e \textit{posteriors} realmente sendo alterados como esperado.
+
+
+\paragraph{Avaliação econômica} Nessa seção de avaliação, uma única tabela resume bem o resultado das otimizações aplicadas a cada combinação de modelo de previsão de expectativas. O uso do retorno acumulado ao invés do médio tem base no curto período de avaliação (3 anos), consistente com um tempo com o qual investidores permanecem comprados em determinado ativo. Além disso, como descrito na nota de rodapé, os custos foram considerados inicialmente como sendo de 20 bps por perna sobre o \textit{turnover} mensal.
+
+\begin{table}[H]
+\centering
+\caption{Resultado — retorno acumulado, 2022-2024 (teto de 10\% por ativo)}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccc}
+\toprule
+Config & Regime & Acum. bruto & Acum. líquido\textsuperscript{1} & Sharpe bruto & Sharpe líquido\textsuperscript{1} & Max drawdown & Turnover/mês \\
+\midrule
+Baseline       & Sem regime & +10,71\% & +7,01\%  & -0,30 & -0,35 & -23,44\% & 0,97 \\
+Baseline       & Com regime & +1,90\%  & -1,28\%  & -0,51 & -0,56 & -21,39\% & 0,90 \\
+Structured     & Sem regime & -7,52\%  & -11,53\% & -0,30 & -0,35 & -39,17\% & 1,25 \\
+Structured     & Com regime & +32,19\% & +26,65\% & +0,04 & -0,02 & -19,43\% & 1,22 \\
+DSPy           & Sem regime & +10,65\% & +6,16\%  & -0,17 & -0,23 & -26,54\% & 1,17 \\
+DSPy           & Com regime & -4,54\%  & -8,67\%  & -0,46 & -0,52 & -24,61\% & 1,25 \\
+Combined       & Sem regime & +24,26\% & +18,14\% & +0,04 & -0,01 & -34,20\% & 1,43 \\
+\rowcolor{gray!15}
+Combined       & Com regime & +71,91\% & +63,86\% & +0,38 & +0,32 & -13,56\% & 1,38 \\
+Equal-weighted & —          & -12,01\% & -12,08\% & -0,56 & -0,56 & -24,61\% & 0,02 \\
+\midrule
+\multicolumn{2}{l}{Ibovespa (referência)} & +12,48\% & — & -0,33 & — & -17,88\% & — \\
+\bottomrule
+\end{tabular}}
+\fonte{Elaborado pelo autor.}
+\end{table}
+\footnotetext{\textsuperscript{1}Líquido de um custo de transação hipotético de 20 bps por perna (compra ou venda) sobre o turnover mensal — premissa de sensibilidade, não custo medido (não há dado de bid-ask/impacto no painel).}
+
+A partir dos resultados da tabela, algumas observações podem ser feitas. A combinação \textit{Combined + XGBoost}, com a aplicação do regime obteve métricas de avaliação satisfatórias. Um retorno esperado muito acima do Ibovespa, totalizando $63.86\%$ com a contabilização dos custos, contra $12,48\%$ do índice. Ainda, o Sharpe dessa carteira também é significativamente mais alto do que o do \textit{benchmark}, mostrando bom ajuste ao risco. O \textit{drawdown máximo} da estratégia em questão também é o menor dentre todos, mostrando que o mais "azarado" dos investidores, perderia no máximo $13,56\%$ do patrimônio investido caso a utilizasse.
+
+Com relação aos regimes, a sua influência se dá de forma mista nas diferentes configurações de síntese de \textit{features}, elevando alguns retornos acumulados e reduzindo outros. Contudo, a aplicação do regime à \textit{Combined} é essencialmente relevante, tendo em vista o salto na qualidade das estatísticas analisadas.
+
+\paragraph{Pontos de melhoria.} Visando uma avaliação mais robusta no momento da entrega final, o incremento da seção de avaliação econômica e de viabilidade faz-se necessário, com a inclusão de medidas de tendência central e de gráficos para uma análise mais conservadora dos resultados. Além disso, um cálculo mais preciso dos custos também será realizado, tendo em vista o impacto que pode ter nos números finais.
+
+\newpage

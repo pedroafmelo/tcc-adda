@@ -1,0 +1,10 @@
+{"etapa": "extracao_macro", "inicio": "2026-11-23T18:01:57", "segundos": 7.159, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "extracao_vix", "inicio": "2026-11-23T18:02:04", "segundos": 1.922, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "extracao_fatores", "inicio": "2026-11-23T18:02:06", "segundos": 3.342, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "painel", "inicio": "2026-11-23T18:02:15", "segundos": 0.708, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "painel", "inicio": "2026-11-23T18:04:14", "segundos": 0.791, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "painel", "inicio": "2026-11-23T18:04:21", "segundos": 0.792, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "painel", "inicio": "2026-11-23T18:05:39", "segundos": 0.835, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "extracao_economatica", "inicio": "2026-11-23T19:35:12", "segundos": 0.828, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "extracao_economatica", "inicio": "2026-11-23T19:36:07", "segundos": 0.641, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}
+{"etapa": "universo", "inicio": "2026-11-23T19:36:09", "segundos": 0.49, "maquina": "Darwin arm64, 10 CPUs, 16 GB RAM"}

@@ -6,6 +6,7 @@ equal-weighted x Ibovespa. Salva tudo em JSON pra montar o relatorio."""
 import json
 from pathlib import Path
 
+from adda import configuracao
 from alocacao import backtest, backtest_alternativos, covariancia, executar_comparacao, previsoes_finais
 from mega_brain import painel, runner
 from modelagem import avaliacao
@@ -28,10 +29,11 @@ def rodar(views: str = "calibradas", modelos: str = "vencedor", saida: Path = RE
     "nenhuma" (Black-Litterman sem views = referência sem informação do modelo).
     `modelos`: "vencedor" (regra de seleção) ou "arvore" (melhor árvore -- robustez)."""
     panel_df = painel.construir_painel()
-    configuracao = json.loads(previsoes_finais.CONFIGURACAO_FINAL.read_text(encoding="utf-8"))
-    if views == "cruas" and configuracao.get("protocolo"):
+    params = configuracao.carregar().alocacao  # oficial (v7): volatilidade residual nas views
+    configuracao_final = json.loads(previsoes_finais.CONFIGURACAO_FINAL.read_text(encoding="utf-8"))
+    if views == "cruas" and configuracao_final.get("protocolo"):
         raise ValueError("views cruas exigem previsão em unidade de retorno; com o protocolo v6 ela está em z")
-    escolha = configuracao["modelos"]
+    escolha = configuracao_final["modelos"]
     if modelos == "arvore":
         escolha = {nome: m["melhor_arvore"] for nome, m in escolha.items()}
     # "nenhuma": IC 0 -> views_calibradas não gera view (BL = prior de equilíbrio)
@@ -61,7 +63,7 @@ def rodar(views: str = "calibradas", modelos: str = "vencedor", saida: Path = RE
             with cronometro("backtest_bl", config=config, com_regime=com_regime, views=views):
                 pesos = backtest.run_backtest(
                     previsoes[config], panel_df, com_regime=com_regime, peso_maximo=0.10,
-                    regime_resultados_dir=REGIME_V2 if com_regime else None, ic=ics[config],
+                    regime_resultados_dir=REGIME_V2 if com_regime else None, ic=ics[config], params=params,
                 )
             chave = f"{config}_{'com_regime' if com_regime else 'sem_regime'}"
             results_strategy[chave] = executar_comparacao._metricas(pesos, retorno_futuro, cdi_mensal)

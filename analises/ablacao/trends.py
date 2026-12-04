@@ -15,6 +15,7 @@ from typing import Callable
 
 import pandas as pd
 
+from adda import configuracao
 from analises.ablacao import permutacao
 from alocacao import backtest, covariancia, executar_comparacao, previsoes_finais
 from mega_brain import painel, runner
@@ -23,7 +24,7 @@ from relatorio.tempos import cronometro
 
 RAIZ = Path(__file__).resolve().parents[2]  # raiz do repositório (este arquivo: analises/ablacao/trends.py)
 RESULTADOS = Path(__file__).resolve().parent / "resultados"  # v4 guardada em resultados_v4/
-VERSAO = "v6"  # configuração avaliada (pasta em alocacao/resultados/versoes)
+VERSAO = "v7"  # configuração avaliada (pasta em alocacao/resultados/versoes); v6 guardada em resultados_v6/
 REGIME_V2 = RAIZ / "regime" / "resultados_v2"
 INICIO_HOLDOUT = "2025-01-01"
 CONFIG = "combined"
@@ -47,11 +48,15 @@ def avaliar(
     pesos = backtest.run_backtest(
         previsoes, panel_base, com_regime=com_regime, peso_maximo=0.10,
         regime_resultados_dir=regime_dir if com_regime else None, ic=ic_congelado(),
+        params=configuracao.carregar().alocacao,  # oficial (v7): volatilidade residual nas views
     )
     retorno_futuro = covariancia.retorno_futuro_bruto(panel_base)
     cdi = panel_base["cdi"].groupby(level="data").first() / 100
     carteira = executar_comparacao._metricas(pesos, retorno_futuro, cdi)
     carteira_holdout = executar_comparacao._metricas(pesos, retorno_futuro, cdi, INICIO_HOLDOUT)
+    # o max_drawdown de _metricas é do retorno bruto; aqui também o líquido, como o acumulado e o Sharpe
+    bruto = backtest.retorno_carteira(pesos, retorno_futuro)
+    liquido = backtest.retorno_liquido_de_custo(bruto, backtest.turnover_mensal(pesos), executar_comparacao.CUSTO_BPS)
     return {
         "ic_medio": float(toda.ic_medio),
         "ic_holdout": float(holdout.ic_medio),
@@ -60,6 +65,7 @@ def avaliar(
         "acumulado_liquido": carteira["acumulado_liquido"],
         "sharpe_liquido": carteira["sharpe_liquido"],
         "max_drawdown": carteira["max_drawdown"],
+        "max_drawdown_liquido": float(backtest.drawdown_maximo(liquido)),
         "turnover_medio": carteira["turnover_medio"],
         "holdout_bruto": carteira_holdout["acumulado_bruto"],
     }

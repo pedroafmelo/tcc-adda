@@ -140,10 +140,10 @@ def test_simulacao_com_teto_inviavel_avisa(estado):
 
 def test_linhas_da_ablacao_formatam_media_desvio_e_p():
     resumo = {
-        "original": {"ic_medio": -0.0054, "acumulado_bruto": 0.465, "acumulado_liquido": 0.351, "sharpe_liquido": -0.2, "max_drawdown": -0.181},
+        "original": {"ic_medio": -0.0054, "acumulado_bruto": 0.465, "acumulado_liquido": 0.351, "sharpe_liquido": -0.2, "max_drawdown_liquido": -0.181},
         "variantes": {"por_ativo": {"n_sementes": 100, **{m: {"media": 0.46, "desvio": 0.083, "p_valor": 0.4554} for m in
-                                                          ("ic_medio", "acumulado_bruto", "acumulado_liquido", "sharpe_liquido", "max_drawdown")}}},
-        "regime": {"sem_regime": {"ic_medio": -0.0054, "acumulado_bruto": 0.348, "acumulado_liquido": 0.234, "sharpe_liquido": -0.29, "max_drawdown": -0.244}},
+                                                          ("ic_medio", "acumulado_bruto", "acumulado_liquido", "sharpe_liquido", "max_drawdown_liquido")}}},
+        "regime": {"sem_regime": {"ic_medio": -0.0054, "acumulado_bruto": 0.348, "acumulado_liquido": 0.234, "sharpe_liquido": -0.29, "max_drawdown_liquido": -0.244}},
     }
     linhas = dados.linhas_ablacao(resumo)
     assert [linha["Versão"] for linha in linhas] == ["Original", "Atenção por ativo embaralhada (100 sementes)", "Sem regime"]
@@ -212,8 +212,6 @@ def test_dashboard_nao_grava_cronometro(monkeypatch):
     from relatorio import tempos
 
     monkeypatch.setattr(app, "criar_app", lambda cfg: SimpleNamespace(run=lambda **kw: None, server="servidor"))
-    monkeypatch.setattr(app, "proteger", lambda server, senha: None)
-    monkeypatch.setenv("ADDA_SENHA", "segredo")
     assert cli.main(["dashboard"]) == 0
     assert tempos.ARQUIVO == Path(os.devnull)
     monkeypatch.setattr(tempos, "ARQUIVO", Path("outro"))
@@ -222,49 +220,23 @@ def test_dashboard_nao_grava_cronometro(monkeypatch):
     assert tempos.ARQUIVO == Path(os.devnull)
 
 
-def _servidor_ok():
-    from flask import Flask
-
-    servidor = Flask(__name__)
-    servidor.add_url_rule("/", "raiz", lambda: "ok")
-    return servidor
-
-
-def test_proteger_exige_usuario_e_senha():
-    from adda.dashboard import app
-
-    servidor = _servidor_ok()
-    app.proteger(servidor, "çenha longa")
-    cliente = servidor.test_client()
-    sem = cliente.get("/")
-    assert sem.status_code == 401 and sem.headers["WWW-Authenticate"].startswith("Basic")
-    assert cliente.get("/", auth=("adda", "errada")).status_code == 401
-    assert cliente.get("/", auth=("outro", "çenha longa")).status_code == 401
-    assert cliente.get("/", auth=("adda", "çenha longa")).get_data(as_text=True) == "ok"
-
-
-def test_wsgi_nao_sobe_sem_senha_e_protege_o_servidor(monkeypatch):
+def test_wsgi_serve_sem_senha(monkeypatch):
     import importlib
     import sys
     from types import SimpleNamespace
 
+    from flask import Flask
+
     from adda import configuracao
     from adda.dashboard import app
 
-    carregou = []
-    monkeypatch.setattr(configuracao, "carregar", lambda caminho: carregou.append(caminho))
-    monkeypatch.setattr(app, "criar_app", lambda cfg: SimpleNamespace(server=_servidor_ok()))
+    servidor = Flask(__name__)
+    servidor.add_url_rule("/", "raiz", lambda: "ok")
+    monkeypatch.setattr(configuracao, "carregar", lambda caminho: None)
+    monkeypatch.setattr(app, "criar_app", lambda cfg: SimpleNamespace(server=servidor))
     monkeypatch.delenv("ADDA_SENHA", raising=False)
     monkeypatch.delitem(sys.modules, "adda.dashboard.wsgi", raising=False)
-    with pytest.raises(RuntimeError, match="ADDA_SENHA"):
-        importlib.import_module("adda.dashboard.wsgi")
-    assert carregou == []  # falha antes de carregar o painel
-
-    monkeypatch.setenv("ADDA_SENHA", "segredo")
-    monkeypatch.delitem(sys.modules, "adda.dashboard.wsgi", raising=False)
-    cliente = importlib.import_module("adda.dashboard.wsgi").server.test_client()
-    assert cliente.get("/").status_code == 401
-    assert cliente.get("/", auth=("adda", "segredo")).status_code == 200
+    assert importlib.import_module("adda.dashboard.wsgi").server.test_client().get("/").status_code == 200
 
 
 def test_porta_invalida_no_ambiente_so_afeta_o_dashboard(monkeypatch):
@@ -360,7 +332,7 @@ def test_simulacao_mostra_instrucao_mensagem_ou_resultado(estado):
 
     assert "Simular" in _textos(app.tela_simulacao(estado, None, "combined", "com", 2.0, 10, 20))
     assert "não permite investir 100%" in _textos(app.tela_simulacao(estado, 1, "combined", "com", 2.0, 1, 20))
-    assert "+46,5%" in _textos(app.tela_simulacao(estado, 1, "combined", "com", 2.0, 10, 20))
+    assert "+49,5%" in _textos(app.tela_simulacao(estado, 1, "combined", "com", 2.0, 10, 20))
 
 
 @pytest.mark.reproducao
@@ -376,6 +348,6 @@ def test_pdf_do_mes_para_download(estado):
 
 @pytest.mark.reproducao
 def test_oficial_usa_os_jsons_versionados_e_as_ablacoes(estado):
-    assert estado.documentos["calibradas"]["estrategias"]["combined_com_regime"]["acumulado_bruto"] == pytest.approx(0.4651517762)
+    assert estado.documentos["calibradas"]["estrategias"]["combined_com_regime"]["acumulado_bruto"] == pytest.approx(0.4948235336)
     assert len(estado.ablacoes["permutacoes"]["por_ativo"]) == 100 and len(estado.ablacoes["permutacoes"]["macro"]) == 100
-    assert estado.ablacoes["resumo"]["original"]["acumulado_liquido"] == pytest.approx(0.3514453255)
+    assert estado.ablacoes["resumo"]["original"]["acumulado_liquido"] == pytest.approx(0.3891883115)

@@ -1,4 +1,4 @@
-# Schema do painel — ADFS Etapa 2
+# Schema do painel — ADDA Etapa 2
 
 Documenta o painel que `compute_feature(panel: pd.DataFrame) -> pd.Series` recebe
 (contrato em `mega_brain/contract.py`) e de onde cada coluna vem. Painel mensal,
