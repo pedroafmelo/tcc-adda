@@ -4,8 +4,8 @@ Gerado por `rodar.py` (fases) e `relatorio.py`. **Não substitui a v7.** A únic
 
 ## Protocolo (igual ao oficial)
 
-- **Base de conhecimento:** a do commit `08067a2` (a mesma do commit das rodadas, `edf69b8`), copiada em `base_conhecimento_08067a2/`: nome ADFS no schema, **sem** a seção "Invariância à escala do Google Trends" e sem a orientação sobre os zeros (incluídas depois, no commit `91c5817`, de 23/11/2026).
-- **Validação na geração e na métrica do MIPRO:** a das rodadas oficiais (`edf69b8`): sem o teste de escala, redundância contra as aceitas na amostra toda. A regra de escala do Trends entra na seleção do Top-10, como na v5/v6/v7.
+- **Base de conhecimento:** a do commit `b5e5784` (a mesma do commit das rodadas, `91849e4`), copiada em `base_conhecimento_b5e5784/`: nome ADFS no schema, **sem** a seção "Invariância à escala do Google Trends" e sem a orientação sobre os zeros (incluídas depois, no commit `5ada2e1`, de 23/11/2026).
+- **Validação na geração e na métrica do MIPRO:** a das rodadas oficiais (`91849e4`): sem o teste de escala, redundância contra as aceitas na amostra toda. A regra de escala do Trends entra na seleção do Top-10, como na v5/v6/v7.
 - **MIPROv2:** `auto="light"`, métrica IC médio + Sharpe na descoberta (2019–2021), `anthropic/claude-sonnet-5` (max_tokens 8192, sem cache), trainset com as justificativas da Structured da rodada 2 oficial.
 - **Geração:** meta de 30 aceitas, teto de 90 tentativas. Pool da DSPy = rodada 1 oficial + rodada 2 nova; Structured, Baseline, regime, janelas, dados e alocação iguais aos da v7.
 - **Conferência:** antes de rodar, as 30 candidatas da rodada 2 oficial foram repontuadas com o painel de hoje e a validação oficial: diferença máxima 0 contra o manifest. Na Baseline e na Structured as features e os modelos são os oficiais (conferido); só DSPy e Combined passaram por seleção de modelo, treino e backtest.

@@ -369,7 +369,7 @@ Já existem em `analises/prompts_apendice/`:
 
 **Não regerar.** Esses arquivos mostram o prompt **usado nas rodadas oficiais**. Hoje a base de
 conhecimento tem uma seção nova, "Invariância à escala do Google Trends", com a orientação sobre os
-zeros. Ela entrou em 23/11/2026, **depois** das rodadas oficiais (commit 91c5817), a partir do teste
+zeros. Ela entrou em 23/11/2026, **depois** das rodadas oficiais (commit 5ada2e1), a partir do teste
 de tempo (`analises/geracao_llm/tempo_rodada.md`).
 
 Nota sugerida para o apêndice: "A regra de invariância à escala foi aplicada na validação e na

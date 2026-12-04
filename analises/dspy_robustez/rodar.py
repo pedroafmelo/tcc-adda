@@ -2,9 +2,9 @@
 o MIPROv2 completo (na oficial, 7 das 10 avaliações caíram por falta de crédito).
 
 Tudo igual à rodada 2 oficial (21/11/2026), menos o MIPRO:
-- base de conhecimento do commit 08067a2 (a das rodadas oficiais: nome ADFS, sem a
-  regra de escala nem a orientação sobre os zeros), copiada em base_conhecimento_08067a2/;
-- validação da geração como em edf69b8 (sem o teste de escala, redundância na amostra
+- base de conhecimento do commit b5e5784 (a das rodadas oficiais: nome ADFS, sem a
+  regra de escala nem a orientação sobre os zeros), copiada em base_conhecimento_b5e5784/;
+- validação da geração como em 91849e4 (sem o teste de escala, redundância na amostra
   toda); a regra de escala do Trends entra no Top-10, como na v5/v6/v7;
 - MIPROv2 light, métrica IC médio + Sharpe na descoberta, claude-sonnet-5, trainset
   com as justificativas da Structured da rodada 2 oficial;
@@ -36,7 +36,7 @@ from relatorio import tempos
 AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parent.parent
 CONFIG = AQUI / "config.yaml"
-BASE_OFICIAL = AQUI / "base_conhecimento_08067a2"
+BASE_OFICIAL = AQUI / "base_conhecimento_b5e5784"
 MANIFEST_OFICIAL = RAIZ / "mega_brain" / "candidates" / "manifest_v3.jsonl"
 CFG = configuracao.carregar(CONFIG)
 tempos.ARQUIVO = CFG.pasta_saidas / "tempos_execucao.jsonl"  # não suja o registro de tempos da pesquisa
@@ -49,7 +49,7 @@ ROTA_DESCARTADA = "dspy_r2_oficial"  # linhas da rodada 2 oficial: ficam no mani
 
 
 def validar_candidata_oficial(code: str, panel: pd.DataFrame, aceitas_normalizadas: list[pd.Series]) -> pd.Series:
-    """validation.validar_candidata como estava nas rodadas oficiais (edf69b8)."""
+    """validation.validar_candidata como estava nas rodadas oficiais (91849e4)."""
     validation.checar_sem_lookahead_estatico(code)
     raw = validation.executar_candidata(code, panel)
     contract.validar_formato_saida(raw, panel)

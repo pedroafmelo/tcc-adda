@@ -1,7 +1,7 @@
 """Combined com regime (v7) e Ibovespa só nas carteiras formadas de jan/2022 a dez/2024 (2026-11-27).
 
 Serve para pôr a v7 lado a lado com a versão da primeira etapa do TCC (TCC_ADFS.pdf, Tabela 19:
-36 carteiras, jan/2022 a dez/2024), que está no commit ee91fee. Não roda a esteira: usa
+36 carteiras, jan/2022 a dez/2024), que está no commit f8aced4. Não roda a esteira: usa
 - o retorno mensal bruto oficial da v7 (alocacao/resultados/versoes/v7_rede_calibrada/comparacao_run_backtest.json);
 - os pesos de saidas/v7/backtest/pesos.csv (gerados por `uv run python -m adda backtest`, que o
   teste de reprodução confere contra o oficial) só para o giro e o custo.
@@ -11,7 +11,7 @@ dados até o fim de t e o retorno vai do fim de t ao fim de t+1. Logo, as decis�
 dez/2024 cobrem os retornos de fev/2022 a jan/2025. O 1º mês não paga custo (giro NaN -> 0), como
 no backtest.
 
-Custo: a v7 cobra 20 bps em cada perna (custo = 2 x giro de uma perna x 20 bps). A versão de ee91fee
+Custo: a v7 cobra 20 bps em cada perna (custo = 2 x giro de uma perna x 20 bps). A versão de f8aced4
 cobrava 20 bps sobre metade do giro de duas pernas (= 20 bps numa perna só, metade do custo da v7);
 as duas convenções saem aqui.
 
@@ -29,7 +29,7 @@ AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parents[1]
 OFICIAL = RAIZ / "alocacao" / "resultados" / "versoes" / "v7_rede_calibrada" / "comparacao_run_backtest.json"
 PESOS = RAIZ / "saidas" / "v7" / "backtest" / "pesos.csv"
-COMMIT_ETAPA1 = "ee91fee"  # versão da Tabela 19 do TCC_ADFS.pdf
+COMMIT_ETAPA1 = "f8aced4"  # versão da Tabela 19 do TCC_ADFS.pdf
 ESTRATEGIA = "combined_com_regime"
 INICIO, FIM = "2022-01-01", "2024-12-01"
 CUSTO_BPS = 0.0020
