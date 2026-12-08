@@ -138,6 +138,8 @@ def montar_parser() -> argparse.ArgumentParser:
     # default em texto: o argparse só converte (e reclama de PORT inválido) quando o comando é o dashboard
     p.add_argument("--port", type=int, default=os.environ.get("PORT", "8050"), help="padrão: $PORT ou 8050")
     p.set_defaults(fn=cmd_dashboard)
+    for p in sub.choices.values():  # aceita `adda <comando> --config x.yaml`; SUPPRESS preserva o --config dado antes do comando
+        p.add_argument("--config", default=argparse.SUPPRESS, help="o mesmo --config, depois do comando")
     return parser
 
 
