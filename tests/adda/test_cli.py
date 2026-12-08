@@ -20,12 +20,14 @@ def test_ajuda_de_cada_comando(comando, capsys):
     assert "usage" in capsys.readouterr().out
 
 
-def test_yaml_invalido_vira_mensagem(tmp_path, capsys):
+@pytest.mark.parametrize("antes", [True, False], ids=["config_antes_do_comando", "config_depois_do_comando"])
+def test_yaml_invalido_vira_mensagem(antes, tmp_path, capsys):
     dados = yaml.safe_load(configuracao.CONFIG_OFICIAL.read_text(encoding="utf-8"))
     dados["alocacao"]["tau"] = -1
     caminho = tmp_path / "ruim.yaml"
     caminho.write_text(yaml.safe_dump(dados), encoding="utf-8")
-    assert cli.main(["--config", str(caminho), "backtest"]) == 2
+    argv = ["--config", str(caminho), "backtest"] if antes else ["backtest", "--config", str(caminho)]
+    assert cli.main(argv) == 2
     assert "alocacao.tau = -1: fora da faixa (0, 1]" in capsys.readouterr().err
 
 
