@@ -124,7 +124,7 @@ def rodar(views: str = "calibradas", modelos: str = "vencedor", saida: Path = RE
 if __name__ == "__main__":
     import argparse
 
-    parser = argparse.ArgumentParser(description="Backtest final da esteira ADFS.")
+    parser = argparse.ArgumentParser(description="Backtest final da esteira ADDA.")
     parser.add_argument("--views", choices=["calibradas", "cruas", "nenhuma"], default="calibradas")
     parser.add_argument("--modelos", choices=["vencedor", "arvore"], default="vencedor")
     parser.add_argument("--saida", type=Path, default=RESULTADOS_JSON)

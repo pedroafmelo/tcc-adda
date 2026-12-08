@@ -1,4 +1,4 @@
-"""Etapa 3 (ADFS): modelagem preditiva -- RF, XGBoost, LSTM, GRU sobre as 4
+"""Etapa 3 (ADDA): modelagem preditiva -- RF, XGBoost, LSTM, GRU sobre as 4
 configurações de features (Baseline/Structured/DSPy/Combined) montadas na
 Etapa 2. Ver .claude/etapa_3.md pro contexto e .claude/etapa_3_status.md pro
 checkpoint de progresso."""
