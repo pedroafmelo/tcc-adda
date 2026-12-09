@@ -1,1 +1,1 @@
-"""Camada de extração de dados brutos da estratégia ADFS."""
+"""Camada de extração de dados brutos da estratégia ADDA."""

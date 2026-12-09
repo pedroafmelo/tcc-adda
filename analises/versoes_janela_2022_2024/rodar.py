@@ -1,6 +1,6 @@
 """Combined com regime (v7) e Ibovespa só nas carteiras formadas de jan/2022 a dez/2024 (2026-11-27).
 
-Serve para pôr a v7 lado a lado com a versão da primeira etapa do TCC (TCC_ADFS.pdf, Tabela 19:
+Serve para pôr a v7 lado a lado com a versão da primeira etapa do TCC (relatório da primeira etapa, Tabela 19:
 36 carteiras, jan/2022 a dez/2024), que está no commit f8aced4. Não roda a esteira: usa
 - o retorno mensal bruto oficial da v7 (alocacao/resultados/versoes/v7_rede_calibrada/comparacao_run_backtest.json);
 - os pesos de saidas/v7/backtest/pesos.csv (gerados por `uv run python -m adda backtest`, que o
@@ -29,7 +29,7 @@ AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parents[1]
 OFICIAL = RAIZ / "alocacao" / "resultados" / "versoes" / "v7_rede_calibrada" / "comparacao_run_backtest.json"
 PESOS = RAIZ / "saidas" / "v7" / "backtest" / "pesos.csv"
-COMMIT_ETAPA1 = "f8aced4"  # versão da Tabela 19 do TCC_ADFS.pdf
+COMMIT_ETAPA1 = "f8aced4"  # versão da Tabela 19 do relatório da primeira etapa
 ESTRATEGIA = "combined_com_regime"
 INICIO, FIM = "2022-01-01", "2024-12-01"
 CUSTO_BPS = 0.0020

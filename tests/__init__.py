@@ -1,1 +1,1 @@
-"""Pacote de testes da estratégia ADFS."""
+"""Pacote de testes da estratégia ADDA."""

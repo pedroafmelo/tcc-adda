@@ -1,4 +1,4 @@
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -7,7 +7,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 1 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -16,7 +16,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 2 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -25,7 +25,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 3 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -34,7 +34,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 4 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -43,7 +43,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 5 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -52,7 +52,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 6 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -61,7 +61,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 7 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -70,7 +70,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 8 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -79,7 +79,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 9 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -88,7 +88,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 10 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -97,7 +97,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 11 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -106,7 +106,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 12 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -115,7 +115,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 13 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -124,7 +124,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 14 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -133,7 +133,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 15 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -142,7 +142,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 16 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -151,7 +151,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 17 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -160,7 +160,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 18 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -169,7 +169,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 19 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -178,7 +178,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 20 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -187,7 +187,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 21 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -196,7 +196,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 22 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -205,7 +205,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 23 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -214,7 +214,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 24 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -223,7 +223,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 25 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -232,7 +232,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 26 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -241,7 +241,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 27 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -250,7 +250,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 28 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -259,7 +259,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 29 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -268,7 +268,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 30 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -277,7 +277,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 31 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -286,7 +286,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 32 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -295,7 +295,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 33 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -304,7 +304,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 34 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -313,7 +313,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 35 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -322,7 +322,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 36 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -331,7 +331,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 37 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -340,7 +340,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 38 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -349,7 +349,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 39 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -358,7 +358,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 40 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -367,7 +367,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 41 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -376,7 +376,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 42 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -385,7 +385,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 43 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -394,7 +394,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 44 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -403,7 +403,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 45 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -412,7 +412,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 46 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -421,7 +421,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 47 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -430,7 +430,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 48 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -439,7 +439,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 49 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -448,7 +448,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 50 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -457,7 +457,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 51 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -466,7 +466,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 52 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -475,7 +475,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 53 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -484,7 +484,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 54 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -493,7 +493,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 55 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -502,7 +502,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 56 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -511,7 +511,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 57 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -520,7 +520,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 58 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -529,7 +529,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 59 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -538,7 +538,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 60 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -547,7 +547,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 61 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -556,7 +556,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 62 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -565,7 +565,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 63 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -574,7 +574,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 64 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -583,7 +583,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 65 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -592,7 +592,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 66 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -601,7 +601,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 67 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -610,7 +610,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 68 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -619,7 +619,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 69 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -628,7 +628,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 70 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -637,7 +637,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 71 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -646,7 +646,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 72 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -655,7 +655,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 73 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -664,7 +664,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 74 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -673,7 +673,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 75 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -682,7 +682,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 76 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -691,7 +691,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 77 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -700,7 +700,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 78 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -709,7 +709,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 79 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -718,7 +718,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 80 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -727,7 +727,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 81 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -736,7 +736,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 82 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -745,7 +745,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 83 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -754,7 +754,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 84 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -763,7 +763,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 85 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -772,7 +772,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 86 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -781,7 +781,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 87 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -790,7 +790,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 88 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -799,7 +799,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 89 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -808,7 +808,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 90 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -817,7 +817,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 91 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -826,7 +826,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 92 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -835,7 +835,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 93 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -844,7 +844,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 94 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -853,7 +853,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 95 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -862,7 +862,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 96 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -871,7 +871,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 97 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -880,7 +880,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 98 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -889,7 +889,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 99 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -898,7 +898,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 100 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -907,7 +907,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 101 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -916,7 +916,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 102 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -925,7 +925,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 103 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -934,7 +934,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 104 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
@@ -943,7 +943,7 @@ Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
 This code path has been hit 105 times so far.
 
   warnings.warn(msg, UserWarning)
-/Users/pedroafmelo/Developer/projetos/bridge/itau-quant-adfs/.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
+.venv/lib/python3.13/site-packages/cvxpy/expressions/expression.py:830: UserWarning: 
 This use of ``*`` has resulted in matrix multiplication.
 Using ``*`` for matrix multiplication has been deprecated since CVXPY 1.1.
     Use ``*`` for matrix-scalar and vector-scalar multiplication.
